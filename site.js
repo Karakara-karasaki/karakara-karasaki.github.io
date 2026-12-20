@@ -35,7 +35,7 @@ document.querySelector('#star').onclick=openAlbum;
 photos.forEach(photo=>{
  const button=document.createElement('button');
  button.append(photo.cloneNode(),photo.alt);
- button.onclick=()=>{showPhoto(photo);album.close();frame.focus()};
+ button.onclick=()=>{showPhoto(photo);album.close();if(location.hash!=='#home')location.hash='home';frame.focus()};
  document.querySelector('#collection').append(button)
 });
 let night=false, special='',keys='',last=0;
@@ -68,7 +68,8 @@ const shortcuts={
  x:['X','スピン反転　写真以外の配色を反転する',()=>pageMode('x')],
  t:['T','時間反転　研究・経歴・日記などの並びを逆にする',()=>pageMode('t')],
  rg:['RG','くりこみ群変換　画面を粗視化する（2 → 4 → 8 → 16 → 元通り）',()=>pageMode('rg')],
- kame:['KAME','トップの写真を選ぶ',openAlbum],
+ kame:['KAME','カメが画面を歩く',()=>document.getElementById('summon').click()],
+ photo:['PHOTO','写真一覧を開いてトップの写真を選ぶ',openAlbum],
  escape:['Esc','テーマと表示を元に戻し、足跡を消す',()=>{pageMode('reset');changeMode('escape')}],
  zoo:['ZOO','この一覧を開く',()=>zoo.showModal()]
 };
@@ -78,7 +79,7 @@ function runShortcut(key){
  shortcuts[key][2]();
 }
 document.getElementById('lablink').onclick=()=>runShortcut('zoo');
-for(const key of ['t','d','kt','rg','x','2004','kame','escape']){
+for(const key of ['t','d','kt','rg','x','2004','kame','photo','escape']){
  const [name,desc]=shortcuts[key],button=document.createElement('button'),kbd=document.createElement('kbd');
  kbd.textContent=name;button.append(kbd,desc);button.onclick=()=>runShortcut(key);
  document.getElementById('zoo-keys').append(button);
@@ -89,8 +90,10 @@ function handle(e){
  if(k==='escape'){keys='';if(!zoo.open)runShortcut(k);return}
  if(k.length!==1)return;
  if(Date.now()-last>2400)keys='';
- last=Date.now();keys=(keys+k).slice(-4);
- const match=['2004','kame','zoo','kt','rg','d','x','t'].find(key=>keys.endsWith(key));
+ last=Date.now();keys=(keys+k).slice(-5);
+ // The T in PHOTO must not trigger time reversal.
+ if(keys.endsWith('phot'))return;
+ const match=['2004','kame','photo','zoo','kt','rg','d','x','t'].find(key=>keys.endsWith(key));
  if(match)runShortcut(match);
 }
 document.addEventListener('keydown',handle);
