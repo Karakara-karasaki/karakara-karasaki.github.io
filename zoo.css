@@ -1,0 +1,27 @@
+#zoo{width:min(94vw,560px);padding:20px;border:1px solid #688;line-height:1.6;font-size:16px}
+#zoo::backdrop{background:#10252666}
+#zoo form{float:right}#zoo h2{margin:0;font:26px Georgia,serif}
+#zoo button{font:inherit;padding:4px 7px;text-decoration:underline;background:transparent;color:#086266}
+#zoo #summon{margin:14px 0;padding:6px 18px;border:1px solid currentColor;text-decoration:none}
+#zoo h3,#zoo p{margin:0}
+#zoo p,#zoo small{font-size:14px}
+#zoo-keys{margin:10px 0;border-bottom:1px solid #d9c6ce}
+#zoo-keys button{display:grid;grid-template-columns:4em 1fr;width:100%;padding:8px 4px;border-top:1px solid #d9c6ce;text-align:left;text-decoration:none}
+#zoo-keys button:hover,#zoo #summon:hover{background:#dc9ab52b}
+#zoo kbd{font:bold 16px/1.6 monospace}
+body[data-mode] #zoo{background:var(--panel);color:var(--ink)}
+#turtle{position:fixed;bottom:4px;left:0;width:54px;height:44px;z-index:20;background:transparent;touch-action:manipulation}
+#turtle canvas{image-rendering:pixelated;width:46px;height:28px}
+body[data-mode=board] #turtle{bottom:30px}
+.spinprint{position:fixed;font:bold 19px Georgia;bottom:14px;color:#087565;background:#e2f6f3;pointer-events:none;z-index:19}
+body[data-mode=board] .spinprint{bottom:40px}
+@media print{#turtle,.spinprint,#zoo{display:none}}
+
+@media screen{
+ html.inverted{filter:invert(1);background:white;min-height:100%}
+ html.inverted img{filter:invert(1)}
+ html.coarse body > :is(nav,main,section){filter:var(--grid-filter)}
+ #mode-reset{position:fixed;right:8px;bottom:44px;z-index:25;background:#faeaf0;color:#303238;border:1px solid #bd99aa;padding:6px 10px;cursor:pointer;font:16px Georgia,serif}
+ body:has(.spinprint){padding-bottom:46px}
+}
+@media print{#mode-reset{display:none}}
