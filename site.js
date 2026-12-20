@@ -18,14 +18,19 @@ document.querySelectorAll('[data-picture]').forEach(slot=>{
  const image=photos.find(p=>p.getAttribute('src')===slot.dataset.picture);
  if(image)slot.append(image.cloneNode())
 });
-function route(){
+function route(event){
+ const previous=event?.oldURL?.split('#')[1];
+ const returnToPhotos=previous && document.getElementById(previous)?.matches('.photo-group');
  if(location.hash==='#miscellany'){location.replace('#personal');return}
  const id=location.hash.slice(1)||'home';
  document.querySelectorAll('nav a').forEach(a=>{
- if(a.hash==='#'+(['bugs','cooking','diary','academic-diary'].includes(id)?'personal':id)){a.setAttribute('aria-current','page');document.title='Taiyo Karasaki — '+a.textContent}
+ if(a.hash==='#'+(document.getElementById(id)?.matches('.photo-group,#diary,#academic-diary')?'personal':id)){a.setAttribute('aria-current','page');document.title='Taiyo Karasaki — '+a.textContent}
  else a.removeAttribute('aria-current')
  });
- requestAnimationFrame(()=>window.scrollTo(0,0))
+ requestAnimationFrame(()=>{
+  if(id==='personal'&&returnToPhotos)document.getElementById('personal-photo').scrollIntoView();
+  else window.scrollTo(0,0);
+ })
 }
 addEventListener('hashchange',route);route();
 const home=document.querySelector('#home'),swap=document.querySelector('#swap'),album=document.querySelector('#album');
