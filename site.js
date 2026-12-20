@@ -48,8 +48,7 @@ function translateMenu(retro){
  a.lang=retro?'ja':'en';
  if(a.hasAttribute('aria-current'))document.title='Taiyo Karasaki — '+a.textContent;
  });
- const count=document.querySelector('#count');
- count.firstChild.textContent=retro?'このブラウザでの訪問回数　':'Visits on this browser　';
+
 }
 function changeMode(key){
  if(key==='d'){special='';night=!night}
@@ -94,13 +93,26 @@ function handle(e){
  const match=['2004','kame','zoo','kt','rg','d','x','t'].find(key=>keys.endsWith(key));
  if(match)runShortcut(match);
 }
-document.addEventListener('keydown',handle);try{
- const key='karasaki.home.opens.v1';
- const visits=(parseInt(localStorage.getItem(key),10)||0)+1;
- localStorage.setItem(key,String(visits));
- document.querySelector('#digits').textContent=String(visits).padStart(6,'0');
- document.querySelector('#count').hidden=false
-}catch{}
+document.addEventListener('keydown',handle);
+async function showVisitorNumber(){
+ if(location.hostname!=='karakara-karasaki.github.io')return;
+ const key='karasaki.visit.number.v1';
+ let number;
+ try { number=Number(sessionStorage.getItem(key)); } catch {}
+ if(!Number.isSafeInteger(number)||number<1){
+  const response=await fetch('https://abacus.jasoncameron.dev/hit/karakara-karasaki.github.io/visits',{
+   credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'
+  });
+  if(!response.ok)return;
+  number=Number((await response.json()).value);
+  if(!Number.isSafeInteger(number)||number<1)return;
+  try { sessionStorage.setItem(key,String(number)); } catch {}
+ }
+ document.querySelector('#digits').textContent=String(number).padStart(6,'0');
+ document.querySelector('#count').hidden=false;
+}
+// If the counter is unavailable, leave it hidden.
+showVisitorNumber().catch(()=>{});
 frame.onclick=pick;
 pick();
 document.querySelectorAll('.expand').forEach(button=>{
