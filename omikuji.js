@@ -18,6 +18,7 @@ function draw(){
 }
 function render(){
  const e=english;
+ el('count').textContent=e?'There are 45,642,864,960,000 possible combinations.':'御籤の文面は全部で45,642,864,960,000通り。';
  page.lang=e?'en':'ja';
  el('lang').textContent=e?'日本語':'English';
  page.querySelector('h1').textContent=e?'Academic Omikuji':'学問御籤';
