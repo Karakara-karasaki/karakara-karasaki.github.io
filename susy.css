@@ -1,0 +1,39 @@
+#partners:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;background:#e5f6f3;width:90%;max-width:1020px;margin:auto;padding:9px 0;border-bottom:1px dashed #34847d}
+#partners button,#susybook button,#susyPortrait{cursor:pointer;font:inherit;color:#075c60;background:transparent;border:0;padding:4px}
+#partners button:hover{text-decoration:underline}
+#susyPortrait{position:fixed;bottom:18px;right:12px;width:min(230px,90vw);z-index:1500}
+#susyPortrait span{display:block;border:2px solid #15364a;background:#fff9ef;color:#15364a;border-radius:16px;padding:9px;font:15px/1.5 system-ui}
+#susyPortrait svg{display:block;overflow:hidden;margin:7px auto 0;background:white;border-radius:9px;transform-origin:50% 98%}
+#susybook{background:white;color:#162b34;padding:10px;width:min(94vw,850px);max-width:96vw;box-sizing:border-box;border:0;border-radius:10px}
+#susybook::backdrop{background:#102530c9}
+#susybook :is(header,footer){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:4px;background:white;color:#162b34!important;font:15px system-ui}
+#susybook :is(button,a){color:#075c60!important}
+#susybook button:disabled{opacity:.35}
+#susybook .sheet{display:block;width:100%;height:70vh;height:70dvh;overflow:auto;padding:0;cursor:zoom-in}
+#susybook img{display:block;width:100%;height:100%;object-fit:contain;max-height:none}
+#susybook .zoom{cursor:zoom-out}
+#susybook .zoom img{width:max(100%,740px);height:auto;max-width:none}
+
+@media (prefers-reduced-motion:no-preference){
+ #partners .partner{border-radius:6px;animation:partnerSearch .8s ease-in-out var(--delay)}
+ #susyPortrait span{animation:susyBubble .42s ease-out, susyBubble .42s ease-out 7.2s;transform-origin:50% bottom}
+}
+@keyframes partnerSearch{50%{background:#ffdf80;box-shadow:0 0 0 3px #ffdf80;transform:translateY(-3px)}}
+@keyframes susyBubble{from{opacity:0;transform:scale(.85)}70%{transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+ #susyPortrait{animation:susyWalk 12.5s linear both}
+ #susyPortrait svg{animation:susySteps .4s 5,susySteps .4s 5 3.3s,susySigh .8s 7.3s forwards,susySteps .4s 6 10s}
+}
+@keyframes susyWalk{
+ 0%{transform:translateX(100%);opacity:0}
+ 5%,94%{opacity:1}
+ 16%,26%{transform:translateX(calc(25% - 25vw))}
+ 43%,80%{transform:translateX(calc(76% - 76vw))}
+ 100%{transform:translateX(-100vw);opacity:0}
+}
+@keyframes susySteps{
+ 0%,50%,100%{transform:translateY(0)}
+ 25%{transform:translateY(-5px) rotate(-5deg)}
+ 75%{transform:translateY(-5px) rotate(5deg)}
+}
+@keyframes susySigh{to{transform:translateY(5px) rotate(-7deg)}}

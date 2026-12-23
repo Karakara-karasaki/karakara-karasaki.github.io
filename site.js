@@ -24,7 +24,7 @@ function route(event){
  if(location.hash==='#miscellany'){location.replace('#personal');return}
  const id=location.hash.slice(1)||'home';
  document.querySelectorAll('nav a').forEach(a=>{
- if(a.hash==='#'+(document.getElementById(id)?.matches('.photo-group,#diary,#academic-diary')?'personal':id)){a.setAttribute('aria-current','page');document.title='Taiyo Karasaki — '+a.textContent}
+ if(a.hash==='#'+(document.getElementById(id)?.matches('.photo-group,#diary,#academic-diary')?'personal':id)){a.setAttribute('aria-current','page');pageTitle(a.textContent)}
  else a.removeAttribute('aria-current')
  });
  requestAnimationFrame(()=>{
@@ -51,7 +51,7 @@ function translateMenu(retro){
  menu.forEach((a,i)=>{
  a.textContent=(retro?japanese:english)[i];
  a.lang=retro?'ja':'en';
- if(a.hasAttribute('aria-current'))document.title='Taiyo Karasaki — '+a.textContent;
+ if(a.hasAttribute('aria-current'))pageTitle(a.textContent);
  });
 
 }
@@ -67,6 +67,12 @@ function changeMode(key){
 swap.onclick=()=>changeMode('d');
 const zoo=document.getElementById('zoo');
 const shortcuts={
+ ir:['IR','名前・所属・連絡先の表示を切り替える',()=>setIR(!document.body.classList.contains('ir'))],
+ uv:['UV','名前・所属・連絡先を再表示する',()=>setIR(false)],
+ ssb:['SSB','配置が左右どちらかに偏る',()=>{breakSymmetry.choose();if(ising.active)ising.command('ssb')}],
+ ising:['ISING','二次元Ising模型を起動・終了',()=>ising.command('ising')],
+ susy:['SUSY','超対称性パートナーを探す・漫画を読む',()=>susy.toggle()],
+ gauge:['gauge','ひらがなをカタカナに変換・もう一度で復元',()=>kanaMode()],
  d:['D','双対変換　昼と夜を切り替える',()=>changeMode('d')],
  kt:['KT','Kennedy–Tasaki変換　黒板モードに切り替える',()=>changeMode('board')],
  '2004':['2004','昔のホームページに切り替える',()=>changeMode('retro')],
@@ -81,16 +87,18 @@ const shortcuts={
 function runShortcut(key){
  keys='';
  if(zoo.open)zoo.close();
- shortcuts[key][2]();
+ if(key==='escape'){susy.close();breakSymmetry.reset();setIR(false);kanaMode(false);ising.command('escape')}
+ if(ising.active&&['t','rg','x','pbc','obc'].includes(key))ising.command(key);
+ else shortcuts[key]?.[2]();
 }
 document.getElementById('lablink').onclick=()=>runShortcut('zoo');
-for(const key of ['t','d','kt','rg','x','2004','kame','photo','escape']){
+for(const key of ['t','d','kt','rg','x','2004','kame','photo','ir','uv','ssb','ising','susy','gauge','escape']){
  const [name,desc]=shortcuts[key],button=document.createElement('button'),kbd=document.createElement('kbd');
  kbd.textContent=name;button.append(kbd,desc);button.onclick=()=>runShortcut(key);
  document.getElementById('zoo-keys').append(button);
 }
 function handle(e){
- if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||album.open||e.target.isContentEditable||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(susy.reading||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||album.open||e.target.isContentEditable||e.target.matches('input:not([type=range]),select,textarea'))return;
  const k=e.key.toLowerCase();
  if(k==='escape'){keys='';if(!zoo.open)runShortcut(k);return}
  if(k.length!==1)return;
@@ -98,7 +106,7 @@ function handle(e){
  last=Date.now();keys=(keys+k).slice(-5);
  // The T in PHOTO must not trigger time reversal.
  if(keys.endsWith('phot'))return;
- const match=['2004','kame','photo','zoo','kt','rg','d','x','t'].find(key=>keys.endsWith(key));
+ const match=['ir','uv','ising','susy','gauge','pbc','obc','ssb','2004','kame','photo','zoo','kt','rg','d','x','t'].find(key=>keys.endsWith(key));
  if(match)runShortcut(match);
 }
 document.addEventListener('keydown',handle);
