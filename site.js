@@ -48,6 +48,7 @@ const menu=Array.from(document.querySelectorAll('nav a'));
 const english=menu.map(a=>a.textContent);
 const japanese=['玄関','研究室','論文こぼれ話','管理人について','発表の記録','お勉強部屋','趣味の部屋','学問御籤'];
 function translateMenu(retro){
+ retro=retro&&!document.body.classList.contains('english');
  menu.forEach((a,i)=>{
  a.textContent=(retro?japanese:english)[i];
  a.lang=retro?'ja':'en';
