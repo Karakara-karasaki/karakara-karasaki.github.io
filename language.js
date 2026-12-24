@@ -48,6 +48,7 @@ const translations = {
   "チャーハン": "Fried rice",
   "カブトムシ@駒場キャンパスコミニティプラザ前": "Japanese rhinoceros beetle outside the Community Plaza, Komaba Campus",
   "コーカサスオオカブト@マレーシア": "Caucasus beetle in Malaysia",
+  "十五十六郎池": "十五十六郎池 (Pond)",
   "亀を捕獲@一二郎池": "Catching a turtle at Ichijiro Pond",
   "ヘビ": "Snake",
   "← 写真一覧": "← Photo albums",
