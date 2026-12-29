@@ -325,11 +325,211 @@ label:after{width:4px;height:4px;bottom:10px}
 #foe small{font:700 12px var(--mono);color:#e4d7ff}
 @media(max-width:580px){.jList{grid-template-columns:1fr}#foe small{display:none}#launchLinks{gap:3px 14px}#launchLinks #janLink{width:95%}.voice button{font-size:12px}}
 @media(max-width:370px){.voice>div{grid-template-columns:1fr 1fr}}
+/* A night lab and the player's paper worksheet */
+body{--cream:#fff3d3;--gold:#ffdc79;--pencil:#312735;--graph:#536862;--rule:#9d9279;--paper:#f7edd3}
+#entry:not([hidden])~footer{display:none}
+body:has(#entry:not([hidden])){background:#11172c}
+body:has(#entry:not([hidden])) header{background:#11172c;box-shadow:none;border-bottom:2px solid #313751}
+nav{width:min(92%,1192px);height:clamp(60px,8.3vh,78px)}
+#logo{width:158px}
+#brand{gap:23px;min-width:0;flex-wrap:nowrap}
+#subtitle{font-size:14px;font-weight:500;color:#c6ccdb;letter-spacing:.04em;white-space:nowrap}
+.tools button,.tools button:hover{border:0;background:transparent;border-radius:0;box-shadow:none}
+.tools button:hover{color:#ffd986}
+.tools{gap:6px}
+#entry{position:relative;z-index:0;min-height:calc(100svh - clamp(60px,8.3vh,78px) - 74px);padding:clamp(22px,5.2vh,70px) 0 0;display:flex;justify-content:center;flex-direction:column;gap:clamp(27px,5.2vh,72px);background-color:#181d37;background-image:radial-gradient(#6a6c9026 .8px,transparent .9px),linear-gradient(175deg,#1c2442 0%,#191e37 66%,#151a32);background-size:6px 6px,auto}
+#landing{width:min(92%,1192px);grid-template-columns:minmax(0,1.29fr) minmax(0,1fr);gap:clamp(28px,4.1vw,56px);align-items:center}
+#leftSide,#selectSide{min-width:0}
+#hero{background:#111525;border:0;padding:0;border-radius:0;box-shadow:0 0 0 3px #0a0f21,0 0 0 5px #59617b,0 7px 0 1px #0a0d22}
+.scenery{margin:11px 0 9px;font-size:13px;gap:10px;color:#e0e1ec}
+.scenery button{border:0;color:var(--gold);font-size:26px;width:40px;height:33px}
+.scenery button:hover{background:#313957}
+#learn{width:100%;position:relative;display:flex;text-align:left;align-items:center;justify-content:flex-start;gap:14px;padding:10px 18px 10px 10px;min-height:86px;color:#fff8da;box-shadow:0 0 0 2px #0f1326,0 4px 0 #0f1326,inset 0 0 0 3px #262f4b,inset 0 0 0 4px #677795;border:2px solid #adbbd4;background:#212944}
+#learn:before,#learn:after{content:'';position:absolute;width:6px;height:6px;background:#ffe29b;box-shadow:0 0 0 2px #222640}
+#learn:before{left:0;top:0}#learn:after{right:0;bottom:0}
+#fine{width:68px!important;flex:none;margin-bottom:-4px}
+#invitation{display:grid;gap:5px;line-height:1.55;font-size:15px}
+#coach{color:#ffdc80;font-size:13px}
+#tryNow{font-size:14px;font-weight:700;margin-left:auto;white-space:nowrap;color:#ffe092;display:flex;gap:11px;align-items:center}
+#tryNow:after{content:'';width:9px;height:15px;background:#ffd56c;clip-path:polygon(0 0,33% 0,33% 20%,66% 20%,66% 40%,100% 40%,100% 60%,66% 60%,66% 80%,33% 80%,33% 100%,0 100%)}
+#learn:hover #tryNow:after{transform:translateX(3px)}
+.sheet{position:relative;color:var(--pencil);background-color:var(--paper);background-image:linear-gradient(#84948916 1px,transparent 1px),linear-gradient(90deg,#84948916 1px,transparent 1px);background-size:16px 16px;padding:22px 25px 24px;box-shadow:0 3px #e9d7aa,0 5px #8c755b,0 8px #dcc597,0 11px #141124,0 0 0 3px #141124}
+.sheet:before{content:'';position:absolute;top:-9px;right:38px;width:80px;height:19px;transform:rotate(4deg);background:#e8b469dc;clip-path:polygon(0 0,100% 0,98% 22%,100% 48%,98% 60%,100% 80%,99% 100%,0 100%,2% 69%,0 57%,2% 42%)}
+.castLine{margin:0 0 8px}
+#modeTitle{color:#2b2831;font-size:21px;letter-spacing:.03em}
+#arcade,#arcade[aria-pressed=true]{color:#4e4752;background:transparent;display:inline-flex;padding:6px 0;border:0;font-weight:700;gap:6px;border-radius:0;letter-spacing:.01em}
+#arcade[aria-pressed=true]{color:#6f2784}
+#arcade path:first-child{fill:#8b73ac}#arcade[aria-pressed=true] path:first-child{fill:#ac67d5}
+.sheet button:focus-visible,.sheet select:focus-visible{outline:2px solid #196656;outline-offset:1px}
+.sheet button:hover,.sheet label:hover{filter:none}
+#examples{position:relative;margin:0 -5px}
+#examples button{width:100%;text-align:left;display:grid;grid-template-columns:19px 6em 1fr;gap:4px;line-height:1.35;padding:10px 7px;min-height:46px;border-bottom:1px solid #887b6145;font-size:15px;position:relative;isolation:isolate}
+#examples button:before{content:'';display:block;width:12px;height:15px}
+#examples b{font-weight:700}#examples span{font:600 14px/1.4 var(--mono);letter-spacing:-.035em;color:#505152;overflow-wrap:anywhere}
+#examples button:hover{background:#e6d6b455}
+#examples button[aria-pressed=true]:after{content:'';position:absolute;inset:3px -2px 2px;background:#ffda79;z-index:-1;clip-path:polygon(0 3%,97% 0,100% 7%,99.4% 46%,100% 91%,96% 96%,1% 100%,0 82%,.5% 53%)}
+#examples button[aria-pressed=true]:before{background:#74432d;clip-path:polygon(0 0,25% 0,25% 16%,50% 16%,50% 32%,75% 32%,75% 41%,100% 41%,100% 60%,75% 60%,75% 68%,50% 68%,50% 84%,25% 84%,25% 100%,0 100%)}
+#examples button[aria-pressed=true] span{color:#422b20}
+#settingsPlace .selects{width:100%;display:grid;grid-template-columns:1.1fr 1.2fr 1fr;gap:12px;min-height:0;padding:16px 0 14px;border-bottom:1px dashed #a79a7e}
+#settingsPlace label:nth-child(2),#settingsPlace i{display:none}
+#settingsPlace label,#settingsPlace label span{min-width:0;width:100%}
+#settingsPlace label small,.castLabel{color:#63584b;letter-spacing:.03em;font:700 12px/1.4 system-ui,sans-serif}
+#settingsPlace label:after{border-color:#7c6144;bottom:11px;height:5px;width:5px;right:4px}
+#settingsPlace select{width:100%;max-width:100%;text-overflow:ellipsis;padding:0 14px 0 0;min-height:30px;font-size:14px;color:#332b32;letter-spacing:-.025em}
+#settingsPlace option{background:#fff4d9;color:#312735}
+.castLabel{display:flex;align-items:baseline;margin:13px 0 10px;gap:13px}
+#name{font-size:14px;font-weight:700;color:#302936}
+#counter{display:block;font-size:12px;font-weight:500;margin-left:auto;color:#63584b}
+#cast{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#cast button{justify-content:flex-end;position:relative;overflow:visible;border:0;border-bottom:2px solid #bdb299;background:transparent;border-radius:0;min-height:36px}
+#cast .person span{position:absolute;clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+#cast button[aria-pressed=true]{background:#f9d277;border-color:#462e30;box-shadow:0 0 0 2px #462e30}
+#cast button:not([aria-pressed=true]):hover{background:#decfac;transform:translateY(-2px)}
+#cast canvas{height:auto;aspect-ratio:52/50}
+#enter{margin-top:21px;font-size:17px;padding:13px 16px;border-radius:0;box-shadow:0 3px #cc7742,0 6px #0d1020,inset 0 3px #fff0ad;letter-spacing:.06em}
+#enter:active{box-shadow:0 1px #bd6c37}
+#hubs{width:min(92%,1192px);margin:0 auto;display:flex;justify-content:space-evenly;gap:0;border-top:1px solid #515975;padding:10px 0}
+#hubs button,#hubs #daily{display:flex;flex:1;min-height:45px;background:transparent;border:none;color:#ede7d9;border-radius:0;letter-spacing:.01em;gap:11px;font-weight:600;font-size:14px;padding:7px 2px;position:relative;white-space:nowrap}
+#hubs button+button:before{content:'';position:absolute;left:0;top:25%;height:50%;border-left:1px solid #464c6b}
+#hubs button:hover{color:#ffdd82;background:#ffffff08}
+#hubs #show span{display:inline}
+#launchLinks{background:transparent;gap:30px;padding:8px 0 14px;border-top:0}
+#launchLinks button{font-size:12px;color:#b2b6cc}
+footer .selects{grid-template-columns:1fr 1fr}
+footer .selects label span{min-width:0}
+footer .selects select{width:100%}
+#panel{border-radius:1px;border:2px solid #a9b4cc;box-shadow:0 0 0 3px #11152b,inset 0 0 0 3px #282c47,inset 0 0 0 4px #505775,0 15px 50px #0006}
+#panel button,.gold,.secondary{border-radius:2px}
+#panel[data-page=help] p{margin:4px 0 12px}
+#panel[data-page=help] h3{margin:14px 0 0}
+#panel[data-page=tutorial],#panel[data-page=taught]{max-width:min(94vw,608px)}
+#route{list-style:none;display:flex;padding:0;gap:8px;margin:4px 0 15px}
+#route li{flex:1;color:#b3bad0;padding:6px 0;text-align:center;border-bottom:3px solid #434c69;font-size:14px;font-weight:600}
+#route .now{color:var(--gold);border-color:currentColor}#route .cleared{color:#88dfc2;border-color:currentColor}
+#route .cleared:before{content:'✓ ';font:inherit}
+#miniBoard,.chalkExample{cursor:text;position:relative;text-align:center;background:#1c4645;box-shadow:inset 0 0 0 2px #673e32,inset 0 0 0 5px #d29059,inset 0 0 0 7px #392428;padding:25px 18px 22px}
+#trial,.chalkExample{color:#fff7e0;font:700 clamp(21px,4vw,27px)/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:break-word}
+#trial span{color:#8febc4}
+#trial u{color:#273535;background:#ffdd79;text-decoration:none;position:relative}
+#trial u.blank:after{content:'';position:absolute;left:12%;right:12%;height:.18em;bottom:.16em;border:1.5px solid #273535;border-top:0}
+#miniBoard.mistake{background:#4e4048}
+#meaning{margin-top:8px;color:#cfe1d7;font-size:14px;line-height:1.5}
+#practiceKey{position:absolute;bottom:35%;left:50%;height:24px;width:2px;opacity:.01;font-size:18px;cursor:text;border:0;padding:0}
+.teach{display:flex;gap:16px;align-items:center;margin:18px 0 10px}
+.teach canvas{width:70px;flex:none}
+.teach b{font-size:14px;color:var(--gold)}
+.teach p{color:var(--cream);margin:4px 0 0;line-height:1.65}
+.trialFoot{display:flex;justify-content:space-between;align-items:center;padding:9px 0 0;border-top:1px solid #4a4f68;font-size:13px}
+.trialFoot span{color:#b4ead8}
+.trialFoot button,#backToDesk{color:#c6cbe1;padding-block:9px}
+.chalkExample{font-size:clamp(15px,3.1vw,21px);text-align:left}.chalkExample b{color:#ffe291}
+#panel[data-page=taught] .row{margin-bottom:5px}
+.trialSummary{border-top:1px solid #4a4f68;padding-top:12px}
+@media(max-width:1080px){
+ #landing{gap:30px;grid-template-columns:1.14fr 1fr}
+ .sheet{padding:18px 17px 21px}
+ #settingsPlace .selects{gap:8px}
+ #settingsPlace select{font-size:13px}
+ #examples button{font-size:14px;grid-template-columns:16px 5.4em 1fr;min-height:41px;padding:8px 5px}
+ #examples span{font-size:13px}
+ #learn{gap:9px;padding:9px 12px 9px 6px}
+ #fine{width:53px!important}#invitation{font-size:13px}
+ #tryNow{font-size:13px;gap:5px}
+ #subtitle{font-size:12px}#brand{gap:12px}
+}
+@media(max-width:880px){
+ #subtitle{display:none}
+ #landing{width:min(91%,530px);grid-template-columns:minmax(0,1fr);gap:22px}
+ #entry{padding-top:20px;gap:24px}
+ #learn{min-height:70px}
+ #hubs{gap:4px;padding:8px 0}
+ #hubs button,#hubs #daily{font-size:13px}
+ .scenery{margin:7px 0 4px}
+}
+@media(max-width:640px){
+ nav{width:94%;height:54px;gap:6px}
+ .tools{gap:3px;padding:0;border:0}.tools button{width:31px;height:33px}
+ #logo{width:122px}
+ #modeTitle{font-size:18px}
+ #landing{width:min(91%,450px);gap:16px}
+ #entry{padding-top:16px;gap:20px}
+ .sheet{padding:13px 15px 15px}
+ .sheet:before{width:58px;right:25px;height:13px;top:-6px}
+ .castLine{margin-bottom:1px}
+ #fine{width:48px!important}
+ #learn{min-height:64px}
+ #coach{font-size:12px}
+ #invitation{font-size:12px;line-height:1.45;gap:2px}
+ #tryNow{font-size:12px}
+ #settingsPlace .selects{padding:10px 0 9px}
+ #settingsPlace label small,.castLabel{font-size:11px}
+ .castLabel{margin:8px 0}
+ #name{font-size:12px}
+ #examples button{min-height:34px;font-size:13px;padding-block:7px}
+ #examples span{font-size:12px}
+ #cast{gap:4px}
+ #cast button{min-height:30px}
+ #enter{margin-top:18px;padding-block:11px;font-size:16px}
+ .scenery{font-size:12px;margin:5px 0 3px}
+ .scenery button{height:30px}
+ #hubs button,#hubs #daily{flex-direction:column;gap:4px;font-size:11px;padding-block:3px}
+ #hubs button+button:before{display:none}
+ #hubs button svg{width:20px;height:20px}
+ #launchLinks{gap:14px;flex-wrap:wrap;line-height:1.4;padding:8px}
+ #launchLinks button{font-size:11px}
+ .teach canvas{width:53px}.teach{gap:9px;margin:12px 0}
+ #panel[data-page=tutorial] .inner{padding:14px}
+ #route{margin:0 0 9px}#route li{font-size:12px}
+ .trialFoot{font-size:12px}
+ .teach p{font-size:13px}
+}
+@media(max-width:380px){
+ #logo{width:94px}.tools button{width:29px}
+ .sheet{padding:11px 10px 14px}
+ #settingsPlace .selects{grid-template-columns:1fr 1.15fr 1fr;gap:6px}
+ #settingsPlace select{font-size:11.5px}
+ #examples button{font-size:12px;grid-template-columns:14px 5em 1fr}#examples span{font-size:11.5px}
+ #hello{font-size:11px}#tryNow{font-size:11px}#fine{width:40px!important}
+ #hubs button,#hubs #daily{font-size:10px}
+ #trial{font-size:18px}
+}
+@media(min-width:881px) and (max-height:760px){
+ #entry{padding-top:20px;gap:23px}
+ #landing{width:min(92%,1110px)}
+ #hubs{padding:5px 0}
+ #launchLinks{padding:4px 0}
+}
+@media(max-height:520px){
+ #panel[data-page=tutorial] .inner{padding:10px 14px}
+ #panel[data-page=tutorial] .dialogTop{padding:5px 0}
+ #miniBoard{padding:14px}
+ #route{margin:0 0 6px}
+ .teach{margin:7px 0}.teach canvas{width:45px}
+}
+#arcade{white-space:nowrap}
+#examples span{min-width:0}
+#panelTitle:focus{outline:0}
+#learn{cursor:pointer}
+#examples button b{text-align:left}
+@media(max-width:640px){
+ #invitation{text-wrap:balance}
+ #arcade{font-size:11px}
+ .trialFoot{gap:6px;flex-wrap:wrap}
+ #settingsPlace select{min-height:32px}
+ #hubs button,#hubs #daily{white-space:normal;text-align:center}
+ #trial u.blank{white-space:pre}
+ #panel[data-page=tutorial]{max-height:92dvh}
+}
+@media(max-width:380px){
+ #hubs{width:97%}
+ #learn{padding-inline:5px 9px;gap:7px}
+ #modeTitle{font-size:16px}
+}
 </style>
 </head>
 <body>
 <header><nav>
-<button id="brand" aria-label="TypeLab Home"><canvas id="logo" width="75" height="15" aria-label="TypeLab"></canvas></button>
+<button id="brand" aria-label="TypeLab Home"><canvas id="logo" width="75" height="15" aria-label="TypeLab"></canvas><span id="subtitle"></span></button>
 <button id="rankBtn" class="flat" aria-label="Career"><i data-icon="cap"></i><div><b id="rank"></b><div class="track"><div id="xp"></div></div></div></button>
 <div class="tools">
 <button id="book" class="flat"><i data-icon="book"></i></button>
@@ -340,12 +540,21 @@ label:after{width:4px;height:4px;bottom:10px}
 </nav></header>
 <main>
 <section id="entry"><div id="landing">
-<div id="leftSide"><div id="hero"><canvas id="titleScene" width="320" height="174"></canvas></div>
-<div class="scenery"><button id="prev" aria-label="Previous">‹</button><span id="themeLabel"></span><button id="nextTheme" aria-label="Next">›</button></div><div id="hubs"><button id="daily"></button><button id="ranking"></button><button id="readGuide"></button></div></div>
-<div id="selectSide"><div class="castLine"><h1 id="castTitle"></h1><span id="counter"></span><button id="arcade"></button></div>
-<div id="cast"></div><div class="bio"><b id="name"></b><span id="bio"></span></div>
+<div id="leftSide"><div id="hero"><canvas id="titleScene" aria-hidden="true" width="320" height="174"></canvas></div>
+<div class="scenery"><button id="prev" aria-label="Previous">‹</button><span id="themeLabel"></span><button id="nextTheme" aria-label="Next">›</button></div><button id="learn"><canvas id="fine" width="62" height="58" aria-hidden="true"></canvas><span id="invitation"><b id="coach"></b><span id="hello"></span></span><strong id="tryNow"></strong></button></div>
+<div id="selectSide">
+<div class="sheet">
+<div class="castLine"><h1 id="modeTitle"></h1><button id="arcade"></button></div>
+<div id="examples" role="group" aria-labelledby="modeTitle"></div>
+<div id="settingsPlace"></div>
+<div class="castLabel"><b id="castTitle"></b><span id="name"></span><span id="counter"></span></div>
+<div id="cast" role="group" aria-labelledby="castTitle"></div>
+<span id="bio" hidden></span>
+</div>
 <button id="enter" class="gold"></button></div>
-</div></section>
+</div>
+<div id="hubs"><button id="daily"></button><button id="janLink"></button><button id="readGuide"></button><button id="ranking"></button><button id="show" class="flat"><i data-icon="film"></i><span></span></button></div>
+</section>
 <section id="room" hidden>
 <canvas id="lab" aria-hidden="true"></canvas>
 <div id="frame">
@@ -387,7 +596,6 @@ label:after{width:4px;height:4px;bottom:10px}
 <label><i data-icon="pages"></i><span><small>MODE</small><select id="mode" aria-label="Mode"></select></span></label>
 <label><i data-icon="levels"></i><span><small>COURSE</small><select id="level" aria-label="Course"></select></span></label>
 <label><i data-icon="translate"></i><span><small>HINT</small><select id="hint" aria-label="Hint"></select></span></label>
-<button id="show" class="flat"><i data-icon="film"></i><span></span></button>
 </div>
 </footer>
 <section id="launchLinks"></section>
@@ -732,7 +940,7 @@ function guest(x,y,n,jump,err){
    else{r(a-2,b-2,4,5,k);r(a-1,b-1,1,1,white)}
  };
  if(n===4){
-  // Professor Finn: silver curls, a teal cardigan, and a star pin.
+  // Professor Fine: silver curls, a teal cardigan, and a star pin.
   const hair='#fff9e9',shadow='#bfcade',skin='#ffcdac';
   for(let s of [-1,1]){
    dot(x+s*14,y-2,7,shadow);dot(x+s*14,y+6,4,'#f2ad85');r(x+s*15-1,y+6,3,3,blush)
@@ -895,7 +1103,13 @@ if(!calm.matches)physics(t-since,flare);if(w>330){star(9,32+Math.floor(t/1100)%2
 new ResizeObserver(resize).observe($('room'));
 window.addEventListener('resize',resize);
 resize();setInterval(()=>{if(!document.hidden&&!calm.matches&&!$('room').hidden)draw()},66);
-return{gallery,resize,preview(cv,n,e,motion,u){
+return{gallery,resize,face(cv,n,cheer=false){
+ const old=[c,w,h,m,t,avatar,rand,action];
+ init(cv,n);t=1110;action=cheer?'idea':'';
+ // Draw a portrait in the character picker and the professor's dialogue window.
+ h=92;m+=1;scientist(cheer?310:3000);
+ [c,w,h,m,t,avatar,rand,action]=old
+},preview(cv,n,e,motion,u){
  const old=[c,w,h,m,t,avatar,rand,action];init(cv,n);action=motion;t=u+1100;
  fade('#193e42','#365967');stars(23);woodDesk();scientist(u);physics(u,e);
  [c,w,h,m,t,avatar,rand,action]=old
@@ -984,7 +1198,7 @@ function soundPanel(){
 }
 
 const bank=JSON.parse($('data').textContent), lessons=bank.lessons;
-const modes=['term','phrase','sentence'],names=['Vocabulary','Expressions','Sentences'];
+const modes=['term','phrase','sentence'],names=['Terms','Phrases','Sentences'];
 const limits=[60,90,120,150,180],xpNeed=[0,120,400,1000,2100,4000];
 const storeKey='typelab.5';
 const randomItem=items=>items[Math.floor(Math.random()*items.length)];
@@ -1017,7 +1231,7 @@ function rankPaint(){
 function prefs(){
  roster();
  document.documentElement.lang=l('ja','en');
- options('mode',l(['物理用語','論文表現','論文英文'],names),profile.mode);
+ options('mode',modes.map((_,i)=>modeLabel(i)),profile.mode);
  options('level',levels().map((s,i)=>s+' · '+limits[i]+'s'),profile.level);
  options('hint',l(['日本語','Easy English','日英併記','非表示'],['Japanese','Easy English','Both','None']),profile.hint);
  $('lang').textContent=l('EN','JA');
@@ -1071,7 +1285,7 @@ function refill(){
 }
 function drawCard(){
  const s=current().text;
- $('category').textContent=exercise?l('復習','REVIEW'):names[profile.mode].toUpperCase()+(card.paper?' · '+card.paper.year:'');
+ $('category').textContent=exercise?l('復習','REVIEW'):modeLabel(profile.mode).toUpperCase()+(card.paper?' · '+card.paper.year:'');
  $('qid').textContent='Q.'+String(records.length+1).padStart(2,'0')+(exercise?' / '+practiceItems.length:'');
  $('target').className=s.length>40?'long':s.length>19?'medium':'';
  $('chalk').style.opacity=s.length>19?'.065':'';
@@ -1104,6 +1318,7 @@ function focusGame(){$('keyboard').value='';$('keyboard').focus({preventScroll:t
 function start(){
  if(state==='live')return;
  if(state!=='ready'&&state!=='paused')return;
+ document.querySelector('footer').append(document.querySelector('.selects'));
  $('launchLinks').hidden=true;$('entry').hidden=true;$('room').hidden=false;art.resize();window.scrollTo(0,0);
  state='live';startTime=performance.now();focusGame();hud();unlock();if(profile.mode===0)readTerm(current().text);
  if(innerWidth<741)$('board').scrollIntoView({block:'nearest'});
@@ -1203,17 +1418,17 @@ function item(rec){
  let text=[...q.text].map((ch,i)=>rec.wrong.includes(i)?'<mark>'+(ch===' '?'␣':escapeHTML(ch))+'</mark>':escapeHTML(ch)).join('');
  let sentence=escapeHTML(d.sentence.text).replace(new RegExp(d.phrase.text.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&'),'i'),m=>'<b>'+m+'</b>');
  let paper=d.paper;
- let ref=paper?paper.name+' · <a href="https://doi.org/'+paper.doi+'" target="_blank" rel="noopener noreferrer">'+paper.title+' ↗</a>'+(paper.evidence?'<br>'+paper.journal+' · DOI '+paper.doi+' · <a href="'+paper.licenseUrl+'" target="_blank" rel="noopener">CC BY 3.0</a> · <a href="'+paper.evidence+'" target="_blank" rel="noopener">'+l('掲載版','Source')+'</a><br>'+l('要旨から一部抜粋。英文は原文のまま、日本語訳を追加。','Excerpt from the abstract. Original English, Japanese translation added.'):''):l('要旨の表現','From the abstract')+' · '+d.phrase.text+'<br>'+src.authors+' · <a href="https://arxiv.org/abs/'+d.source+'" target="_blank" rel="noopener noreferrer">'+src.title+' ↗</a>';
+ let ref=paper?paper.name+' · <a href="https://doi.org/'+paper.doi+'" target="_blank" rel="noopener noreferrer">'+paper.title+' ↗</a>'+(paper.evidence?'<br>'+paper.journal+' · DOI '+paper.doi+' · <a href="'+paper.licenseUrl+'" target="_blank" rel="noopener">CC BY 3.0</a> · <a href="'+paper.evidence+'" target="_blank" rel="noopener">'+l('掲載版','Source')+'</a><br>'+l('要旨から一部抜粋。英文は原文のまま、日本語訳を追加。','Excerpt from the abstract. Original English, Japanese translation added.'):''):l('要旨のフレーズ','From the abstract')+' · '+d.phrase.text+'<br>'+src.authors+' · <a href="https://arxiv.org/abs/'+d.source+'" target="_blank" rel="noopener noreferrer">'+src.title+' ↗</a>';
  let tag=rec.newItem?l('未挑戦','New'):!rec.done?l('未完了','Unfinished'):rec.wrong.length?l('要復習','Review'):'✓';
- let tryIt=state==='paused'?'':'<div class="mini">'+(paper?'<button class="guideJump" data-do="read'+d.id+'">'+l('論文解説','Read guide')+'</button>':'')+(rec.mode!==1?btn('phrase'+d.id,l('表現を打つ','Try phrase')):'')+btn('sentence'+d.id,l('例文を打つ','Try sentence'))+'</div>';
- return '<article><small>'+tag+' · '+names[rec.mode]+'</small><strong>'+text+'</strong><div>'+q.ja+'</div><div>'+q.en+'</div><p>'+(paper?.evidence?l('原文抜粋','Excerpt'):l('練習例','Practice'))+' · '+sentence+'</p>'+(rec.mode===2?'':'<div>'+d.sentence.ja+'</div>')+'<small class="source">'+ref+'</small>'+tryIt+'</article>'
+ let tryIt=state==='paused'?'':'<div class="mini">'+(paper?'<button class="guideJump" data-do="read'+d.id+'">'+l('論文解説','Read guide')+'</button>':'')+(rec.mode!==1?btn('phrase'+d.id,l('フレーズを打つ','Try phrase')):'')+btn('sentence'+d.id,l('例文を打つ','Try sentence'))+'</div>';
+ return '<article><small>'+tag+' · '+modeLabel(rec.mode)+'</small><strong>'+text+'</strong><div>'+q.ja+'</div><div>'+q.en+'</div><p>'+(paper?.evidence?l('原文抜粋','Excerpt'):l('練習例','Practice'))+' · '+sentence+'</p>'+(rec.mode===2?'':'<div>'+d.sentence.ja+'</div>')+'<small class="source">'+ref+'</small>'+tryIt+'</article>'
 }
 const retryable=a=>a.filter(d=>d.wrong.length||!d.done);
 function result(){
  let a=profile.saved,errors=retryable(a.records);
  display('result',a.exercise?l('復習結果','Review complete'):l('研究レポート','Lab report'),
  '<div class="summary"><div><b>'+a.points+'</b>'+l(a.exercise?'文字':'引用',a.exercise?'KEYS':'CITATIONS')+'</div><div><b>'+a.acc+'%</b>'+l('正確さ','Accuracy')+'</div><div><b>'+a.best+'</b>'+l('最大コンボ','Best combo')+'</div></div>'+
- '<p>'+names[a.mode]+' · '+(a.exercise?l('復習','Review'):levels()[a.level])+' · '+a.done+l(' 問完了',' solved')+' · +'+a.xp+' RP'+(a.exercise?'':'<br>'+l('自己ベスト','Personal best')+'　'+a.hi+' CIT · +'+a.plus+' s')+'</p>'+
+ '<p>'+modeLabel(a.mode)+' · '+(a.exercise?l('復習','Review'):levels()[a.level])+' · '+a.done+l(' 問完了',' solved')+' · +'+a.xp+' RP'+(a.exercise?'':'<br>'+l('自己ベスト','Personal best')+'　'+a.hi+' CIT · +'+a.plus+' s')+'</p>'+
  (!a.exercise?'<div class="earned">'+(a.accepted?l('採択 +50 RP','Accepted +50 RP'):l('採択まであと '+(goals[a.level]-a.points)+' 文字',(goals[a.level]-a.points)+' keys to acceptance'))+(a.prize?l('　★ 無ミス賞 +100 RP',' · Flawless +100 RP'):'')+(a.arcade?'　'+l(a.done+' 体撃破',a.done+' defeated'):'')+(a.up?'　↑ '+ranks()[rankOf()]:'')+'</div>':'')+
  '<div class="row">'+(errors.length?btn('retry',l('ミス・未完了を復習','Retry misses & unfinished')+' ('+errors.length+')',true):'')+btn('again',l('もう一度','Again'),!errors.length)+btn('home',l('ホーム','Home'))+'</div>'+
  (a.records.length?'<h3>'+l('今回の問題','This session')+'</h3>'+a.records.map(item).join(''):''));reportExtras(a)
@@ -1221,32 +1436,27 @@ function result(){
 function notebook(){
  let m=profile.mode,seen=Object.values(profile.seen).filter(a=>a.mode===m&&allCards().some(d=>d.id===a.id)),errors=retryable(seen);
  let all=allCards().map(d=>profile.seen[m+':'+d.id]||{id:d.id,mode:m,done:false,newItem:true,wrong:[]});
- display('book',l('研究ノート','Notebook'),'<p>'+names[m]+' · '+seen.filter(s=>s.done).length+' / '+allCards().length+l(' 問クリア',' completed')+'<br>'+l('論文を題材にした練習問題です。原文を使った箇所には出典と利用条件を表示しています。','Original exercises inspired by papers. Licensed excerpts include credits.')+'</p>'+
+ display('book',l('研究ノート','Notebook'),'<p>'+modeLabel(m)+' · '+seen.filter(s=>s.done).length+' / '+allCards().length+l(' 問クリア',' completed')+'<br>'+l('論文を題材にした練習問題です。原文を使った箇所には出典と利用条件を表示しています。','Original exercises inspired by papers. Licensed excerpts include credits.')+'</p>'+
  '<div class="row">'+(errors.length&&state==='ready'?btn('weak',l('苦手な問題を練習','Practice misses')+' ('+errors.length+')',true):'')+(profile.saved&&state==='ready'?btn('last',l('前回の結果','Last report')):'')+'</div>'+
  all.map(a=>item(a)).join(''))
 }
 function career(){
  display('career',l('研究者の歩み','Research career'),'<div class="refLine">'+escapeHTML(profile.nick)+' · '+escapeHTML(profile.lab)+' Lab · '+l('架空の研究室','Fictional lab')+'</div><p>'+profile.xp+' RP · '+l('3モード共通の研究成果ポイントで昇進します。各モードは300引用ごとに1レベル上がります。','Research points drive your career. Each mode gains a level every 300 citations.')+'</p>'+modeLines()+
  '<h3>'+l('昇進','Promotion')+'</h3>'+ranks().map((r,i)=>'<div class="progressRow '+(i===rankOf()?'active':'')+'"><b>'+(i<=rankOf()?'✓ ':'')+r+'</b><span>'+xpNeed[i]+' RP</span></div>').join('')+
- '<h3>'+l('隠し称号','Secret badges')+'</h3>'+shelf()+'<p>'+storageNote()+'</p>'+(state==='ready'?'<button id="purge">'+l('この端末の第5版の記録を消去','Erase local v5 progress')+'</button>':''));
+ '<h3>'+l('隠し称号','Secret badges')+'</h3>'+shelf()+'<p>'+storageNote()+'</p>'+(state==='ready'?'<button id="purge">'+l('この端末の記録を消去','Erase local progress')+'</button>':''));
  backupButtons();
  if($('purge'))$('purge').onclick=()=>{
-  if(!confirm(l('第5版の記録、称号、音の設定をこの端末から消去します。元には戻せません。','Delete v5 records, badges and preferences on this device? This cannot be undone.')))return;
+  if(!confirm(l('TypeLabの記録、称号、音の設定をこの端末から消去します。元には戻せません。','Delete TypeLab records, badges and preferences on this device? This cannot be undone.')))return;
   try{localStorage.removeItem(storeKey);location.reload()}catch{alert(storageNote())}
  }
 }
 function storageNote(){return persist?l('このブラウザに記録します。','Progress is saved in this browser.'):l('保存機能が使えないため、記録はこの画面を閉じるまで有効です。','Storage unavailable. Progress lasts until you close this page.')}
-function help(){
- display('help',l('遊び方','How to play'),l(
- '<p>黒板の英文を、空白や大文字、句読点も含めてそのまま入力します。スペースキーで開始。スマホでは「研究を始める」を押し、英語キーボードを使ってください。ミスしても削除は不要です。</p><h3>3つのモード</h3><p>用語・表現・英文の各56問。標準問題はコースに応じて36問中16問を出題します。名論文の4コースは各5問を一巡ごとに並べ替えます。本のアイコンから現在の問題集を読めます。「論文解説」では20本のガイドを選べます。</p><h3>コンボと昇進</h3><p>正しい1文字でゲーム内の引用が1増えます。1問以上完成して終了すると、引用数と同じRPを獲得。採択で50 RP、さらにノーミスなら100 RP。帽子から昇進と称号を確認できます。連続25・50・100・150・200文字で順に1〜5秒延長します（1プレイ最大15秒）。ミスで連続記録が切れます。バトルでは1問ごとにFP Ghostを1体倒します。</p><h3>復習</h3><p>Escで一時停止。終了後は赤く印のついた文字を確認し、ミスした問題だけを時間無制限で練習できます。復習ではRPは増えません。</p>',
- '<p>Type the text exactly, including spaces, capitals and punctuation. Press Space to start. On mobile, tap Start and use an English keyboard. No backspace is needed.</p><h3>Three modes</h3><p>Each mode includes 36 core prompts and four paper sets of five. The core deck draws 16 by length. Each paper set reshuffles after five.</p><h3>Combos & career</h3><p>Each correct character earns one citation. Complete at least one prompt to earn the same number of RP. Acceptance adds 50 RP and a flawless acceptance adds another 100. In battle mode, each completed prompt defeats an FP Ghost. Mistakes break the combo. A special animation plays every five perfect prompts. Tap your rank to see your RP.</p><h3>Review</h3><p>Esc pauses play. Check red marks after a round and retry mistakes without a timer. Review does not earn RP.</p>')+'<p>'+storageNote()+'</p>')
-}
 function closeView(){
  stopVoice();stopSample();clearInterval(watch);daily=null;
  if(view==='intro'){openGuide(selectedPaper);return}
  if(view==='guide'&&guideOrigin){returnFromGuide();return}
  panel.close();
- if(state==='ready'&&view==='audio')$('sound').blur();
+ if(state==='ready'&&['audio','tutorial','taught','help'].includes(view))document.activeElement.blur();
  if(state==='finished')reset();
  else if(state==='paused')start();
  else if(view==='result')reset()
@@ -1347,8 +1557,8 @@ function openGuide(id){
   '<section class="reading"><div class="refLine">'+(papers.indexOf(row)+1).toString().padStart(2,'0')+' / 20　 ·　'+escapeHTML(q.name)+'　 ·　'+q.year+'</div>'+
   '<h1>'+escapeHTML(paperTitle(row))+'</h1><p>'+escapeHTML(q['idea'+lang])+'</p>'+
   '<div class="sample"><small>'+l(q.evidence?'原文抜粋':'練習例文',q.evidence?'FROM THE ABSTRACT':'PRACTICE SENTENCE')+'</small><div lang="en">'+sample+'</div><p lang="ja">'+escapeHTML(q.ja)+'</p></div>'+
-  '<h3>'+l('表現の使い方','How to use it')+'</h3><p>'+escapeHTML(q['usage'+lang])+'</p>'+
-  '<div class="row">'+btn('guidePhrase',l('表現を打つ','Type the phrase'),true)+btn('guideSentence',l('英文を打つ','Type the sentence'))+'</div>'+
+  '<h3>'+l('フレーズの使い方','How to use it')+'</h3><p>'+escapeHTML(q['usage'+lang])+'</p>'+
+  '<div class="row">'+btn('guidePhrase',l('フレーズを打つ','Type the phrase'),true)+btn('guideSentence',l('英文を打つ','Type the sentence'))+'</div>'+
   '<div class="credits"><div>'+l('参考論文','REFERENCE')+'</div>'+escapeHTML(q.name)+' ('+q.year+'). <a href="https://doi.org/'+q.doi+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(q.title)+' ↗</a>'+
   (q.evidence?'<br>'+q.journal+' · DOI '+q.doi+' · <a href="'+q.licenseUrl+'" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · <a href="'+q.evidence+'" target="_blank" rel="noopener noreferrer">'+l('掲載版','Source')+'</a><br>'+l('要旨の一部を原文のまま抜粋。日本語訳と解説はTypeLabで作成。','Unmodified excerpt from the abstract. Japanese translation and commentary by TypeLab.'):
   '<br>'+l('論文のテーマに沿ってTypeLabが作成した例文です。','TypeLab wrote the practice sentence to illustrate the topic.'))+'</div></section>'+
@@ -1365,7 +1575,7 @@ const team=[
  ['観測屋','Stargazer','星を追う観測屋','The stargazer','流星群の夜は、研究室の屋上へ。','Up on the roof for every meteor shower.'],
  ['実験屋','Inventor','ゴーグルの実験屋','The experimentalist','装置の修理はお手のもの。','Can fix almost any instrument.'],
  ['三毛先生','Calico','三毛の先生','Professor Calico','黒板の前が一番の日なた。','Loves a sunny blackboard.'],
- ['フィン教授','Prof. Finn','白髪のフィン教授','Professor Finn','難問は冗談と一緒に出す。','Never sets a puzzle without a joke.'],
+ ['ファイン教授','Prof. Fine','ファイン教授','Professor Fine','難問は冗談と一緒に出す。','Never sets a puzzle without a joke.'],
  ['カメ博士','Tortoise','カメ博士','Dr. Tortoise','一行ずつ、納得するまで。','Checks each line at a measured pace.'],
  ['クロ','Kuro','理論猫のクロ','Kuro the cat','符号の間違いを見逃さない。','Always spots a missing minus sign.'],
  ['ロボ助手','Bit','計算助手ビット','Bit the robot','答えが出るとアンテナが光る。','A bright idea lights up the antenna.']
@@ -1375,12 +1585,14 @@ const allCards=()=>lessons.filter(d=>(d.pack||0)===profile.pack);
 const scenes=()=>l(['深夜の研究室','屋上の観測室','夕暮れの講義室','研究ノート'],['Midnight Lab','Observatory','After Class','Notebook']);
 const unlockAt=[0,120,400,1000];
 function roster(){
+ if(state==='ready')$('settingsPlace').append(document.querySelector('.selects'));
+ setupDesk();
  updateLaunch();
  options('pack',packs(),profile.pack);
- $('castTitle').textContent=l('研究者を選ぶ','Choose a researcher');
- $('cast').innerHTML=team.map((a,j)=>'<button class="person" data-n="'+j+'"><canvas width="88" height="93"></canvas><span>'+a[+profile.en]+'</span></button>').join('');
- $('cast').querySelectorAll('canvas').forEach((cv,i)=>art.gallery(cv,-1,i));
- $('enter').innerHTML=ico('play')+l('研究を始める','Start typing')+' <kbd>SPACE</kbd>';
+ $('castTitle').textContent=l('研究者','Researcher');
+ $('cast').innerHTML=team.map((a,j)=>'<button class="person" data-n="'+j+'"><canvas width="52" height="50"></canvas><span>'+a[+profile.en]+'</span></button>').join('');
+ $('cast').querySelectorAll('canvas').forEach((cv,i)=>art.face(cv,i));
+ $('enter').innerHTML=ico('play')+l('スタート','Start typing')+' <kbd>SPACE</kbd>';
  choose(profile.avatar);
 }
 let previewTheme=0;
@@ -1392,8 +1604,9 @@ function renderScene(){
 function choose(n){
  profile.avatar=n;
  for(let b of $('cast').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.n===n);
- $('counter').textContent='0'+(n+1)+' / 08';
- $('name').textContent=team[n][2+(+profile.en)];
+ $('counter').textContent=(n+1)+' / 8';
+ $('name').textContent=team[n][+profile.en];
+ for(const b of $('cast').querySelectorAll('button')){const a=team[+b.dataset.n];b.title=a[+profile.en]+'　'+a[4+(+profile.en)]}
  $('bio').textContent=team[n][4+(+profile.en)];
  art.select(n);renderScene();
 }
@@ -1438,7 +1651,7 @@ function demoScene(){
 function reportExtras(a){
  if(a.exercise||!a.done)return;
  let target=lessons.find(d=>d.id===a.records.find(r=>r.done).id);
- let n=document.createElement('div');n.innerHTML='<div class="snapshot"><canvas width="90" height="95"></canvas><div><small>'+l('今日の表現','TODAY’S PHRASE')+'</small><br><strong>'+escapeHTML(target.phrase.text)+'</strong><br>'+target.phrase.ja+'</div></div>';
+ let n=document.createElement('div');n.innerHTML='<div class="snapshot"><canvas width="90" height="95"></canvas><div><small>'+l('今日のフレーズ','TODAY’S PHRASE')+'</small><br><strong>'+escapeHTML(target.phrase.text)+'</strong><br>'+target.phrase.ja+'</div></div>';
  $('content').querySelector('.row').after(n);art.gallery(n.querySelector('canvas'),-1,profile.avatar)
 }
 
@@ -1446,9 +1659,11 @@ const goals=[100,225,400,625,900],gates=[25,50,100,150,200];
 let streak=0,plus=0,pulse=0;
 function refreshHub(){
  soundLabel();
- $('daily').innerHTML=ico('time')+'Daily Paper';
- $('ranking').innerHTML=ico('star')+l('記録・順位','Ranking');
- $('readGuide').innerHTML=ico('pages')+l('論文解説','Library');
+ $('daily').innerHTML=stamp('clock')+l('今日の論文','Daily Paper');
+ $('janLink').innerHTML=stamp('calendar')+l('1月の31本','January');
+ $('ranking').innerHTML=stamp('cup')+l('自己ベスト','My records');
+ $('readGuide').innerHTML=stamp('book')+l('論文解説','Paper guide');
+ $('show').innerHTML=stamp('film')+'<span>'+l('演出を見る','Preview')+'</span>';
  $('arcade').setAttribute('aria-pressed',String(profile.arcade));
  $('arcade').innerHTML=enemy+l(' バトル ',' Battle ')+(profile.arcade?'ON':'OFF');
  $('arcade').title=l('1文字ごとにFP Ghostを攻撃','Each correct key hits the FP Ghost');
@@ -1476,7 +1691,7 @@ function keyBonus(){
  if(streak===200)streak=0
 }
 function modeLines(){
- return profile.byMode.map((c,i)=>'<div class="progressRow"><b>'+l(['物理用語','論文表現','論文英文'][i],names[i])+' · Lv. '+(1+Math.floor(c/300))+'</b><span>'+c+' CIT</span></div>').join('')
+ return profile.byMode.map((c,i)=>'<div class="progressRow"><b>'+modeLabel(i)+' · Lv. '+(1+Math.floor(c/300))+'</b><span>'+c+' CIT</span></div>').join('')
 }
 function shelf(){
  const unlocked=[['First Submission',l('投稿が採択された','First acceptance'),profile.accepted>0],['Exact Solution',l('無ミスで採択','Flawless acceptance'),profile.prizes>0],['Critical Point',l('合計15秒の延長を獲得','Earned 15 bonus seconds'),profile.critical],['Reviewer 2',l('1回のバトルで5体撃破','Beat five FP Ghosts in one run'),profile.slayer]];
@@ -1486,7 +1701,7 @@ function rankings(){
  let list=Object.keys(profile.daily).sort().reverse().slice(0,14);
  let mode=profile.mode;
  let lines=levels().map((label,i)=>'<div class="progressRow"><b>'+label+'</b><span>'+(profile.bests[[profile.pack,mode,i].join('-')]||'—')+' CIT</span></div>').join('');
- display('rankings',l('記録・ランキング','Ranking'),'<div class="refLine">'+l('この端末の記録　·　オンライン未接続','LOCAL RECORDS · OFFLINE')+'</div><h3>Daily Paper</h3>'+(list.length?list.map(date=>'<div class="progressRow"><b>'+date+'</b><span>'+(profile.daily[date].ms/1000).toFixed(2)+' s · '+profile.daily[date].miss+' MISS</span></div>').join(''):'<p>'+l('まだ記録がありません。','No records yet.')+'</p>')+'<button class="gold" id="goDaily">'+l('今日の3問に挑戦','Play Daily Paper')+'</button><h3>'+packs()[profile.pack]+' · '+names[mode]+'</h3>'+lines+'<div class="dayBox"><b>'+l('世界順位・研究室対抗','World and lab rankings')+'</b><p>'+l('この試作版ではオンライン集計は行いません。記録は端末内に保存され、外部には送られません。','Online rankings are not connected. Scores stay on this device.')+'</p></div><button class="secondary" id="careerLink">'+l('昇進と称号','Career and badges')+'</button>');
+ display('rankings',l('自己ベスト','My records'),'<div class="refLine">'+l('このブラウザの記録','Saved in this browser')+'</div><h3>Daily Paper</h3>'+(list.length?list.map(date=>'<div class="progressRow"><b>'+date+'</b><span>'+(profile.daily[date].ms/1000).toFixed(2)+' s · '+profile.daily[date].miss+' MISS</span></div>').join(''):'<p>'+l('まだ記録がありません。','No records yet.')+'</p>')+'<button class="gold" id="goDaily">'+l('今日の3問に挑戦','Play Daily Paper')+'</button><h3>'+packs()[profile.pack]+' · '+modeLabel(mode)+'</h3>' +lines+'<div class="row"><button class="secondary" id="careerLink">'+l('昇進と称号','Career and badges')+'</button></div>');
  $('goDaily').onclick=()=>dayIntro();$('careerLink').onclick=career
 }
 $('daily').onclick=()=>dayIntro();
@@ -1512,18 +1727,19 @@ function showJanuary(){
   const won=profile.daily[q.date]||profile.practice[q.date];
   return '<button class="jRow" data-jan="'+i+'"><b>'+q.date.slice(-2)+'</b><span><strong>'+escapeHTML(l(q.topic,q.text[0]))+'</strong><small>'+escapeHTML(q.author)+' · '+q.year+'</small></span><em>'+(won?'✓':q.note?'✦':'›')+'</em></button>'
  }).join('');
- display('month',l('1月の名論文','January classics'),'<div class="refLine">JAN 2027　 /　 '+completed+' / 31 '+l('完了','complete')+'</div><p class="jHelp">'+l('1日1本、用語・表現・英文の3問。日付を選ぶといつでも練習できます。✦ は論文や著者にゆかりのある日です。','One paper, three prompts. Pick any day to practice. ✦ marks dates linked to a paper or author.')+'</p><div class="jList">'+list+'</div>');
+ display('month',l('1月の名論文','January classics'),'<div class="refLine">JAN 2027　 /　 '+completed+' / 31 '+l('完了','complete')+'</div><p class="jHelp">'+l('1日1本、物理用語・フレーズ・英文の3問。日付を選ぶといつでも練習できます。✦ は論文や著者にゆかりのある日です。','One paper, three prompts. Pick any day to practice. ✦ marks dates linked to a paper or author.')+'</p><div class="jList">'+list+'</div>');
  content.querySelectorAll('[data-jan]').forEach(b=>b.onclick=()=>dayIntro(bank.january[+b.dataset.jan]))
 }
 function readHash(){
  if(state!=='ready'||panel.open)return;
- if(location.hash==='#january')showJanuary();
+ if(location.hash==='#tutorial')tutorial();
+ else if(location.hash==='#january')showJanuary();
  else if(/^#2027-01-(0[1-9]|[12][0-9]|3[01])$/.test(location.hash))dayIntro(bank.january[+location.hash.slice(-2)-1])
 }
 window.addEventListener('hashchange',readHash);
 function updateLaunch(){
  refreshHub();
- $('launchLinks').innerHTML='<button id="janLink"><b>JAN 2027</b>'+l('1月の名論文 31本','31 classic papers')+' →</button><button id="guestLink"></button><button id="privacy">'+l('データとプライバシー','Data & privacy')+'</button>';
+ $('launchLinks').innerHTML='<button id="guestLink"></button><button id="privacy">'+l('データとプライバシー','Data & privacy')+'</button>';
  $('janLink').onclick=showJanuary;
  $('guestLink').textContent=profile.nick+' · '+profile.lab+' Lab';
  $('guestLink').onclick=career;$('privacy').onclick=privacyView
@@ -1648,7 +1864,7 @@ function sourceInfo(q){
 function dayIntro(q=pickDay()){
  clearInterval(watch);daily=null;
  const best=logFor(q)[q.date];
- display('day', 'Daily Paper',dateInfo(q)+'<div class="dayBox"><div class="refLine">'+l('物理用語　→　論文表現　→　英文','TERM  →  PHRASE  →  SENTENCE')+'</div><p>'+l('全3問。開始ボタンを押すと計時を始めます。間違えた文字はそのまま打ち直せます。時間延長はありません。','Three prompts. The clock starts when you press Start. Retype a missed letter. No time bonuses.')+'</p><b>'+(isPreview(q)?l('練習ベスト　','Practice best　'):l('この端末のベスト　','Local best　'))+(best?(best.ms/1000).toFixed(2)+' s':'—')+'</b></div><div class="row"><button id="runDay" class="gold">'+l('3問に挑戦','Start')+'</button><button class="secondary" id="seeRanks">'+l('記録','Records')+'</button></div><small class="source">'+sourceInfo(q)+'</small>');
+ display('day', 'Daily Paper',dateInfo(q)+'<div class="dayBox"><div class="refLine">'+l('物理用語　→　フレーズ　→　英文','TERM  →  PHRASE  →  SENTENCE')+'</div><p>'+l('全3問。開始ボタンを押すと計時を始めます。間違えた文字はそのまま打ち直せます。時間延長はありません。','Three prompts. The clock starts when you press Start. Retype a missed letter. No time bonuses.')+'</p><b>'+(isPreview(q)?l('練習ベスト　','Practice best　'):l('この端末のベスト　','Local best　'))+(best?(best.ms/1000).toFixed(2)+' s':'—')+'</b></div><div class="row"><button id="runDay" class="gold">'+l('3問に挑戦','Start')+'</button><button class="secondary" id="seeRanks">'+l('記録','Records')+'</button></div><small class="source">'+sourceInfo(q)+'</small>');
  $('runDay').onclick=()=>runDay(q);$('seeRanks').onclick=rankings;monthButton()
 }
 function runDay(q){
@@ -1658,7 +1874,7 @@ function runDay(q){
  const input=$('dKey');
  function paint(){
   const {q,step,idx,miss}=daily,t=q.text[step];
-  $('dStep').textContent=(step+1)+' / 3 · '+l(['用語','表現','英文'][step],['Term','Phrase','Sentence'][step]);
+  $('dStep').textContent=(step+1)+' / 3 · '+l(['物理用語','フレーズ','英文'][step],['Term','Phrase','Sentence'][step]);
   $('dMiss').textContent='MISS '+miss;
   $('dTarget').innerHTML='<span>'+escapeHTML(t.slice(0,idx))+'</span><u>'+escapeHTML(t[idx])+'</u>'+escapeHTML(t.slice(idx+1));
   $('dHint').textContent=[q.ja[step],q.en[step],q.ja[step]+'  /  '+q.en[step],''][profile.hint]
@@ -1693,7 +1909,7 @@ function doneDay(){
  clearInterval(watch);daily=null;
  const better=!old||ms<old.ms||(ms===old.ms&&miss<old.miss);
  if(better){log[q.date]={ms,miss};save()}
- display('dayResult',l('3問クリア！','Paper complete'),'<div class="summary"><div><b>'+(ms/1000).toFixed(2)+'</b>SEC</div><div><b>'+miss+'</b>MISS</div><div><b>'+(log[q.date].ms/1000).toFixed(2)+'</b>BEST</div></div><p>'+(persist?l(better?'この端末のベストを更新！':'この端末にベストを保存済み。',better?'New local best!':'Saved on this device.'):storageNote())+'</p><div class="row"><button class="gold" id="dayAgain">'+l('再挑戦','Retry')+'</button><button class="secondary" id="dayList">'+l('記録','Records')+'</button></div><div class="sample"><small>'+l('今日の表現','TODAY’S PHRASE')+'</small><div>'+escapeHTML(q.text[1])+'</div><p>'+escapeHTML(q.ja[1])+'</p><p>'+escapeHTML(q.text[2])+'</p><p>'+escapeHTML(q.ja[2])+'</p></div>'+dateInfo(q)+'<small class="source">'+sourceInfo(q)+'</small>');
+ display('dayResult',l('3問クリア！','Paper complete'),'<div class="summary"><div><b>'+(ms/1000).toFixed(2)+'</b>SEC</div><div><b>'+miss+'</b>MISS</div><div><b>'+(log[q.date].ms/1000).toFixed(2)+'</b>BEST</div></div><p>'+(persist?l(better?'この端末のベストを更新！':'この端末にベストを保存済み。',better?'New local best!':'Saved on this device.'):storageNote())+'</p><div class="row"><button class="gold" id="dayAgain">'+l('再挑戦','Retry')+'</button><button class="secondary" id="dayList">'+l('記録','Records')+'</button></div><div class="sample"><small>'+l('今日のフレーズ','TODAY’S PHRASE')+'</small><div>'+escapeHTML(q.text[1])+'</div><p>'+escapeHTML(q.ja[1])+'</p><p>'+escapeHTML(q.text[2])+'</p><p>'+escapeHTML(q.ja[2])+'</p></div>'+dateInfo(q)+'<small class="source">'+sourceInfo(q)+'</small>');
  $('dayAgain').onclick=()=>runDay(q);$('dayList').onclick=rankings;if(q.topic)monthButton()
 }
 
@@ -1733,6 +1949,137 @@ function runIntro(){
  input.parentElement.onclick=()=>{if(k<flat.length)input.focus()};
  $('iExit').onclick=()=>openGuide(q);$('iAgain').onclick=runIntro;
  paint();input.focus()
+}
+
+// The examples and the tutorial use the same lesson so the phrase reappears in a sentence.
+const modeLabel=i=>l(['物理用語','フレーズ','英文'][i],names[i]);
+const tutorName=()=>l('ファイン教授','Prof. Fine');
+function stamp(kind){
+ const tile={
+ clock:'<path fill="#ed9661" d="M6 0h4v2H6zM3 2h10v2H3zM2 4h12v2H2zM1 6h14v6H1zM3 12h10v2H3zM5 14h6v1H5z"/><path fill="#ffe7ae" d="M5 4h6v1h2v6h-2v2H5v-2H3V5h2z"/><path fill="#45344c" d="M7 5h2v3h2v2H7z"/>',
+ calendar:'<path fill="#e3e4d3" d="M1 2h14v12H1z"/><path fill="#e17a65" d="M1 2h14v4H1z"/><path fill="#ffce71" d="M4 1h2v3H4zM10 1h2v3h-2z"/><path fill="#354662" d="M3 7h2v2H3zM7 7h2v2H7zM11 7h2v2h-2zM3 11h2v2H3zM7 11h2v2H7z"/><path fill="#e16a53" d="M11 11h2v2h-2z"/>',
+ book:'<path fill="#65adac" d="M1 3h6v1h2V3h6v11H9v1H7v-1H1z"/><path fill="#ffe9bf" d="M2 2h4v1h1v9H6v-1H2zM9 3h1V2h4v9h-4v1H9z"/><path fill="#b5a380" d="M3 5h3v1H3zM3 8h3v1H3zM10 5h3v1h-3zM10 8h3v1h-3z"/>',
+ cup:'<path fill="#df8b4d" d="M1 3h14v5h-2V5H3v3H1zM3 7h10v2H3zM7 10h2v4H7zM4 14h8v1H4z"/><path fill="#ffce5f" d="M4 2h8v7h-2v2H6V9H4zM5 13h6v1H5z"/><path fill="#fff8ba" d="M5 3h2v4H5z"/>',
+ film:'<path fill="#a4b6db" d="M1 2h14v12H1z"/><path fill="#343450" d="M4 3h8v10H4zM2 4h1v2H2zM2 7h1v2H2zM2 10h1v2H2zM13 4h1v2h-1zM13 7h1v2h-1zM13 10h1v2h-1z"/><path fill="#f8e8c8" d="M6 5h1v1h2v1h1v2H9v1H7v1H6z"/>'
+ };
+ return '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 16 16" shape-rendering="crispEdges">'+tile[kind]+'</svg>'
+}
+function setupDesk(){
+ const row=lessons[[1,37,44,48,53][profile.pack]-1];
+ $('modeTitle').textContent=l('何を打つ？','Pick a mode');
+ $('examples').innerHTML=modes.map((m,i)=>'<button type="button" data-mode="'+i+'" aria-pressed="'+(profile.mode===i)+'"><b>'+modeLabel(i)+'</b><span lang="en">'+escapeHTML(row[m].text)+'</span></button>').join('');
+ $('examples').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(state!=='ready')return;
+  const i=+b.dataset.mode,keyboard=b.matches(':focus-visible');
+  if(i!==profile.mode){$('mode').value=String(i);$('mode').dispatchEvent(new Event('change'))}
+  if(keyboard)$('examples').children[i].focus({preventScroll:true});else b.blur()
+ });
+ $('subtitle').textContent=l('物理英語のタイピングゲーム','Physics typing game');
+ art.face($('fine'),4);
+ $('coach').textContent=tutorName();
+ $('hello').textContent=l('初めてかい？ 時計を止めよう。','Let’s stop the clock.');
+ $('tryNow').textContent=l('3問で練習','Try 3 prompts');
+ $('learn').onclick=tutorial;
+ document.querySelectorAll('.selects label').forEach((label,i)=>{
+  const name=l(['問題集','モード','難易度','ヒント'][i],['Set','Mode','Level','Hints'][i]);
+  label.querySelector('small').textContent=name;
+  label.querySelector('select').setAttribute('aria-label',name)
+ });
+ $('nextTheme').setAttribute('aria-label',l('次の背景','Next scene'));
+ $('prev').setAttribute('aria-label',l('前の背景','Previous scene'));
+ $('rankBtn').setAttribute('aria-label',l('昇進と記録の管理','Career and saved progress'))
+}
+function help(){
+ const instructions=l([
+  ['打ち方','英数入力に切り替え、黒板の黄色い文字から打ちます。空白も1文字です。ミスしたら、消さずにそのまま打ち直してください。'],
+  ['モードの選び方','「物理用語」では spin chain のような専門用語を、「フレーズ」では We start with のような言い回しを打ちます。「英文」では論文で使うような一文を練習します。「ヒント」で日本語訳や英語の説明を選べます。'],
+  ['制限時間と採択','スタートかスペースキーで開始。正しい1文字がゲーム内の引用1件（CIT）です。制限時間内に目標に届けば論文採択。学部生は60秒で100文字が目標です。'],
+  ['コンボとバトル','ミスなしで問題を解くとコンボが続きます。連続で25、50、100、150、200文字を打つと順に1〜5秒延長。延長は合計15秒まで。バトルでは1問ごとに FP Ghost を1体倒せます。'],
+  ['昇進と復習','1問以上完了して終了すると、引用1件につき1 RP。採択で50 RP、さらにミスなしなら100 RPを加算します。帽子のメニューで昇進と称号を、本のメニューで苦手な問題を確認できます。'],
+  ['日替わりと一時停止','「今日の論文」は毎日3問。最短タイムを目指します。通常プレイは Esc または一時停止ボタンで休止できます。']
+ ],[
+  ['Typing','Use an English keyboard. Type the yellow character, including spaces. Try a missed letter again without pressing backspace.'],
+  ['What to type','Try a term (spin chain), a phrase (We start with) or a whole sentence (We start with a spin chain.). Pick Japanese or simple English hints in the menu.'],
+  ['The clock','Press Start or Space. Each correct key earns one citation (CIT). Reach the target before time runs out to get your paper accepted. Student level starts at 100 keys in 60 seconds.'],
+  ['Combos and battles','Finish prompts without mistakes for a combo. At 25, 50, 100, 150 and 200 consecutive correct keys, earn 1 to 5 extra seconds, up to 15 seconds in total. In battle mode, each prompt defeats one FP Ghost.'],
+  ['Progress and review','Finish at least one prompt to earn one research point (RP) per citation. Acceptance adds 50 RP and a flawless acceptance adds another 100. Use the cap for promotions or the book to retry mistakes.'],
+  ['Daily Paper and pause','Try three prompts against the clock each day. In a regular round, use Esc or Pause to take a break.']
+ ]);
+ display('help',l('遊び方','How to play'),(state==='ready'?'<button class="gold" id="tryHelp">'+l('ファイン教授と3問練習','Practice with Prof. Fine')+'</button>':'')+instructions.map(([h,p])=>'<h3>'+h+'</h3><p>'+p+'</p>').join('')+'<p class="fine">'+storageNote()+'</p>');
+ if($('tryHelp'))$('tryHelp').onclick=tutorial
+}
+// The lesson never mutates progress, scores, the chosen deck or the previous report.
+function tutorial(){
+ if(state!=='ready')return;
+ unlock();
+ let step=0,pos=0;
+ const lesson=lessons[0],coach='<div class="teach"><canvas id="teacher" width="62" height="58" aria-hidden="true"></canvas><div><b>'+tutorName()+'</b><p id="tip" aria-live="polite"></p></div></div>';
+ display('tutorial',l('タイピング練習','Typing practice'),'<ol id="route">'+modes.map((_,i)=>'<li>'+modeLabel(i)+'</li>').join('')+'</ol>'+
+ '<div id="miniBoard"><div id="trial" lang="en" dir="ltr"></div><div id="meaning"></div><input id="practiceKey" type="text" lang="en" spellcheck="false" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="trial meaning tip" aria-label="'+l('英字で入力','Type in English')+'"></div>'+
+ coach+'<div class="trialFoot"><span id="trialTip"></span><button id="leaveTrial">'+l('練習をやめる','Leave practice')+'</button></div>');
+ const input=$('practiceKey');
+ const tips=l([
+ '英数入力で、黄色いところから打とう。間違えても消さずに打ち直せばいいよ。','次は「まず〜から始める」。論文の書き出しでよく使うよ。','今の二つを一文にしてみよう。最後のピリオドまでね。'
+ ],['Type the yellow letter. If you miss, just try that letter again.','This phrase tells the reader where your argument begins.','Put the two together in a sentence. Remember the period.']);
+ const charName=ch=>ch===' '?l('スペース','Space'):ch==='.'?l('ピリオド','period'):ch;
+ function paint(error=''){
+  const row=lesson[modes[step]],s=row.text,ch=s[pos];
+  const route=$('route').children;
+  for(let i=0;i<3;i++){route[i].className=i<step?'cleared':i===step?'now':'';if(i===step)route[i].setAttribute('aria-current','step');else route[i].removeAttribute('aria-current')}
+  $('trial').innerHTML='<span>'+escapeHTML(s.slice(0,pos))+'</span><u class="'+(ch===' '?'blank':'')+'">'+escapeHTML(ch)+'</u>'+escapeHTML(s.slice(pos+1));
+  $('miniBoard').classList.toggle('mistake',!!error);
+  $('meaning').textContent=l(row.ja,row.en);
+  let advice=tips[step];
+  if(ch===' ')advice=l('ここは空白。スペースキーを1回押そう。','A space goes here. Press the space bar once.');
+  if(ch==='W')advice=l('最初の W は大文字だよ。Shift を押しながら W を打とう。','Start with a capital W. Hold Shift and press W.');
+  if(ch==='.')advice=l('あとピリオドを一つ。','One period to go.');
+  if(error)advice=error;
+  if($('tip').textContent!==advice)$('tip').textContent=advice;
+  $('trialTip').textContent=l('時間制限なし　','Untimed　')+l('次は ','Next key　')+(ch==='W'?'Shift + W':charName(ch));
+  art.face($('teacher'),4,step>0&&!pos&&!error)
+ }
+ function key(ch){
+  if(view!=='tutorial'||!panel.open||step>=3)return;
+  const word=lesson[modes[step]].text,goal=word[pos];
+  if(ch!==goal){
+   if(ch.toLowerCase()===goal&&ch!==goal){fx('bad');return paint(l('ここは小文字の「'+goal+'」。英字の大文字ロックも確認しよう。','Use lowercase “'+goal+'”. Check Caps Lock.'))}
+   fx('bad');
+   return paint(goal==='W'?l('ここは大文字の W。Shift と W を一緒に押そう。','Use a capital W. Press Shift and W together.'):l('消さなくて大丈夫。「'+charName(goal)+'」からもう一度。','No backspace needed. Try “'+charName(goal)+'” again.'))
+  }
+  fx(ch===' '?' ':'tap');pos++;
+  if(pos===word.length){
+   pos=0;step++;fx(step===3?'combo':'ok');
+   if(step===3){completeTutorial();return}
+  }
+  paint()
+ }
+ function completeTutorial(){
+  display('taught',l('練習おわり','Practice complete'),'<div class="chalkExample" lang="en"><b>We start with</b> a spin chain.<br><b>We start with</b> a simple example.</div>'+coach+
+  '<p class="trialSummary">'+l('本番は正しく打った1文字が1引用。','Each correct key earns one citation. ')+levels()[profile.level]+l('コースは',' gives you ')+limits[profile.level]+l('秒で',' seconds to reach ')+goals[profile.level]+l('引用を目指そう。',' citations.')+'</p>'+
+  '<div class="row"><button id="tryRound" class="gold">'+modeLabel(profile.mode)+l('でスタート',' · Start')+'</button><button class="secondary" id="tryAgain">'+l('もう一度練習','Repeat')+'</button><button id="backToDesk">'+l('設定に戻る','Back to setup')+'</button></div>');
+  art.face($('teacher'),4,true);
+  $('tip').textContent=l('「まずは簡単な例から始めよう」なら、後ろを a simple example に替えるだけだよ。','Keep “We start with” and change the last part. Now the first thing we discuss is a simple example.');
+  $('tryRound').onclick=()=>{closeView();start()};$('tryAgain').onclick=tutorial;$('backToDesk').onclick=closeView;
+  $('panelTitle').tabIndex=-1;$('panelTitle').focus({preventScroll:true})
+ }
+ input.onkeydown=e=>{
+  if(e.isComposing||e.keyCode===229||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='Backspace'){e.preventDefault();paint(l('文字は消さなくていいよ。黄色いところから続けよう。','Keep going from the yellow character. No backspace needed.'));return}
+  if(e.key.length===1){e.preventDefault();if(!e.repeat)key(e.key)}
+ };
+ input.onpaste=e=>e.preventDefault();
+ input.oninput=e=>{
+  if(e.isComposing)return;
+  const value=input.value;input.value='';
+  if(!value||/Paste|Replacement/.test(e.inputType||''))return;
+  if(/[^ -~]/.test(value)){paint(l('キーボードを英数入力に切り替えてみよう。','Switch to an English keyboard.'));return}
+  for(const c of value)key(c)
+ };
+ input.onblur=()=>{if(view==='tutorial'&&panel.open&&$('trialTip'))$('trialTip').textContent=l('黒板をタップして再開','Tap the board to resume')};
+ input.onfocus=()=>{if(view==='tutorial'&&step<3)paint()};
+ $('miniBoard').onclick=()=>input.focus();$('leaveTrial').onclick=closeView;
+ paint();input.focus({preventScroll:true});readTerm(lesson.term.text);
+ if(document.activeElement!==input)$('trialTip').textContent=l('黒板をタップして入力','Tap the board to type')
 }
 
 prefs();reset();readHash()
