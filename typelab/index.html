@@ -1,0 +1,1741 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121326">
+<meta name="description" content="TypeLab · 名論文で物理英語を練習するタイピングゲーム。Practice physics terms and expressions from classic papers.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>TypeLab · Physics Typing</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--yellow:#ffda76;--mint:#90f3d0;--bg:#14162b;--edge:#343856;--p:2px;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--board:clamp(268px,41.5vh,505px)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#f8f4de;font:15px system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;touch-action:manipulation}
+button:hover:not(:disabled),label:hover{filter:brightness(1.17)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+button:disabled,select:disabled{opacity:.5;cursor:default}
+i{display:inline-flex;align-items:center;justify-content:center;font-style:normal}
+i svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header{border-bottom:3px solid #090d21;box-shadow:inset 0 -2px #333953;position:relative;z-index:2}
+nav,.selects{margin:auto;width:min(93%,1190px);display:flex;align-items:center}
+nav{height:clamp(63px,8.5vh,86px);gap:24px}
+#brand{flex:1;display:flex}
+canvas{image-rendering:pixelated}
+#logo{width:195px;max-width:100%;filter:drop-shadow(0 3px #090b18)}
+#rankBtn{gap:10px;text-align:left;padding:6px}
+#rankBtn i{color:var(--yellow)}
+#rankBtn i svg{width:28px;height:28px}
+#rank{font-size:13px;display:block;line-height:1.2}
+.track{width:94px;background:#333854;margin-top:6px;height:6px;border:1px solid #414866}
+#xp{background:#7ae3bf;height:100%;transition:width .3s}
+.tools{display:flex;gap:8px;border-left:1px solid #393c58;padding-left:24px}
+.tools button{width:38px;height:38px;background:#242840;color:#e2e4fa;box-shadow:0 2px #0e1023;border:1px solid #39405e;border-radius:7px;font:700 15px var(--mono)}
+.tools button:hover,#show:hover{background:#343953}
+#room{isolation:isolate;background:#292842;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:max(calc(10 * var(--p)),2.8vh);padding-bottom:calc(89 * var(--p));min-height:calc(100svh - clamp(63px,8.5vh,86px) - clamp(86px,11.8vh,124px) - 3px)}
+#lab{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#frame{position:relative;width:min(74%,1130px);flex:auto;display:flex;border:calc(var(--p)*1.6) solid #271a27;box-shadow:0 calc(3 * var(--p)) #1716239c,0 0 0 1px #0d1020;background:repeating-linear-gradient(0deg,#a15632 0 3px,#96462b 3px 5px,#b06338 5px 7px);padding:calc(4.6 * var(--p));background-color:#96522d}
+#frame:before{content:'';position:absolute;inset:0;border:calc(var(--p)*1.3) solid #6b3328;border-top-color:#e5a05c;border-left-color:#ca7b44;pointer-events:none}
+#board{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:var(--board);background:radial-gradient(ellipse at 54% 53%,#285554,#1a4140 75%,#123536);box-shadow:inset 0 4px 20px #071d22a3,0 0 0 calc(var(--p)*1.2) #48242a;display:flex;flex-direction:column;cursor:text}
+#board:before{content:'';position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 175 175' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.46' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:155px;opacity:.16;mix-blend-mode:screen}
+#ledge{position:absolute;bottom:calc(-1.2 * var(--p));left:-1.1%;width:102.2%;height:calc(5.2 * var(--p));background:linear-gradient(#ffbd75 0 19%,#cb7542 19% 57%,#73372c 57%);box-shadow:0 0 0 var(--p) #291e2a}
+#ledge>*{display:block;position:absolute;bottom:100%;box-shadow:0 0 0 1px #392829}
+#ledge div{left:8%;width:6%;background:#fff2cd;height:calc(2 * var(--p));box-shadow:inset 0 -2px #c8bcaa}
+#ledge b{left:15%;width:4%;background:#ffae8d;height:calc(2 * var(--p))}
+#ledge em{right:7%;width:9%;height:calc(5 * var(--p));background:linear-gradient(#f7c253 0 23%,#d48b35 23% 52%,#353553 52% 80%,#aba09a 80%)}
+#hud{display:flex;justify-content:space-between;align-items:center;margin:0 4.4%;padding:clamp(13px,2vh,23px) 0 12px;gap:8px;font:700 clamp(21px,2vw,30px) var(--mono)}
+#hud div{display:flex;align-items:center;gap:9px}
+#hud i{color:var(--mint)}
+#hud div:nth-child(2) i{color:#ff995d}
+#hud div:last-child i{color:var(--yellow)}
+#hud small{font:700 13px var(--mono);letter-spacing:1px;color:#c4ded4;margin-left:-4px;align-self:center}
+#hud div:first-child small{font-size:18px;letter-spacing:0}
+#clockTrack{margin:0 4.4%;height:3px;background:#0c262b88}
+#clockTrack div{width:100%;height:100%;background:#87e2bb;opacity:.9}
+#work{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:15px 4.5% 12px;gap:clamp(10px,1.75vh,20px)}
+#chalk{position:absolute;top:0;left:0;width:100%;height:100%;opacity:.18;pointer-events:none;z-index:-1}
+#eyebrow{display:flex;align-items:center;gap:12px;color:var(--yellow);font:bold 13px var(--mono);letter-spacing:2px}
+#qid{font-weight:400;color:#b3ccc2;letter-spacing:1px;border-left:1px solid #bddbd177;padding-left:12px}
+#target{line-height:1.38;font-family:var(--mono);font-weight:600;font-size:clamp(32px,4.3vw,65px);width:100%;text-shadow:1px 2px #152f33;letter-spacing:-.035em;text-wrap:balance}
+#target.medium{font-size:clamp(24px,3.25vw,48px)}
+#target.long{font-size:clamp(20px,2.3vw,34px)}
+#target span{white-space:nowrap}
+#target b{font-weight:inherit;position:relative}
+#target .done{color:#87e9be}
+.current{color:var(--yellow)}
+.current:after{content:'';position:absolute;left:0;right:0;bottom:-.04em;border-bottom:.076em solid}
+.bad .current{background:#ab413e;color:white}
+#target .space.current:before{content:'␣';position:absolute;left:0;font-size:.8em;top:.15em}
+#hints{font-size:clamp(15px,1.45vw,20px);color:#d1e7dc;line-height:1.55;min-height:1.55em;text-wrap:balance}
+#hintEN{font-family:Georgia,serif;font-style:italic;font-size:1.1em}
+#playbar{display:flex;justify-content:center;align-items:center;min-height:46px;margin-bottom:clamp(22px,3.6vh,45px)}
+.gold,.secondary{background:var(--yellow);color:#2d2530;font-weight:800;border:2px solid #2a2030;border-radius:6px;padding:10px 20px;box-shadow:0 4px #b46b3b,0 6px #1b2227,inset 0 2px #fff0a3;letter-spacing:.04em}
+.gold:active,.secondary:active{transform:translateY(3px);box-shadow:none}
+.gold svg{width:15px}
+kbd{font:600 12px var(--mono);letter-spacing:.05em;color:#694429;border:1px solid #bb8c41;border-radius:4px;padding:3px 7px;box-shadow:0 1px #aa7842}
+#playing{width:91%;display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 14px var(--mono);color:#accfc4}
+#keyhelp{font-size:12px;color:var(--yellow)}
+#pause{padding:7px 10px;border-radius:5px;border:1px solid #aacbc477;gap:4px;font-size:13px}
+#pause svg{height:15px;width:15px}
+#keyboard{position:absolute;opacity:.01;width:1px;height:1px;background:none;border:none;color:transparent;caret-color:transparent;top:55%;left:50%;font:18px monospace;pointer-events:none}
+#feedback{position:absolute;left:calc(50% + 27 * var(--p));bottom:calc(63 * var(--p));color:#21213a;opacity:0;background:#fff0c3;box-shadow:0 0 0 2px #241d37,0 4px #12122199;padding:5px 10px;font-weight:800;font-size:clamp(12px,1.2vw,18px);pointer-events:none}
+#feedback:before{content:'';background:inherit;position:absolute;left:9px;bottom:-4px;width:9px;height:9px;transform:rotate(45deg)}
+#feedback.visible{opacity:1;animation:pop .18s steps(4)}
+@keyframes pop{from{transform:translateY(7px)}to{transform:translateY(0)}}
+footer{box-shadow:inset 0 2px #44425c;border-top:3px solid #101023;background:#191b31}
+.selects{min-height:calc(clamp(86px,11.8vh,124px) - 3px);justify-content:center;gap:clamp(10px,3.6vw,64px);padding:12px 0}
+label{cursor:pointer;display:flex;align-items:center;gap:13px;position:relative}
+label span{display:flex;flex-direction:column;gap:3px}
+label small{font:700 11px var(--mono);letter-spacing:1.6px;color:#9ba7ca}
+label i{color:#9aace2}
+label:nth-child(2) i{color:#85debe}
+label:nth-child(3) i{color:#ffd880}
+label:after{content:"";position:absolute;right:0;bottom:9px;width:6px;height:6px;border:solid #a9adca;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+select{border:none;appearance:none;border-radius:0;background:transparent;font-weight:700;font-size:15px;padding:0 18px 0 0;min-height:23px}
+option{background:#222440;color:white}
+#show{border:1px solid #505474;border-radius:6px;padding:10px 14px;color:#e4e3fd;font-size:14px}
+dialog{border-radius:10px;color:#f6f1df;padding:0;border:2px solid #565977;background:#1e2139;max-width:min(550px,94vw);width:100%;max-height:86dvh;box-shadow:0 12px 60px #0007}
+dialog::backdrop{background:#080c1dc9}
+.inner{padding:26px 24px;position:relative}
+#close{position:absolute;right:14px;top:14px;color:#e9e4cd;font:24px var(--mono);width:32px;height:32px;background:#353957;border-radius:5px}
+h2{font-size:22px;margin:0 35px 15px 0}
+h3{font-size:16px;margin:20px 0 7px;color:var(--yellow)}
+p{font-size:14px;line-height:1.75;color:#d3d4df}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0;align-items:center}
+.row button{font-size:14px}
+.secondary{background:#343856;color:#e0e5ff;box-shadow:0 3px #101326;border:1px solid #525979}
+.row button:disabled{opacity:.4}
+#content article{border-top:1px solid #434962;padding:13px 0;color:#c3cada;font-size:14px;line-height:1.66}
+article strong{color:#fff5d5;font:700 17px var(--mono)}
+article p{margin:5px 0;color:#abe4d2}
+article b{color:#ffdc8a}
+article small{display:block}
+a{color:#a5d6ff;overflow-wrap:anywhere;font-size:13px}
+mark{background:#843c48;color:#fff;border-radius:3px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);background:#12162a;border-radius:6px;padding:16px 4px;text-align:center;gap:5px;font-size:12px;color:#b6c1d8}
+.summary b{display:block;font:700 21px var(--mono);color:var(--yellow)}
+.progressRow{padding:10px 0;display:flex;justify-content:space-between;border-bottom:1px solid #3c435f;font-size:14px}
+.active{color:var(--mint)}
+@media(max-width:940px){
+#frame{width:83%}nav{gap:10px}.tools{gap:5px;padding-left:12px}
+.selects{gap:20px}label{gap:7px}#show{font-size:13px;padding:9px}
+}
+@media(max-width:740px){
+#frame{width:94%}#logo{width:145px}.tools button{width:33px;height:33px;font-size:13px}
+.track{width:68px}#rank{font-size:11px}#rankBtn{gap:4px}#rankBtn i{display:none}
+label i{display:none}.selects{gap:15px;justify-content:space-between}select{font-size:13px}
+#show span{display:none}#show{padding:7px}
+#hud{font-size:19px}#hud div{gap:6px}#hud small{font-size:10px}#hud i svg{width:19px;height:19px}
+#eyebrow{font-size:11px;letter-spacing:1.2px}#chalk{opacity:.11}
+#feedback{left:calc(50% + 23 * var(--p));max-width:38%;font-size:11px}
+}
+@media(max-width:530px){
+:root{--board:clamp(300px,45svh,400px)}
+#logo{width:118px}#rankBtn{padding:3px}.track{width:53px}
+.tools{padding:0;border:0;gap:4px}nav{height:57px;gap:6px}
+.tools button{width:29px;height:31px}.tools svg{width:18px;height:18px}
+#hud{margin:0 3.5%;gap:4px;padding:14px 0 12px}#hud small{letter-spacing:0;font-size:9px}
+#hud div{gap:5px}#hud div:first-child small{font-size:12px}
+#clockTrack{margin:0 3.5%}
+#room{min-height:calc(100svh - 146px);padding-top:6vh}
+#work{padding:16px 4%;gap:18px}
+#target{font-size:clamp(22px,6.65vw,33px)}
+#target.medium{font-size:clamp(19px,5.5vw,26px)}
+#target.long{font-size:clamp(17px,4.5vw,21px)}
+#hintEN{font-size:16px}
+#keyhelp{font-size:10px}
+#playbar{margin-bottom:24px}kbd{display:none}
+label small{font-size:10px}select{font-size:12px;max-width:25vw;padding-right:11px;min-width:0}
+.selects{gap:5px;min-height:80px}
+label:after{width:4px;height:4px;bottom:10px}
+.inner{padding:21px 15px}
+#playing{font-size:12px}#pause span{display:none}
+}
+@media(max-width:380px){#logo{width:98px}#hud div:nth-child(2) small{font-size:8px}#hud div{gap:4px}#hud{font-size:16px}.tools{gap:3px}#rank{font-size:10px}#show{padding:3px}}
+@media(max-height:690px) and (min-width:741px){:root{--board:256px}#playbar{margin-bottom:16px}#work{gap:7px;padding:9px 4%}#target{font-size:min(4.3vw,48px)}#target.long{font-size:25px}#target.medium{font-size:31px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (min-width:741px) and (max-height:760px){#playbar{margin-bottom:18px}#work{gap:8px;padding-block:9px}#hud{padding-block:12px}#hints{font-size:16px}}
+@media (min-width:741px) and (max-height:620px){#room{padding-top:10px}#board{min-height:225px}#playbar{min-height:35px}#hud{padding:8px 0}#start{padding-block:6px}}
+@media (max-width:530px){
+ #room{padding-top:4.7svh;padding-bottom:calc(89 * var(--p));min-height:calc(100svh - 143px)}
+ #target{font-size:clamp(22px,7.15vw,35px)}
+ #target.medium{font-size:clamp(19px,5.5vw,26px)}
+ #target.long{font-size:clamp(16px,4.55vw,22px)}
+ #playbar{margin-bottom:clamp(22px,5svh,55px)}
+ #hud{padding-top:19px}
+ #chalk{height:100%;opacity:.17}
+ #frame{width:95%}
+ #feedback{max-width:35%;left:64%}
+ #rank{min-width:49px}
+}
+@media(max-width:530px) and (max-height:710px){#playbar{margin-bottom:18px}#work{gap:9px}#room{padding-top:18px}#hud{padding-top:12px}#board{min-height:246px}}
+@media(max-width:350px){#hud div{font-size:14px}#hud div i svg{width:15px;height:15px}#target.long{font-size:16px}}
+
+.mini{display:flex;gap:10px;margin:9px 0}
+.mini button{font-size:12px;padding:6px 10px}
+@media(min-width:741px) and (max-height:690px){:root{--board:250px}}
+#brand{justify-content:flex-start}
+#entry{min-height:calc(100svh - clamp(63px,8.5vh,86px) - clamp(86px,11.8vh,124px) - 3px);display:grid;place-items:center;padding:32px 0;background:radial-gradient(ellipse at 30% 47%,#25395655,transparent 73%),linear-gradient(180deg,#191e36,#121428)}
+#landing{width:min(93%,1240px);display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:clamp(22px,4.4vw,68px)}
+#hero{padding:6px;background:#303756;border:2px solid #545b78;border-radius:6px;box-shadow:0 6px #0c0d1f}
+#landing canvas{display:block;width:100%}
+.scenery{display:flex;margin-top:18px;justify-content:center;align-items:center;font-size:14px;color:#bec5e0;gap:19px}
+.scenery button{font:24px var(--mono);color:#e2e7f8;border:1px solid #4c5370;border-radius:6px;width:34px;height:32px}
+.castLine{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.castLine h1{font-size:21px;margin:0;color:#fff2ce}
+#counter{color:var(--mint);font:700 14px var(--mono)}
+#cast{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.person{border-radius:6px;overflow:hidden;display:flex;flex-direction:column;gap:0;background:#282f4c;border:2px solid #49516d;min-width:0}
+.person span{font-weight:700;font-size:clamp(12px,1.08vw,16px);color:#ece6d9;display:block;margin:auto;padding:5px 0}
+.person[aria-pressed=true]{border-color:var(--yellow);background:var(--yellow);box-shadow:0 0 0 2px #ffe07b44}
+.person[aria-pressed=true] span{color:#27233c}
+.person:hover{transform:translateY(-2px)}
+.bio{display:flex;flex-wrap:wrap;gap:4px 9px;margin:16px 0 14px;align-items:center;font-size:14px;min-height:2em;color:#cbd4ea}
+.bio b{color:var(--yellow);font-size:15px}
+#enter{width:100%}#enter kbd{margin-left:9px}
+.snapshot{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;color:#dfe0e9;font-size:14px;padding:12px 14px;background:#141b32;border-radius:6px;margin:20px 0}
+.snapshot canvas{width:90px;border-radius:4px}
+.snapshot small{color:var(--mint);letter-spacing:.12em;font:700 12px var(--mono)}
+.snapshot strong{font-size:17px;color:#ffe5ac;font-family:var(--mono);overflow-wrap:anywhere}
+#previewCanvas{width:100%;max-width:365px;display:block;margin:0 auto;background:#234242;border-radius:6px}
+#demoCaption{text-align:center;color:var(--yellow);font-size:17px;padding:6px 0}
+#content .source{display:block;margin:8px 0;line-height:1.5;overflow-wrap:anywhere}
+#room.hot #board{background:radial-gradient(#74424d,#4f303b)}
+#category{overflow-wrap:anywhere}
+#level,#pack,#mode,#hint{max-width:162px}
+.selects{gap:clamp(16px,3vw,55px)}
+@media(max-width:1060px){.selects{gap:12px}label i{display:none}#cast{gap:8px}.person span{font-size:12px}select{font-size:13px}}
+@media(max-width:820px){#landing{grid-template-columns:1fr;width:min(94%,510px);gap:17px}#entry{padding:16px 0 22px}.scenery{margin-top:9px;font-size:13px}.castLine{margin-bottom:10px}.castLine h1{font-size:18px}.person span{font-size:13px}#cast{gap:9px}.bio{font-size:13px;margin:12px 0 9px}.bio b{font-size:14px}}
+@media(max-width:700px){.selects{display:grid;grid-template-columns:1fr 1fr auto;gap:9px 17px;padding:12px 10px}.selects label span,.selects label select{width:100%;max-width:unset!important}#show{grid-area:1/3/3/4;min-height:60px}#entry{min-height:calc(100svh - 181px)}#room{min-height:calc(100svh - 181px)}select{font-size:13px}}
+@media(max-width:460px){#landing{width:93%;gap:10px}#hero{padding:3px}#entry{padding:12px 0 17px}.bio{font-size:12px;line-height:1.35}.bio b{font-size:13px}.person span{font-size:12px;padding:3px 0}#cast{gap:7px}.scenery{margin-top:9px}.scenery button{height:29px;width:34px}.castLine h1{font-size:16px}#counter{font-size:12px}.snapshot canvas{width:70px}.selects{padding:10px 6px}.snapshot strong{font-size:15px}}
+#readGuide{font-size:14px;color:#a7efd9;background:#202c41;border:1px solid #435e68;border-radius:7px;display:flex;margin:16px auto 0;padding:9px 18px;gap:10px}
+#readGuide small{font:700 12px var(--mono);color:#cdffef;background:#314858;border-radius:4px;padding:3px 5px}
+#readGuide svg{width:18px;height:18px}
+#panel[data-page="guide"]{max-width:min(690px,94vw);max-height:91dvh;overscroll-behavior:contain}
+#panel[data-page="guide"] .inner{padding:25px 30px 22px}
+.guideNav{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:9px;margin:14px 0 22px}
+.guideNav button,.guideNav select{border-radius:6px;background:#313552;border:1px solid #4c5570;min-height:42px;color:#edf2ff}
+.guideNav button{font:24px var(--mono)}
+.guideNav select{appearance:auto;padding:6px 13px;font-size:15px}
+.guideNav optgroup{background:#242743}
+.reading{padding:0 2px}
+.reading h1{font-size:clamp(22px,3vw,28px);margin:8px 0;color:#ffedc6}
+.reading p{font-size:15px;line-height:1.85;color:#e9e8ee;margin:10px 0 14px}
+.refLine{color:#9ae8d0;font:600 13px/1.6 var(--mono)}
+.sample{background:#153c3c;border:1px solid #3e7269;border-left:4px solid #7ae6c1;padding:17px 20px;border-radius:5px;margin:20px 0}
+.sample small{font:700 12px var(--mono);letter-spacing:.1em;color:#99d4be}
+.sample div{font:600 clamp(18px,2.05vw,23px)/1.45 Georgia,serif;overflow-wrap:anywhere;margin:6px 0 0}
+.sample em{color:#ffe181}
+.sample p{margin:7px 0 0;font-size:14px;color:#d8eadf}
+.reading .row{margin:16px 0 25px}
+.reading .credits{overflow-wrap:anywhere;color:#bdc5db;line-height:1.7;font-size:13px}
+.credits>div{font:700 12px var(--mono);letter-spacing:.1em;margin:12px 0 7px}
+.guideJump{color:#90f3d0;white-space:nowrap;font-size:13px;font-weight:700;margin-right:auto}
+@media(max-width:700px){
+ #readGuide{margin-top:8px;font-size:13px;padding:6px 13px}
+ #panel[data-page="guide"] .inner{padding:19px 14px 14px}.guideNav{gap:6px}
+ .guideNav select{font-size:14px;padding:6px}
+ .sample{padding:13px 12px}.reading p{font-size:14px}.reading .row{gap:8px}
+ .reading .row button{padding:10px 12px;font-size:13px}
+}
+@media(min-width:821px){
+ #entry{min-height:calc(100svh - clamp(63px,8.5vh,86px) - clamp(86px,11.8vh,124px) - 3px - 149px);padding-block:24px}
+}
+.mini{flex-wrap:wrap;align-items:center}
+#panel .dialogTop{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#1e2139;z-index:1;padding:14px 0 12px;margin-top:-10px}
+#panel h2{margin:0;flex:1}
+#panel #close{position:static;flex:none}
+#panel .dialogTop+#content .guideNav{margin-top:4px}
+#panel .backLink{color:#9be8d3;font-size:13px;line-height:1.4;padding:8px 0;font-weight:600}
+#panel .backLink[hidden]{display:none}
+@media(max-width:700px){#panel .dialogTop{padding:9px 0 11px}}
+
+@media(max-width:365px){.person span{font-size:11px;white-space:nowrap}}
+#hubs{display:grid;grid-template-columns:1.15fr 1fr 1fr;margin-top:15px;gap:9px}
+#hubs button{border-radius:7px;background:#272d48;border:1px solid #444e72;margin:0;color:#eef1ff;font-size:14px;font-weight:600;gap:8px;padding:12px 2px;min-height:44px}
+#hubs i svg{width:18px;height:18px}
+#hubs #daily{background:#244144;color:#98efd2;border-color:#49817c}
+#ranking i{color:#ffda76}
+#readGuide i{color:#b2caff}
+#counter{display:none}
+#arcade{font-size:13px;color:#c0c6de;padding:7px 10px;border:1px solid #474c72;border-radius:6px;background:#262a45;gap:7px}
+#arcade[aria-pressed=true]{color:#f6ddff;background:#413063;border-color:#c6aeff}
+#foe{display:flex;align-items:center;gap:5px}
+#foe span{width:46px;height:7px;background:#102b32;border:1px solid #7c929c}
+#foe i{background:#ffa27d;display:block;height:100%}
+#keyTrack{height:3px;margin:3px 4.4% 0;background:#173535}
+#keyTrack div{height:100%;background:#ffcf6d;transition:width .08s}
+#extra{position:absolute;top:5px;left:21%;font:700 15px var(--mono);color:#ffda76;padding:4px}
+#eyebrow{flex-wrap:wrap;justify-content:center}
+.dayBox,.earned{border-radius:7px;padding:16px;background:#161c33;margin:16px 0;font-size:15px;line-height:1.75}
+.dayBox p{margin:7px 0 0;font-size:14px}
+.dayBox b{color:var(--yellow)}
+.earned{background:#193b40;border-left:4px solid #71e9bd;margin:10px 0 19px;padding:11px 15px;color:#b4f8dc;font-size:14px}
+.dTitle{font:600 23px/1.42 Georgia,serif;color:#ffefcb;overflow-wrap:anywhere;margin:12px 0 0}
+.authors,.fine{font-size:13px;color:#c3ccdf}
+.dInput{position:relative;cursor:text;border:1px solid #407171;border-radius:6px;background:linear-gradient(150deg,#224e4b,#153938);padding:22px;min-height:156px}
+#dTarget{font:700 clamp(19px,4vw,26px)/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#fff5d9}
+#dTarget span{color:var(--mint)}
+#dTarget u{background:#ffdb7a;color:#262544;text-decoration:none}
+#dKey{position:absolute;left:0;bottom:30%;width:2px;height:24px;opacity:.01;font-size:16px}
+#dHint{font-size:14px;line-height:1.65;color:#c3ebe1;margin-bottom:0}
+.dStats{display:flex;justify-content:space-between;gap:8px;font:14px var(--mono);color:var(--mint);margin-bottom:15px}
+.dStats span{color:#ffbc9b}
+.dStats b:last-child{color:var(--yellow)}
+.keys{display:grid;gap:9px;margin:14px 0}
+.keyPick{background:#272d48;border:1px solid #434d70;border-radius:7px;gap:14px;justify-content:space-between;text-align:left;padding:14px}
+.keyPick[aria-pressed=true]{border-color:#89e1c9;background:#1d4249}
+.keyPick b{display:grid;place-items:center;font:700 22px var(--mono);background:#fff0cf;color:#393041;box-shadow:0 4px #cf9f73;border-radius:5px;width:39px;height:35px}
+.keyPick span:nth-child(2){flex:1}
+.keyPick small{display:block;color:#c4cde5;margin-top:3px}
+.keyPick span:last-child{color:var(--mint)}
+.vol{display:flex;gap:12px;align-items:center;margin:21px 0 24px;font-size:14px}
+.vol input{min-width:10px;flex:1;accent-color:#ffda76}
+#panel[data-page="rankings"] #goDaily{margin-top:14px}
+.progressRow{gap:12px}
+.progressRow span{text-align:right}
+@media(max-width:1060px){#hubs button{font-size:12px;gap:5px}#hubs{gap:6px}.castLine h1{font-size:17px}}
+@media(max-width:530px){#hubs{margin-top:9px}#hubs button{min-height:38px;font-size:12px;padding:8px 1px}#hubs i svg{width:15px;height:15px}#arcade{font-size:12px;padding:6px 8px}#eyebrow{letter-spacing:.4px;gap:6px}#foe span{width:33px}#hud{font-size:16px}#extra{top:0;left:14%;font-size:11px;padding:0}.keyPick{gap:12px}.dStats{font-size:12px}.progressRow{font-size:12px}}
+@media(max-width:372px){#hubs i,#scoreLabel,#hud div:nth-child(2) i{display:none}#hud{font-size:14px}.dInput{padding:13px}.dStats{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#keyTrack div{transition:none}}
+#introLab{color:#ccbeff;display:flex;border:1px solid #565281;background:#2a2849;border-radius:6px;padding:11px 15px;font-weight:600;font-size:14px;width:100%;margin:16px 0}
+#iLines{font:600 clamp(16px,2vw,20px)/1.65 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+#iLines>div+div{margin-top:12px}
+#iLines em{font:italic 110% Georgia,serif;color:#dfc3ff}
+#iLines span{color:#86dfc6}
+#iLines u{background:#ffdc78;color:#1e2237;text-decoration:none}
+#iNote{font-size:14px;line-height:1.6}
+#iKey{position:absolute;top:45%;left:0;width:3px;height:22px;opacity:.01;font-size:16px}
+#purge{display:block;color:#f7c8bb;border-bottom:1px solid #ad867d;padding:5px 0;margin-top:14px;font-size:13px}
+#launchLinks{display:flex;gap:8px 25px;flex-wrap:wrap;align-items:center;justify-content:center;border-top:1px solid #30364a;padding:14px 10px 24px;background:#121427}
+#launchLinks button{font-size:13px;color:#c3cbe2;min-height:36px}#launchLinks button:hover{text-decoration:underline}
+#launchLinks #janLink{border:1px solid #427974;background:#1f3a42;color:#adf6d9;padding:8px 14px;border-radius:6px}
+#janLink b{font:700 12px var(--mono);letter-spacing:.05em}
+.jHelp{font-size:14px}.jList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jRow{border:1px solid #454965;text-align:left;border-radius:8px;padding:10px;background:#20243f;justify-content:flex-start;min-width:0;gap:12px}
+.jRow:hover{background:#303753;border-color:#6cb8a3}.jRow b{font:700 19px var(--mono);color:#8ae4cb}
+.jRow span{display:grid;gap:4px;overflow-wrap:anywhere}.jRow strong{font-size:14px;color:#f3f3ff;line-height:1.4}.jRow small{color:#c0c7db;font-size:12px;line-height:1.4}
+.jRow em{font:700 15px var(--mono);margin-left:auto;color:var(--yellow)}
+.jTopic{font-size:23px;margin-bottom:5px}.jInfo{font-size:14px;margin:4px 0}.jRef{display:block;font:18px/1.4 Georgia,serif;overflow-wrap:anywhere}
+.voice>div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.voice button{font-size:13px;padding:10px 4px;border:1px solid #4e536f;border-radius:6px}
+.voice button[aria-pressed=true]{color:#b5ffe6;background:#1c4649;border-color:#66c9b1}
+#foe small{font:700 12px var(--mono);color:#e4d7ff}
+@media(max-width:580px){.jList{grid-template-columns:1fr}#foe small{display:none}#launchLinks{gap:3px 14px}#launchLinks #janLink{width:95%}.voice button{font-size:12px}}
+@media(max-width:370px){.voice>div{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><nav>
+<button id="brand" aria-label="TypeLab Home"><canvas id="logo" width="75" height="15" aria-label="TypeLab"></canvas></button>
+<button id="rankBtn" class="flat" aria-label="Career"><i data-icon="cap"></i><div><b id="rank"></b><div class="track"><div id="xp"></div></div></div></button>
+<div class="tools">
+<button id="book" class="flat"><i data-icon="book"></i></button>
+<button id="sound" class="flat"></button>
+<button id="lang" class="flat">EN</button>
+<button class="flat" id="help"><i data-icon="help"></i></button>
+</div>
+</nav></header>
+<main>
+<section id="entry"><div id="landing">
+<div id="leftSide"><div id="hero"><canvas id="titleScene" width="320" height="174"></canvas></div>
+<div class="scenery"><button id="prev" aria-label="Previous">‹</button><span id="themeLabel"></span><button id="nextTheme" aria-label="Next">›</button></div><div id="hubs"><button id="daily"></button><button id="ranking"></button><button id="readGuide"></button></div></div>
+<div id="selectSide"><div class="castLine"><h1 id="castTitle"></h1><span id="counter"></span><button id="arcade"></button></div>
+<div id="cast"></div><div class="bio"><b id="name"></b><span id="bio"></span></div>
+<button id="enter" class="gold"></button></div>
+</div></section>
+<section id="room" hidden>
+<canvas id="lab" aria-hidden="true"></canvas>
+<div id="frame">
+<div id="board">
+<div id="hud">
+<div><i data-icon="time"></i><span id="time">60</span><small id="unit">s</small></div>
+<div><i data-icon="fire"></i><span id="combo">0</span><small>COMBO</small></div>
+<div><i data-icon="star"></i><span id="score">0</span><small id="scoreLabel">CIT</small></div>
+</div>
+<div id="clockTrack"><div></div></div>
+<div id="keyTrack"><div></div></div><span id="extra" hidden></span><div id="work">
+<svg id="chalk" viewBox="0 0 720 250" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g transform="translate(70 61) rotate(-15)">
+<ellipse rx="43" ry="13"/><ellipse rx="43" ry="13" transform="rotate(60)"/><ellipse rx="43" ry="13" transform="rotate(120)"/>
+<g fill="currentColor"><circle r="3"/><circle cx="40" cy="5" r="3"/><circle cx="-9" cy="-32" r="3"/><circle cx="-17" cy="30" r="3"/></g></g>
+<g transform="translate(587 160) rotate(-7)"><path d="M0 33H107l-7 -4m7 4l-7 4M9 63V0l-4 6m4-6l4 6M8 32 Q19 0 31 32 T54 32 T77 32 T100 32"/><path stroke-dasharray="3 6" d="M8 15H97M9 50H97"/></g>
+<g fill="currentColor" stroke="none" font-family="Georgia,serif" font-style="italic" font-size="23"><text transform="translate(598 57) rotate(7)">E = ℏω</text><text transform="translate(40 207) rotate(-10)">[ H, Q ] = 0</text></g>
+</svg>
+<div id="eyebrow"><span id="category"></span><span id="qid"></span><span id="foe" hidden></span></div>
+<div id="target" lang="en"></div>
+<div id="hints"><div id="hintJA" lang="ja"></div><div id="hintEN" lang="en"></div></div>
+</div>
+<div id="playbar">
+<button id="start" class="gold"></button>
+<div id="playing" hidden>
+<span id="acc"></span><span id="keyhelp"></span>
+<button id="pause"><i data-icon="pause"></i><span></span></button>
+</div>
+</div>
+<input id="keyboard" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" inputmode="text" aria-label="Type English here">
+</div>
+<div id="ledge"><div></div><b></b><em></em></div>
+</div>
+<div id="feedback" role="status"></div>
+</section>
+<footer>
+<div class="selects">
+<label><i data-icon="book"></i><span><small>PAPERS</small><select id="pack" aria-label="Papers"></select></span></label>
+<label><i data-icon="pages"></i><span><small>MODE</small><select id="mode" aria-label="Mode"></select></span></label>
+<label><i data-icon="levels"></i><span><small>COURSE</small><select id="level" aria-label="Course"></select></span></label>
+<label><i data-icon="translate"></i><span><small>HINT</small><select id="hint" aria-label="Hint"></select></span></label>
+<button id="show" class="flat"><i data-icon="film"></i><span></span></button>
+</div>
+</footer>
+<section id="launchLinks"></section>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="inner"><div class="dialogTop"><h2 id="panelTitle"></h2><button id="guideBack" class="backLink" hidden></button><button id="close" aria-label="Close">×</button></div><div id="content"></div></div></dialog>
+<script id="data" type="application/json">{"sources": {"2308.00747": {"authors": "S.-H. Shao", "title": "What's Done Cannot Be Undone: TASI Lectures on Non-Invertible Symmetries"}, "1412.5148": {"authors": "D. Gaiotto, A. Kapustin, N. Seiberg & B. Willett", "title": "Generalized Global Symmetries"}, "hep-th/9711200": {"authors": "J. M. Maldacena", "title": "The Large N Limit of Superconformal Field Theories and Supergravity"}, "hep-th/0603001": {"authors": "S. Ryu & T. Takayanagi", "title": "Holographic Derivation of Entanglement Entropy from AdS/CFT"}, "hep-th/0405152": {"authors": "P. Calabrese & J. Cardy", "title": "Entanglement Entropy and Quantum Field Theory"}, "hep-th/9802150": {"authors": "E. Witten", "title": "Anti De Sitter Space And Holography"}, "1704.02330": {"authors": "L. Bhardwaj & Y. Tachikawa", "title": "On finite symmetries and their gauging in two dimensions"}, "cond-mat/0510092": {"authors": "P. Jizba & T. Arimitsu", "title": "Towards information theory for q-nonextensive statistics without q-deformed distributions"}, "cond-mat/0601249": {"authors": "B. Wang, P. Fu, J. Liu & B. Wu", "title": "Self-trapping of Bose-Einstein condensates in optical lattices"}, "1303.3572": {"authors": "P. Ye & X.-G. Wen", "title": "Constructing symmetric topological phases of bosons in three dimensions via fermionic projective construction and dyon condensation"}, "1103.2785": {"authors": "A. Le Diffon, H. Samtleben & M. Trigiante", "title": "N=8 Supergravity with Local Scaling Symmetry"}, "quant-ph/9705052": {"authors": "D. Gottesman", "title": "Stabilizer Codes and Quantum Error Correction"}}, "lessons": [{"id": 1, "source": "2308.00747", "term": {"text": "spin chain", "ja": "スピン鎖", "en": "A line of interacting spins."}, "phrase": {"text": "We start with", "ja": "まず～から始める", "en": "We look at this first."}, "sentence": {"text": "We start with a spin chain.", "ja": "まずスピン鎖から始める。", "en": "Our first example is a line of spins."}}, {"id": 2, "source": "2308.00747", "term": {"text": "duality", "ja": "双対性", "en": "A link between two descriptions of the same physics."}, "phrase": {"text": "We survey", "ja": "～を概観する", "en": "We give an overview of a topic."}, "sentence": {"text": "We survey recent work on duality.", "ja": "双対性の最近の研究を概観する。", "en": "We review new studies of duality."}}, {"id": 3, "source": "2308.00747", "term": {"text": "Ising model", "ja": "イジング模型", "en": "A model with two possible spin values at each site in its classical form."}, "phrase": {"text": "conclude with", "ja": "最後に～を取り上げる", "en": "Finish by discussing something."}, "sentence": {"text": "We conclude with an example from the Ising model.", "ja": "最後にイジング模型の例を取り上げる。", "en": "Our last example comes from the Ising model."}}, {"id": 4, "source": "1412.5148", "term": {"text": "selection rule", "ja": "選択則", "en": "A rule that tells us which transitions are allowed."}, "phrase": {"text": "lead to", "ja": "～をもたらす", "en": "Cause a particular result."}, "sentence": {"text": "Symmetries can lead to selection rules.", "ja": "対称性から選択則が導かれることがある。", "en": "Symmetries can rule out some transitions."}}, {"id": 5, "source": "1412.5148", "term": {"text": "operator", "ja": "演算子", "en": "A map that acts on states in quantum mechanics."}, "phrase": {"text": "for which", "ja": "～が成り立つような", "en": "Use this to specify a condition on something."}, "sentence": {"text": "We list the states for which this operator vanishes.", "ja": "この演算子の作用がゼロになる状態を列挙する。", "en": "We list the states that the operator maps to zero."}}, {"id": 6, "source": "1412.5148", "term": {"text": "global symmetry", "ja": "大域的対称性", "en": "For an ordinary global symmetry, the same transformation acts everywhere."}, "phrase": {"text": "properties of", "ja": "～の性質", "en": "Features of something."}, "sentence": {"text": "We study the properties of this global symmetry.", "ja": "この大域的対称性の性質を調べる。", "en": "We study how this symmetry works."}}, {"id": 7, "source": "hep-th/9711200", "term": {"text": "gap", "ja": "ギャップ", "en": "An energy interval with no available levels."}, "phrase": {"text": "in this limit", "ja": "この極限で", "en": "As the parameter approaches the chosen value."}, "sentence": {"text": "The gap closes in this limit.", "ja": "この極限でギャップは閉じる。", "en": "The energy gap goes to zero here."}}, {"id": 8, "source": "hep-th/9711200", "term": {"text": "spectrum", "ja": "スペクトル", "en": "The possible values of an observable."}, "phrase": {"text": "We show that", "ja": "～であることを示す", "en": "We give evidence or a proof for a result."}, "sentence": {"text": "We show that the spectrum is discrete.", "ja": "スペクトルが離散的であることを示す。", "en": "We show that the allowed values are separate."}}, {"id": 9, "source": "hep-th/9711200", "term": {"text": "Hilbert space", "ja": "ヒルベルト空間", "en": "The space of state vectors in quantum mechanics."}, "phrase": {"text": "We observe that", "ja": "～であることがわかる", "en": "We point out something we notice."}, "sentence": {"text": "We observe that the Hilbert space splits into two sectors.", "ja": "ヒルベルト空間が二つのセクターに分かれることがわかる。", "en": "We notice two distinct parts of the state space."}}, {"id": 10, "source": "hep-th/0603001", "term": {"text": "entropy", "ja": "エントロピー", "en": "A measure of uncertainty in a distribution or quantum state."}, "phrase": {"text": "can be obtained from", "ja": "～から求められる", "en": "We can use this to find the result."}, "sentence": {"text": "The entropy can be obtained from the free energy.", "ja": "エントロピーは自由エネルギーから求められる。", "en": "We can use the free energy to find the entropy."}}, {"id": 11, "source": "hep-th/0603001", "term": {"text": "minimal surface", "ja": "極小曲面", "en": "A surface whose area does not change to first order under small deformations."}, "phrase": {"text": "We argue that", "ja": "～であると論じる", "en": "We give reasons to support a claim."}, "sentence": {"text": "We argue that the minimal surface is unique.", "ja": "極小曲面が一意であると論じる。", "en": "We explain why there should be only one such surface."}}, {"id": 12, "source": "hep-th/0603001", "term": {"text": "field theory", "ja": "場の理論", "en": "A theory that describes fields in space and time."}, "phrase": {"text": "analogous to", "ja": "～に類似した", "en": "Similar in a specific way."}, "sentence": {"text": "This field theory has a transition analogous to melting.", "ja": "この場の理論には融解に似た転移がある。", "en": "This theory has a change much like melting."}}, {"id": 13, "source": "hep-th/0405152", "term": {"text": "subsystem", "ja": "部分系", "en": "A part of a larger physical system."}, "phrase": {"text": "is defined as", "ja": "～と定義される", "en": "This gives the precise meaning of a term."}, "sentence": {"text": "The subsystem is defined as the left half of the chain.", "ja": "鎖の左半分を部分系と定義する。", "en": "We take the left half of the chain as our subsystem."}}, {"id": 14, "source": "hep-th/0405152", "term": {"text": "density matrix", "ja": "密度行列", "en": "A matrix that describes a quantum state."}, "phrase": {"text": "corresponding to", "ja": "～に対応する", "en": "Matched to a particular object."}, "sentence": {"text": "We compute the density matrix corresponding to this state.", "ja": "この状態に対応する密度行列を計算する。", "en": "We find the matrix for this state."}}, {"id": 15, "source": "hep-th/0405152", "term": {"text": "critical system", "ja": "臨界系", "en": "A system at a continuous phase transition."}, "phrase": {"text": "We carry out", "ja": "～を実施する", "en": "We perform a task."}, "sentence": {"text": "We carry out simulations of a critical system.", "ja": "臨界系のシミュレーションを行う。", "en": "We use a computer to study a system at its critical point."}}, {"id": 16, "source": "hep-th/9802150", "term": {"text": "mode", "ja": "モード", "en": "One pattern in which a system can oscillate."}, "phrase": {"text": "in terms of", "ja": "～を用いて", "en": "Using a particular set of quantities or ideas."}, "sentence": {"text": "We write the displacement in terms of normal modes.", "ja": "変位を基準モードで表す。", "en": "We add up simple vibration patterns to describe the motion."}}, {"id": 17, "source": "hep-th/9802150", "term": {"text": "gravity", "ja": "重力", "en": "The interaction that gives objects weight."}, "phrase": {"text": "can be described", "ja": "記述できる", "en": "It is possible to explain or model this."}, "sentence": {"text": "Weak gravity can be described by a small perturbation.", "ja": "弱い重力は小さな摂動として記述できる。", "en": "A small change in the metric can represent weak gravity."}}, {"id": 18, "source": "hep-th/9802150", "term": {"text": "compact manifold", "ja": "コンパクト多様体", "en": "A space like a circle or sphere, with a compact global shape."}, "phrase": {"text": "the product of", "ja": "～の積", "en": "The result of combining factors."}, "sentence": {"text": "The product of two circles is a compact manifold.", "ja": "二つの円の直積はコンパクト多様体である。", "en": "Two circle coordinates give a compact space called a torus."}}, {"id": 19, "source": "1704.02330", "term": {"text": "gauge field", "ja": "ゲージ場", "en": "A field that lets us compare local choices of a reference frame."}, "phrase": {"text": "We describe how", "ja": "どのように～するかを説明する", "en": "We explain the steps of a process."}, "sentence": {"text": "We describe how to introduce a gauge field.", "ja": "ゲージ場を導入する方法を説明する。", "en": "We explain how to add a gauge field."}}, {"id": 20, "source": "1704.02330", "term": {"text": "lattice", "ja": "格子", "en": "An ordered array of sites."}, "phrase": {"text": "can be generalized to", "ja": "～へ一般化できる", "en": "The same idea also works in a broader setting."}, "sentence": {"text": "The method can be generalized to other lattices.", "ja": "この方法はほかの格子にも一般化できる。", "en": "We can adapt the method to other lattices."}}, {"id": 21, "source": "1704.02330", "term": {"text": "dual theory", "ja": "双対理論", "en": "An equivalent way to describe the physics."}, "phrase": {"text": "leads back to", "ja": "再び～に戻る", "en": "Returns us to an earlier result."}, "sentence": {"text": "Applying the map to the dual theory leads back to the original model.", "ja": "双対理論にこの写像を適用すると元の模型に戻る。", "en": "The map takes the dual theory back to our first model."}}, {"id": 22, "source": "cond-mat/0510092", "term": {"text": "current", "ja": "電流", "en": "The rate at which electric charge flows."}, "phrase": {"text": "We find that", "ja": "～という結果を得る", "en": "We report a result."}, "sentence": {"text": "We find that the current vanishes.", "ja": "電流がゼロになるという結果を得る。", "en": "Our result is that no charge flows."}}, {"id": 23, "source": "cond-mat/0510092", "term": {"text": "boundary", "ja": "境界", "en": "The edge of a region."}, "phrase": {"text": "In particular", "ja": "特に", "en": "Focus on one specific point."}, "sentence": {"text": "In particular, the boundary is fixed.", "ja": "特に、境界は固定されている。", "en": "The important detail is that the edge cannot move."}}, {"id": 24, "source": "cond-mat/0510092", "term": {"text": "distribution", "ja": "分布", "en": "A rule giving the probabilities of possible outcomes."}, "phrase": {"text": "a one-parameter family of", "ja": "一つのパラメータで決まる～の族", "en": "A set of objects labeled by one number."}, "sentence": {"text": "We study a one-parameter family of distributions.", "ja": "一つのパラメータで決まる分布の族を調べる。", "en": "We vary one number to get different distributions."}}, {"id": 25, "source": "cond-mat/0601249", "term": {"text": "optical lattice", "ja": "光格子", "en": "A repeating potential formed by interfering light waves."}, "phrase": {"text": "Our numerical results", "ja": "我々の数値計算の結果", "en": "What our computer calculations show."}, "sentence": {"text": "Our numerical results reveal a gap in the optical lattice spectrum.", "ja": "数値計算から光格子のスペクトルにギャップが見つかった。", "en": "Our calculations show a range of missing energies."}}, {"id": 26, "source": "cond-mat/0601249", "term": {"text": "approximation", "ja": "近似", "en": "A simpler description that is close to the full result."}, "phrase": {"text": "breaks down", "ja": "成り立たなくなる", "en": "Stops working in this situation."}, "sentence": {"text": "The approximation breaks down at low temperatures.", "ja": "低温ではこの近似は成り立たなくなる。", "en": "The estimate fails when the system gets cold."}}, {"id": 27, "source": "cond-mat/0601249", "term": {"text": "wave function", "ja": "波動関数", "en": "A function that describes a quantum state in a chosen basis."}, "phrase": {"text": "by numerically solving", "ja": "～を数値的に解くことで", "en": "By using a computer to solve an equation."}, "sentence": {"text": "We obtain the wave function by numerically solving the equation.", "ja": "方程式を数値的に解いて波動関数を求める。", "en": "We solve the equation on a computer to find the wave function."}}, {"id": 28, "source": "1303.3572", "term": {"text": "boson", "ja": "ボソン", "en": "A particle that can share a quantum state with identical particles."}, "phrase": {"text": "such as", "ja": "例えば～のような", "en": "Use this to give examples."}, "sentence": {"text": "We consider bosons such as photons.", "ja": "光子のようなボソンを考える。", "en": "Photons are one example of the particles we study."}}, {"id": 29, "source": "1303.3572", "term": {"text": "symmetry breaking", "ja": "対称性の破れ", "en": "A situation in which a symmetry is lost."}, "phrase": {"text": "Even without", "ja": "～がなくても", "en": "The result holds when this is absent."}, "sentence": {"text": "Even without symmetry breaking, two phases can be distinct.", "ja": "対称性の破れがなくても二つの相は異なりうる。", "en": "Two phases can differ even if they keep the same symmetries."}}, {"id": 30, "source": "1303.3572", "term": {"text": "matter", "ja": "物質", "en": "The physical material in a system."}, "phrase": {"text": "can still be", "ja": "それでも～でありうる", "en": "This remains possible."}, "sentence": {"text": "Matter can still be compressed at this pressure.", "ja": "この圧力でも物質はさらに圧縮できる。", "en": "We can squeeze the material even at this pressure."}}, {"id": 31, "source": "1103.2785", "term": {"text": "coupling", "ja": "結合", "en": "A parameter that sets the strength of an interaction."}, "phrase": {"text": "As a result", "ja": "その結果", "en": "This is what follows."}, "sentence": {"text": "As a result, the coupling decreases.", "ja": "その結果、結合が弱くなる。", "en": "This makes the interaction weaker."}}, {"id": 32, "source": "1103.2785", "term": {"text": "gauge group", "ja": "ゲージ群", "en": "The group of local transformations used in a gauge theory."}, "phrase": {"text": "We determine", "ja": "～を決定する", "en": "We work out the answer."}, "sentence": {"text": "We determine the gauge group of the model.", "ja": "模型のゲージ群を決定する。", "en": "We identify which gauge group the model has."}}, {"id": 33, "source": "1103.2785", "term": {"text": "time reversal", "ja": "時間反転", "en": "A transformation that reverses the direction of time."}, "phrase": {"text": "compatible with", "ja": "～と両立する", "en": "Can hold without conflicting with something."}, "sentence": {"text": "This interaction is compatible with time reversal.", "ja": "この相互作用は時間反転対称性と両立する。", "en": "The interaction respects time reversal."}}, {"id": 34, "source": "quant-ph/9705052", "term": {"text": "decoherence", "ja": "デコヒーレンス", "en": "The loss of quantum coherence, often due to the environment."}, "phrase": {"text": "one of the major challenges", "ja": "主要な課題の一つ", "en": "One of the hardest problems."}, "sentence": {"text": "Reducing decoherence is one of the major challenges.", "ja": "デコヒーレンスを抑えることが主要な課題の一つである。", "en": "Keeping quantum coherence is hard."}}, {"id": 35, "source": "quant-ph/9705052", "term": {"text": "error correction", "ja": "誤り訂正", "en": "A method for repairing errors in stored or transmitted information."}, "phrase": {"text": "to meet this challenge", "ja": "この課題に対処するために", "en": "To solve this problem."}, "sentence": {"text": "We use error correction to meet this challenge.", "ja": "この課題に対処するために誤り訂正を用いる。", "en": "We correct errors to deal with the problem."}}, {"id": 36, "source": "quant-ph/9705052", "term": {"text": "entangled state", "ja": "エンタングルした状態", "en": "A quantum state that cannot be made by mixing product states."}, "phrase": {"text": "the structure of", "ja": "～の構造", "en": "How the parts fit together."}, "sentence": {"text": "We analyze the structure of the entangled state.", "ja": "エンタングルした状態の構造を解析する。", "en": "We examine how the parts of this quantum state are linked."}}, {"id": 37, "source": "dois", "paper": {"pack": "A", "doi": "10.1002/andp.19053221004", "title": "Zur Elektrodynamik bewegter Körper", "name": "Einstein", "year": "1905", "topic": "特殊相対論", "term": "inertial frame", "termJa": "慣性系", "expr": "relative to", "exprJa": "～に対して", "sentence": "The clock moves relative to the observer.", "ja": "時計は観測者に対して運動している。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A frame where a free particle has constant velocity.", "phraseHint": "Compared with a reference point.", "sentenceHint": "The observer sees the clock move.", "idea": "特殊相対論で時計の進み方を比べるには、まずどの慣性系で時間を測るかを決める。ある系で静止した時計も、別の系からは運動して見える。", "usage": "relative to の後ろに比較の基準を置く。ここでの基準は the observer。", "heading": "Clocks and motion", "ideaEn": "A clock at rest in one inertial frame can move in another. To describe its motion, specify the frame.", "usageEn": "Put the reference point after relative to. Here it is the observer."}, "pack": 1, "term": {"text": "inertial frame", "ja": "慣性系", "en": "A frame where a free particle has constant velocity."}, "phrase": {"text": "relative to", "ja": "～に対して", "en": "Compared with a reference point."}, "sentence": {"text": "The clock moves relative to the observer.", "ja": "時計は観測者に対して運動している。", "en": "The observer sees the clock move."}}, {"id": 38, "source": "dois", "paper": {"pack": "A", "doi": "10.1098/rspa.1928.0023", "title": "The quantum theory of the electron", "name": "Dirac", "year": "1928", "topic": "電子の相対論", "term": "spinor", "termJa": "スピノル", "expr": "takes the form of", "exprJa": "～の形をとる", "sentence": "The solution takes the form of a four-component spinor.", "ja": "解は4成分スピノルの形をとる。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A quantity that represents spin.", "phraseHint": "Has the shape or structure of something.", "sentenceHint": "The solution has four spinor components.", "idea": "電子の運動を相対論と両立する形でどう書くか。ディラック方程式では、電子の波動関数を4成分のスピノルで表す。", "usage": "takes the form of の後ろには、数式や解がどんな形をとるかを名詞で置く。", "heading": "The relativistic electron", "ideaEn": "How can the electron obey both quantum mechanics and relativity? The Dirac equation describes it with a four-component spinor.", "usageEn": "Use takes the form of before a noun that describes the mathematical form of a solution."}, "pack": 1, "term": {"text": "spinor", "ja": "スピノル", "en": "A quantity that represents spin."}, "phrase": {"text": "takes the form of", "ja": "～の形をとる", "en": "Has the shape or structure of something."}, "sentence": {"text": "The solution takes the form of a four-component spinor.", "ja": "解は4成分スピノルの形をとる。", "en": "The solution has four spinor components."}}, {"id": 39, "source": "dois", "paper": {"pack": "A", "doi": "10.1103/PhysRev.47.777", "title": "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?", "name": "Einstein · Podolsky · Rosen", "year": "1935", "topic": "量子力学の完全性", "term": "completeness", "termJa": "完全性", "expr": "raise the question of", "exprJa": "～という問いを提起する", "sentence": "These correlations raise the question of completeness.", "ja": "これらの相関から、理論は完全かという問いが生じる。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "Whether a description contains all necessary information.", "phraseHint": "Make us ask about an issue.", "sentenceHint": "The links we see make us ask if the theory is complete.", "idea": "離れた二つの系で、一方の測定結果から他方の物理量を確実に予測できるとき、何が実在すると言えるか。EPR論文はこの問いから量子力学の完全性を論じた。", "usage": "raise the question of は、観察から新たな問いへ移る合図。of の後ろに議論したい論点が来る。", "heading": "The EPR question", "ideaEn": "If a measurement here predicts an outcome far away with certainty, what can we say is real? The EPR paper uses this question to examine completeness.", "usageEn": "Use raise the question of to move from an observation to a new issue. The noun after of names that issue."}, "pack": 1, "term": {"text": "completeness", "ja": "完全性", "en": "Whether a description contains all necessary information."}, "phrase": {"text": "raise the question of", "ja": "～という問いを提起する", "en": "Make us ask about an issue."}, "sentence": {"text": "These correlations raise the question of completeness.", "ja": "これらの相関から、理論は完全かという問いが生じる。", "en": "The links we see make us ask if the theory is complete."}}, {"id": 40, "source": "dois", "paper": {"pack": "A", "doi": "10.1103/PhysicsPhysiqueFizika.1.195", "title": "On the Einstein Podolsky Rosen paradox", "name": "Bell", "year": "1964", "topic": "局所性と相関", "term": "inequality", "termJa": "不等式", "expr": "places a bound on", "exprJa": "～に限界を与える", "sentence": "The inequality places a bound on a combination of correlations.", "ja": "この不等式は相関の組み合わせに限界を与える。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A comparison using greater than or less than.", "phraseHint": "Limits a possible value.", "sentenceHint": "A combination of correlations must stay within a limit.", "idea": "離れた場所で得た測定値の相関には、局所的な隠れた変数を仮定すると制限がかかる。ベルはその制限と量子力学の予言が両立しない場合を示した。", "usage": "place a bound on の後ろに、制限を受ける量を書く。上限と明示するなら an upper bound を使う。", "heading": "Bell inequalities", "ideaEn": "Local hidden-variable models constrain correlations between distant measurements. Bell showed that some quantum predictions violate those constraints.", "usageEn": "The quantity being constrained follows on. Write an upper bound to specify the direction."}, "pack": 1, "term": {"text": "inequality", "ja": "不等式", "en": "A comparison using greater than or less than."}, "phrase": {"text": "places a bound on", "ja": "～に限界を与える", "en": "Limits a possible value."}, "sentence": {"text": "The inequality places a bound on a combination of correlations.", "ja": "この不等式は相関の組み合わせに限界を与える。", "en": "A combination of correlations must stay within a limit."}}, {"id": 41, "source": "dois", "paper": {"pack": "A", "doi": "10.1007/BF02650179", "title": "Simulating physics with computers", "name": "Feynman", "year": "1982", "topic": "量子シミュレーション", "term": "simulation", "termJa": "シミュレーション", "expr": "by means of", "exprJa": "～を用いて", "sentence": "We model a spin chain by means of a quantum simulator.", "ja": "量子シミュレータを用いてスピン鎖をモデル化する。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "Using a model to reproduce the behavior of a system.", "phraseHint": "Using a tool or method.", "sentenceHint": "We use a quantum simulator to study spins in a line.", "idea": "量子系を計算機で再現するには、どんな計算機が適しているだろうか。ファインマンは、量子力学に従う装置で量子系を模擬する可能性を論じた。", "usage": "by means of は手段を示す。using a quantum simulator と言い換えてもよい。", "heading": "Simulating quantum systems", "ideaEn": "What kind of computer can simulate a quantum system? The paper explores the use of a device that itself obeys quantum mechanics.", "usageEn": "By means of introduces a tool. A shorter version is using a quantum simulator."}, "pack": 1, "term": {"text": "simulation", "ja": "シミュレーション", "en": "Using a model to reproduce the behavior of a system."}, "phrase": {"text": "by means of", "ja": "～を用いて", "en": "Using a tool or method."}, "sentence": {"text": "We model a spin chain by means of a quantum simulator.", "ja": "量子シミュレータを用いてスピン鎖をモデル化する。", "en": "We use a quantum simulator to study spins in a line."}}, {"id": 42, "source": "dois", "paper": {"pack": "B", "doi": "10.1103/PhysRev.60.252", "title": "Statistics of the Two-Dimensional Ferromagnet. Part I", "name": "Kramers · Wannier", "year": "1941", "topic": "高温と低温の双対性", "term": "duality", "termJa": "双対性", "expr": "relates", "exprJa": "～を関連づける", "sentence": "Duality relates the high and low temperature regimes.", "ja": "双対性は高温領域と低温領域を関連づける。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A link between two descriptions of the same physics.", "phraseHint": "Shows how two things are connected.", "sentenceHint": "The hot and cold regimes are linked.", "idea": "正方格子イジング模型の高温展開と低温展開は、結合定数を変換すると対応する。この対応を使うと、転移点が一つならその位置を絞り込める。", "usage": "relate A to B と relate A and B の両方が使える。ここでは高温と低温を and で並べた。", "heading": "High and low temperatures", "ideaEn": "For the square-lattice Ising model, a change of coupling connects the high- and low-temperature expansions. If the transition is unique, duality locates it.", "usageEn": "Use relate A to B or relate A and B. Here and connects the two temperature regimes."}, "pack": 2, "term": {"text": "duality", "ja": "双対性", "en": "A link between two descriptions of the same physics."}, "phrase": {"text": "relates", "ja": "～を関連づける", "en": "Shows how two things are connected."}, "sentence": {"text": "Duality relates the high and low temperature regimes.", "ja": "双対性は高温領域と低温領域を関連づける。", "en": "The hot and cold regimes are linked."}}, {"id": 43, "source": "dois", "paper": {"pack": "B", "doi": "10.1103/PhysRev.65.117", "title": "Crystal Statistics. I. A Two-Dimensional Model with an Order-Disorder Transition", "name": "Onsager", "year": "1944", "topic": "イジング模型の厳密解", "term": "free energy", "termJa": "自由エネルギー", "expr": "in the absence of", "exprJa": "～がない場合に", "sentence": "We compute the free energy in the absence of a magnetic field.", "ja": "磁場がない場合の自由エネルギーを計算する。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A thermodynamic potential, such as energy minus temperature times entropy.", "phraseHint": "When something is not present.", "sentenceHint": "We calculate the free energy with no magnetic field.", "idea": "オンザガーは外部磁場がゼロの二次元イジング模型を厳密に解いた。自由エネルギーを温度で微分すると、比熱の特異性を調べられる。", "usage": "in the absence of は、何をゼロにしたかを明示する。対になる表現は in the presence of。", "heading": "The zero-field Ising model", "ideaEn": "Onsager solved the two-dimensional Ising model without an external field. Temperature derivatives of the free energy reveal a singularity in the specific heat.", "usageEn": "In the absence of states what is missing. The matching expression is in the presence of."}, "pack": 2, "term": {"text": "free energy", "ja": "自由エネルギー", "en": "A thermodynamic potential, such as energy minus temperature times entropy."}, "phrase": {"text": "in the absence of", "ja": "～がない場合に", "en": "When something is not present."}, "sentence": {"text": "We compute the free energy in the absence of a magnetic field.", "ja": "磁場がない場合の自由エネルギーを計算する。", "en": "We calculate the free energy with no magnetic field."}}, {"id": 44, "source": "dois", "paper": {"pack": "B", "doi": "10.1103/PhysRev.108.1175", "title": "Theory of Superconductivity", "name": "Bardeen · Cooper · Schrieffer", "year": "1957", "topic": "超伝導", "term": "energy gap", "termJa": "エネルギーギャップ", "expr": "opens up", "exprJa": "開く", "sentence": "An energy gap opens up below the critical temperature.", "ja": "臨界温度を下回るとエネルギーギャップが開く。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A range of energies with no available states.", "phraseHint": "Appears or develops.", "sentenceHint": "A gap appears when the temperature falls below a threshold.", "idea": "BCS理論では電子が対をつくる。通常のBCS超伝導体では、基底状態から準粒子を励起するのに有限のエネルギーが必要になる。", "usage": "ギャップが自然に開くときは a gap opens up。何がギャップを開くかを主語にすれば X opens a gap となる。", "heading": "The superconducting gap", "ideaEn": "Electrons form pairs in BCS theory. In a conventional BCS superconductor, a finite energy is needed to create a quasiparticle.", "usageEn": "A gap opens up describes what happens. Use X opens a gap to name the cause."}, "pack": 2, "term": {"text": "energy gap", "ja": "エネルギーギャップ", "en": "A range of energies with no available states."}, "phrase": {"text": "opens up", "ja": "開く", "en": "Appears or develops."}, "sentence": {"text": "An energy gap opens up below the critical temperature.", "ja": "臨界温度を下回るとエネルギーギャップが開く。", "en": "A gap appears when the temperature falls below a threshold."}}, {"id": 45, "source": "dois", "paper": {"pack": "B", "doi": "10.1103/PhysRevLett.50.1153", "title": "Nonlinear Field Theory of Large-Spin Heisenberg Antiferromagnets: Semiclassically Quantized Solitons of the One-Dimensional Easy-Axis Néel State", "name": "Haldane", "year": "1983", "topic": "反強磁性スピン鎖", "term": "antiferromagnet", "termJa": "反強磁性体", "expr": "at low energies", "exprJa": "低エネルギーでは", "sentence": "At low energies, a field theory describes the spin chain.", "ja": "低エネルギーでは場の理論がスピン鎖を記述する。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A material whose spins tend to point in opposing directions.", "phraseHint": "When only small excitation energies matter.", "sentenceHint": "We use a field theory for the lowest energy excitations.", "idea": "一次元の反強磁性スピン鎖を、長い波長で眺めると何が見えるか。ハルデンは大きなスピンをもつ鎖の低エネルギーの振る舞いを場の理論で調べた。", "usage": "at low energies を文頭に置くと、後の主張がどの領域で成り立つかを先に示せる。", "heading": "Long-wavelength spins", "ideaEn": "What survives at long wavelengths in an antiferromagnetic chain? Haldane studied the low-energy dynamics of large spins with a field theory.", "usageEn": "Start with at low energies to set the range in which a claim holds."}, "pack": 2, "term": {"text": "antiferromagnet", "ja": "反強磁性体", "en": "A material whose spins tend to point in opposing directions."}, "phrase": {"text": "at low energies", "ja": "低エネルギーでは", "en": "When only small excitation energies matter."}, "sentence": {"text": "At low energies, a field theory describes the spin chain.", "ja": "低エネルギーでは場の理論がスピン鎖を記述する。", "en": "We use a field theory for the lowest energy excitations."}}, {"id": 46, "source": "dois", "paper": {"pack": "B", "doi": "10.1103/PhysRevB.45.304", "title": "Hidden Z2×Z2 symmetry breaking in Haldane-gap antiferromagnets", "name": "Kennedy · Tasaki", "year": "1992", "topic": "隠れた対称性の破れ", "term": "string order", "termJa": "ストリング秩序", "expr": "maps onto", "exprJa": "～に写る", "sentence": "String order maps onto local order under the transformation.", "ja": "この変換でストリング秩序は局所秩序に写る。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "Order detected by an operator extending along a chain.", "phraseHint": "Becomes something under a map.", "sentenceHint": "After the change, local order reveals the original string order.", "idea": "ハルデン相のストリング秩序は離れたスピンの間に演算子の列を挟んで測る。KT変換は、この非局所的な秩序と双対系の局所的な秩序を結びつける。", "usage": "A maps onto B では A が変換前、B が変換後。写像を主語にする場合は the transformation maps A to B と書ける。", "heading": "Hidden order in a spin chain", "ideaEn": "A string of operators between distant spins probes hidden order in the Haldane phase. The Kennedy–Tasaki transformation connects it to local order in a dual system.", "usageEn": "In A maps onto B, A is the starting object. With the map as the subject, write the transformation maps A to B."}, "pack": 2, "term": {"text": "string order", "ja": "ストリング秩序", "en": "Order detected by an operator extending along a chain."}, "phrase": {"text": "maps onto", "ja": "～に写る", "en": "Becomes something under a map."}, "sentence": {"text": "String order maps onto local order under the transformation.", "ja": "この変換でストリング秩序は局所秩序に写る。", "en": "After the change, local order reveals the original string order."}}, {"id": 47, "source": "dois", "paper": {"pack": "C", "doi": "10.1103/PhysRev.96.191", "title": "Conservation of Isotopic Spin and Isotopic Gauge Invariance", "name": "Yang · Mills", "year": "1954", "topic": "非可換ゲージ理論", "term": "gauge field", "termJa": "ゲージ場", "expr": "invariant under", "exprJa": "～のもとで不変", "sentence": "The action is invariant under local gauge transformations.", "ja": "作用は局所ゲージ変換のもとで不変である。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A field used to compare local choices of a reference frame.", "phraseHint": "Unchanged by a transformation.", "sentenceHint": "Local changes of gauge leave the action the same.", "idea": "内部自由度の基底を場所ごとに選び直しても物理法則は同じであってほしい。ヤンとミルズは、異なる点の基底を結びつけるゲージ場を導入した。", "usage": "invariant under に続くのは変換の名前。変化しない量を文の主語に置く。", "heading": "Local gauge invariance", "ideaEn": "How can we choose an internal basis independently at each point? A gauge field relates local choices and lets us write invariant laws.", "usageEn": "Name the unchanged quantity first. Put the transformation after invariant under."}, "pack": 3, "term": {"text": "gauge field", "ja": "ゲージ場", "en": "A field used to compare local choices of a reference frame."}, "phrase": {"text": "invariant under", "ja": "～のもとで不変", "en": "Unchanged by a transformation."}, "sentence": {"text": "The action is invariant under local gauge transformations.", "ja": "作用は局所ゲージ変換のもとで不変である。", "en": "Local changes of gauge leave the action the same."}}, {"id": 48, "source": "dois", "paper": {"pack": "C", "doi": "10.1103/PhysRevLett.13.508", "title": "Broken Symmetries and the Masses of Gauge Bosons", "name": "Higgs", "year": "1964", "topic": "ゲージ粒子の質量", "term": "gauge boson", "termJa": "ゲージボソン", "expr": "acquires a mass", "exprJa": "質量を獲得する", "sentence": "The gauge boson acquires a mass in this phase.", "ja": "この相ではゲージボソンが質量を獲得する。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A particle associated with a gauge field.", "phraseHint": "Goes from being massless to having mass.", "sentenceHint": "In this phase the boson becomes massive.", "idea": "ゲージ理論でベクトル粒子が質量をもつ仕組みをどう記述するか。ヒッグスはスカラー場とゲージ場が結合した模型でこの問題を扱った。", "usage": "acquires a mass は質量を得る過程に、has a mass は質量があるという性質に焦点を置く。", "heading": "Massive gauge bosons", "ideaEn": "How can a vector particle acquire mass in a gauge theory? Higgs explored this question in a model with a scalar field coupled to a gauge field.", "usageEn": "Acquires a mass describes a change. Has a mass describes a property."}, "pack": 3, "term": {"text": "gauge boson", "ja": "ゲージボソン", "en": "A particle associated with a gauge field."}, "phrase": {"text": "acquires a mass", "ja": "質量を獲得する", "en": "Goes from being massless to having mass."}, "sentence": {"text": "The gauge boson acquires a mass in this phase.", "ja": "この相ではゲージボソンが質量を獲得する。", "en": "In this phase the boson becomes massive."}}, {"id": 49, "source": "dois", "paper": {"pack": "C", "doi": "10.1023/A:1026654312961", "title": "The Large N Limit of Superconformal Field Theories and Supergravity", "name": "Maldacena", "year": "1998", "topic": "AdS/CFT 対応", "term": "large N limit", "termJa": "ラージN極限", "expr": "is dual to", "exprJa": "～と双対である", "sentence": "The gauge theory is dual to a theory of gravity.", "ja": "このゲージ理論は重力理論と双対である。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "The regime in which N becomes very large.", "phraseHint": "Has an equivalent description in another theory.", "sentenceHint": "Gravity and gauge theory describe the same physics here.", "idea": "重力を含まないゲージ理論から、余分な次元をもつ重力理論を記述できるだろうか。マルダセナが提案した対応では、二つの記述が同じ物理を捉える。", "usage": "A is dual to B は、A と B の対応を述べる。対応を提案する段階なら We conjecture that を前に添える。", "heading": "Gauge theory and gravity", "ideaEn": "Can a gauge theory describe gravity in a higher-dimensional spacetime? The proposed correspondence relates two descriptions of the same physics.", "usageEn": "Use A is dual to B to state a duality. Introduce a proposal with We conjecture that."}, "pack": 3, "term": {"text": "large N limit", "ja": "ラージN極限", "en": "The regime in which N becomes very large."}, "phrase": {"text": "is dual to", "ja": "～と双対である", "en": "Has an equivalent description in another theory."}, "sentence": {"text": "The gauge theory is dual to a theory of gravity.", "ja": "このゲージ理論は重力理論と双対である。", "en": "Gravity and gauge theory describe the same physics here."}}, {"id": 50, "source": "dois", "paper": {"pack": "C", "doi": "10.4310/ATMP.1998.v2.n2.a2", "title": "Anti de Sitter space and holography", "name": "Witten", "year": "1998", "topic": "境界相関関数", "term": "correlation function", "termJa": "相関関数", "expr": "in terms of", "exprJa": "～を用いて", "sentence": "We express boundary correlators in terms of bulk fields.", "ja": "バルクの場を用いて境界の相関関数を表す。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A quantity that measures how observables are related.", "phraseHint": "Using these quantities.", "sentenceHint": "Bulk fields let us write down the correlations at the boundary.", "idea": "境界の場の理論で測る相関関数を、内部の重力理論からどう計算するか。ウィッテンは内部の場の境界値を、境界理論の外場と結びつけた。", "usage": "express A in terms of B では A が求めたい量、B が表現に使う量。A と B の順序を確認しよう。", "heading": "Boundary correlators", "ideaEn": "How do we compute boundary correlation functions from a bulk theory? Witten related boundary values of bulk fields to sources in the boundary theory.", "usageEn": "Express A in terms of B puts the desired quantity in A and the ingredients in B."}, "pack": 3, "term": {"text": "correlation function", "ja": "相関関数", "en": "A quantity that measures how observables are related."}, "phrase": {"text": "in terms of", "ja": "～を用いて", "en": "Using these quantities."}, "sentence": {"text": "We express boundary correlators in terms of bulk fields.", "ja": "バルクの場を用いて境界の相関関数を表す。", "en": "Bulk fields let us write down the correlations at the boundary."}}, {"id": 51, "source": "dois", "paper": {"pack": "C", "doi": "10.1103/PhysRevLett.96.181602", "title": "Holographic Derivation of Entanglement Entropy from the anti–de Sitter Space/Conformal Field Theory Correspondence", "name": "Ryu · Takayanagi", "year": "2006", "topic": "エンタングルメントと面積", "term": "minimal surface", "termJa": "極小曲面", "expr": "is proportional to", "exprJa": "～に比例する", "sentence": "At leading order, the entropy is proportional to the area.", "ja": "最低次ではエントロピーは面積に比例する。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A surface whose area is stationary under small changes.", "phraseHint": "Changes by the same factor as another quantity.", "sentenceHint": "To first approximation, twice the area means twice the entropy.", "idea": "静的なホログラフィーの設定では、境界の領域のエンタングルメントエントロピーを、内部の極小曲面の面積から求められる。", "usage": "is proportional to は一定の比を表す。冒頭の at leading order は、その比例関係が成り立つ近似の次数を示す。", "heading": "Entropy and area", "ideaEn": "In static holographic settings, the leading entanglement entropy of a boundary region is determined by the area of a bulk minimal surface.", "usageEn": "Is proportional to states a constant ratio. At leading order specifies the approximation."}, "pack": 3, "term": {"text": "minimal surface", "ja": "極小曲面", "en": "A surface whose area is stationary under small changes."}, "phrase": {"text": "is proportional to", "ja": "～に比例する", "en": "Changes by the same factor as another quantity."}, "sentence": {"text": "At leading order, the entropy is proportional to the area.", "ja": "最低次ではエントロピーは面積に比例する。", "en": "To first approximation, twice the area means twice the entropy."}}, {"id": 52, "source": "dois", "paper": {"pack": "D", "doi": "10.1103/PhysRevLett.81.1562", "title": "Evidence for Oscillation of Atmospheric Neutrinos", "name": "Super-Kamiokande", "year": "1998", "topic": "大気ニュートリノ", "term": "neutrino oscillation", "termJa": "ニュートリノ振動", "expr": "evidence for", "exprJa": "～を支持する証拠", "sentence": "The data provide evidence for neutrino oscillations.", "ja": "このデータはニュートリノ振動を支持する証拠となる。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A change in neutrino flavor during travel.", "phraseHint": "An observation that supports a claim.", "sentenceHint": "The measurements support a change of neutrino flavor.", "idea": "上から来る大気ニュートリノと、地球を通って下から来るものでは、飛ぶ距離が違う。観測数の方向依存性がニュートリノ振動を支持する証拠になった。", "usage": "evidence は通常、不可算名詞として使う。provide evidence for の後ろに、データが支持する仮説を置く。", "heading": "Atmospheric neutrinos", "ideaEn": "Neutrinos coming through Earth travel farther than those coming from above. The pattern of events with direction gave evidence for oscillations.", "usageEn": "Evidence is usually uncountable. Put the hypothesis supported by the data after provide evidence for."}, "pack": 4, "term": {"text": "neutrino oscillation", "ja": "ニュートリノ振動", "en": "A change in neutrino flavor during travel."}, "phrase": {"text": "evidence for", "ja": "～を支持する証拠", "en": "An observation that supports a claim."}, "sentence": {"text": "The data provide evidence for neutrino oscillations.", "ja": "このデータはニュートリノ振動を支持する証拠となる。", "en": "The measurements support a change of neutrino flavor."}}, {"id": 53, "source": "dois", "paper": {"pack": "D", "doi": "10.1016/j.physletb.2012.08.020", "title": "Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC", "name": "ATLAS", "year": "2012", "topic": "新粒子の発見", "term": "invariant mass", "termJa": "不変質量", "expr": "an excess of", "exprJa": "～の超過", "sentence": "We find an excess of events near 125 GeV.", "ja": "125 GeV付近で予想を上回る事象が見つかる。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "A mass that is the same in all inertial frames.", "phraseHint": "More than expected.", "sentenceHint": "There are more events than expected around this energy.", "idea": "ヒッグス粒子を探すには、背景事象から予想される数と観測数を比べる。ATLASは質量が約125 GeVの領域で新粒子の証拠を得た。", "usage": "an excess of events は予想値を超えた事象を指す。比較の基準を明示するときは over the expected background を添える。", "heading": "A new particle at the LHC", "ideaEn": "A particle search compares event counts with the expected background. ATLAS observed evidence of a new particle near 125 GeV.", "usageEn": "An excess of events is a surplus. Add over the expected background to specify the reference."}, "pack": 4, "term": {"text": "invariant mass", "ja": "不変質量", "en": "A mass that is the same in all inertial frames."}, "phrase": {"text": "an excess of", "ja": "～の超過", "en": "More than expected."}, "sentence": {"text": "We find an excess of events near 125 GeV.", "ja": "125 GeV付近で予想を上回る事象が見つかる。", "en": "There are more events than expected around this energy."}}, {"id": 54, "source": "dois", "paper": {"pack": "D", "doi": "10.1103/PhysRevLett.116.061102", "title": "Observation of Gravitational Waves from a Binary Black Hole Merger", "name": "B. P. Abbott et al. · LIGO / Virgo", "year": "2016", "topic": "重力波の初検出", "term": "gravitational wave", "termJa": "重力波", "expr": "sweeps upwards in frequency", "exprJa": "周波数が上昇していく", "sentence": "The signal sweeps upwards in frequency", "ja": "信号の周波数が上昇していく", "kind": "abstract_fragment", "license": "CC BY 3.0", "journal": "Phys. Rev. Lett. 116, 061102 (2016)", "evidence": "https://eprints.gla.ac.uk/116414/", "licenseUrl": "https://creativecommons.org/licenses/by/3.0/", "change": "Abstract fragment. English wording unchanged. Japanese translation added by TypeLab.", "termHint": "A traveling disturbance in spacetime.", "phraseHint": "Moves from lower to higher frequencies.", "sentenceHint": "The signal has a rising frequency.", "idea": "二つのブラックホールが合体に近づくと、互いの周りを回る周期が短くなる。重力波の周波数が時間とともに上がる様子が観測信号に現れた。", "usage": "主語は the signal。in frequency は、何が上昇したのかを指定する。振幅の変化と区別して読もう。", "heading": "A rising gravitational-wave frequency", "ideaEn": "As two black holes approach merger, the orbital period gets shorter. The observed gravitational-wave frequency rises during the inspiral.", "usageEn": "The signal is the subject. In frequency tells us which feature rises. It is distinct from amplitude."}, "pack": 4, "term": {"text": "gravitational wave", "ja": "重力波", "en": "A traveling disturbance in spacetime."}, "phrase": {"text": "sweeps upwards in frequency", "ja": "周波数が上昇していく", "en": "Moves from lower to higher frequencies."}, "sentence": {"text": "The signal sweeps upwards in frequency", "ja": "信号の周波数が上昇していく", "en": "The signal has a rising frequency."}}, {"id": 55, "source": "dois", "paper": {"pack": "D", "doi": "10.3847/2041-8213/ab0ec7", "title": "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole", "name": "Event Horizon Telescope Collaboration", "year": "2019", "topic": "M87のブラックホール", "term": "black hole shadow", "termJa": "ブラックホールシャドウ", "expr": "allows us to", "exprJa": "～することを可能にする", "sentence": "This allows us to reconstruct event-horizon-scale images", "ja": "これにより事象の地平面スケールの画像を再構成できる", "kind": "abstract_fragment", "license": "CC BY 3.0", "journal": "The Astrophysical Journal Letters 875, L1 (2019)", "evidence": "https://pure.rug.nl/ws/portalfiles/portal/118675833/The_Event_Horizon_Telescope_Collaboration_2019_ApJL_875_L1.pdf", "licenseUrl": "https://creativecommons.org/licenses/by/3.0/", "change": "Abstract fragment. English wording unchanged. Japanese translation added by TypeLab.", "termHint": "A dark region in an image of a black hole surrounded by light.", "phraseHint": "Makes it possible for us to do something.", "sentenceHint": "This lets us form images on the scale of the horizon.", "idea": "地球各地の電波望遠鏡のデータを組み合わせ、M87の中心を撮像した。画像には暗い領域を囲む明るいリングが現れる。", "usage": "This は直前に述べた観測の仕組みを指す。allows us to の直後には、その仕組みで可能になった操作を動詞の原形で置く。", "heading": "Imaging M87", "ideaEn": "Radio telescopes around the world combined their observations to image the center of M87. The image shows a bright ring around a dark region.", "usageEn": "This points back to the observing setup. Use the base form of the verb after allows us to."}, "pack": 4, "term": {"text": "black hole shadow", "ja": "ブラックホールシャドウ", "en": "A dark region in an image of a black hole surrounded by light."}, "phrase": {"text": "allows us to", "ja": "～することを可能にする", "en": "Makes it possible for us to do something."}, "sentence": {"text": "This allows us to reconstruct event-horizon-scale images", "ja": "これにより事象の地平面スケールの画像を再構成できる", "en": "This lets us form images on the scale of the horizon."}}, {"id": 56, "source": "dois", "paper": {"pack": "D", "doi": "10.1051/0004-6361/201833910", "title": "Planck 2018 results: VI. Cosmological parameters", "name": "Planck Collaboration", "year": "2020", "topic": "宇宙論パラメータ", "term": "cosmic microwave background", "termJa": "宇宙マイクロ波背景放射", "expr": "place constraints on", "exprJa": "～に制約を与える", "sentence": "The data place constraints on the matter density.", "ja": "このデータは物質密度に制約を与える。", "kind": "original_exercise", "license": "no verbatim sentence", "termHint": "Radiation left over from the early universe.", "phraseHint": "Limit the allowed values of a quantity.", "sentenceHint": "The observations narrow down the possible matter density.", "idea": "宇宙マイクロ波背景放射の温度や偏光の揺らぎには、初期宇宙の情報が残る。Planckチームはその統計から宇宙論パラメータの許容範囲を求めた。", "usage": "place constraints on の主語に観測データを、on の後ろに範囲を絞り込む量を置く。動詞 constrain でも言い換えられる。", "heading": "Cosmological parameters", "ideaEn": "Fluctuations in the temperature and polarization of the microwave background carry information about the early universe. Planck used them to estimate cosmological parameters.", "usageEn": "Use the data as the subject and put the parameter after on. The verb constrain is a shorter alternative."}, "pack": 4, "term": {"text": "cosmic microwave background", "ja": "宇宙マイクロ波背景放射", "en": "Radiation left over from the early universe."}, "phrase": {"text": "place constraints on", "ja": "～に制約を与える", "en": "Limit the allowed values of a quantity."}, "sentence": {"text": "The data place constraints on the matter density.", "ja": "このデータは物質密度に制約を与える。", "en": "The observations narrow down the possible matter density."}}], "january": [{"date": "2027-01-01", "year": 1905, "author": "A. Einstein", "topic": "特殊相対論", "title": "Zur Elektrodynamik bewegter Körper", "href": "https://doi.org/10.1002/andp.19053221004", "text": ["inertial frame", "relative to", "The clock is at rest relative to the observer."], "ja": ["慣性系", "〜に対して", "その時計は観測者に対して静止している。"], "en": ["A frame where a free body moves at constant velocity.", "compared with", "The observer sees a stationary clock."], "note": null, "evidenceDate": null}, {"date": "2027-01-02", "year": 1928, "author": "P. A. M. Dirac", "topic": "ディラック方程式", "title": "The quantum theory of the electron", "href": "https://doi.org/10.1098/rspa.1928.0023", "text": ["electron spin", "takes into account", "The equation takes into account the spin of the electron."], "ja": ["電子スピン", "〜を考慮に入れる", "この方程式は電子のスピンを考慮に入れている。"], "en": ["The electron’s intrinsic angular momentum.", "includes the effect of", "Spin is built into this description."], "note": ["1928年にディラックの原稿を受付", "Dirac’s manuscript received in 1928"], "evidenceDate": "https://mathweb.ucsd.edu/~nwallach/Dirac1928.pdf#page=2"}, {"date": "2027-01-03", "year": 1905, "author": "A. Einstein", "topic": "ブラウン運動", "title": "Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen", "href": "https://doi.org/10.1002/andp.19053220806", "text": ["Brownian motion", "grows linearly with", "The mean squared displacement grows linearly with time."], "ja": ["ブラウン運動", "〜に対して線形に増える", "平均二乗変位は時間に対して線形に増える。"], "en": ["Random motion caused by molecular impacts.", "increases at a constant rate with", "Twice the time gives twice the mean squared displacement."], "note": null, "evidenceDate": null}, {"date": "2027-01-04", "year": 1901, "author": "M. Planck", "topic": "黒体放射", "title": "Ueber das Gesetz der Energieverteilung im Normalspectrum", "href": "https://doi.org/10.1002/andp.19013090310", "text": ["blackbody radiation", "in the limit of", "The two laws agree in the limit of low frequencies."], "ja": ["黒体放射", "〜の極限で", "低周波の極限で二つの法則は一致する。"], "en": ["Light from an ideal thermal emitter.", "as something approaches a limit", "At low frequencies, the laws give similar results."], "note": null, "evidenceDate": null}, {"date": "2027-01-05", "year": 1905, "author": "A. Einstein", "topic": "光電効果", "title": "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt", "href": "https://doi.org/10.1002/andp.19053220607", "text": ["photoelectric effect", "depends on", "The maximum kinetic energy depends on the frequency of the light."], "ja": ["光電効果", "〜に依存する", "放出される電子の最大運動エネルギーは光の振動数に依存する。"], "en": ["Light can eject electrons from a metal.", "changes with", "The light frequency affects the fastest electrons."], "note": null, "evidenceDate": null}, {"date": "2027-01-06", "year": 1913, "author": "N. Bohr", "topic": "ボーアの原子模型", "title": "I. On the constitution of atoms and molecules", "href": "https://doi.org/10.1080/14786441308634955", "text": ["energy level", "corresponds to", "Each spectral line corresponds to a transition between two levels."], "ja": ["エネルギー準位", "〜に対応する", "各スペクトル線は二つの準位間の遷移に対応する。"], "en": ["One allowed energy of an atom.", "is associated with", "A jump between energy levels produces a line."], "note": null, "evidenceDate": null}, {"date": "2027-01-07", "year": 1973, "author": "J. D. Bekenstein", "topic": "ブラックホールのエントロピー", "title": "Black Holes and Entropy", "href": "https://doi.org/10.1103/PhysRevD.7.2333", "text": ["event horizon", "is proportional to", "The entropy is proportional to the area of the horizon."], "ja": ["事象の地平面", "〜に比例する", "エントロピーは地平面の面積に比例する。"], "en": ["A boundary from which even light cannot escape.", "changes by the same factor as", "Doubling the area doubles the entropy."], "note": null, "evidenceDate": null}, {"date": "2027-01-08", "year": 1975, "author": "S. W. Hawking", "topic": "ホーキング放射", "title": "Particle creation by black holes", "href": "https://doi.org/10.1007/BF02345020", "text": ["thermal radiation", "gives rise to", "The quantum effect gives rise to thermal radiation."], "ja": ["熱放射", "〜を生じさせる", "この量子効果によって熱放射が生じる。"], "en": ["Radiation with a spectrum set by temperature.", "produces", "Quantum effects cause a black hole to radiate."], "note": ["ホーキングの誕生日（1942年）", "Hawking’s birthday (1942)"], "evidenceDate": "https://www.maths.cam.ac.uk/internal/faculty/stephen-hawking-1942-2018"}, {"date": "2027-01-09", "year": 1916, "author": "A. Einstein", "topic": "一般相対論", "title": "Die Grundlage der allgemeinen Relativitätstheorie", "href": "https://doi.org/10.1002/andp.19163540702", "text": ["spacetime curvature", "is related to", "Spacetime curvature is related to the distribution of matter."], "ja": ["時空の曲率", "〜と関係している", "時空の曲率は物質の分布と関係している。"], "en": ["A measure of how spacetime bends.", "is connected to", "Matter affects the geometry of spacetime."], "note": null, "evidenceDate": null}, {"date": "2027-01-10", "year": 1965, "author": "A. A. Penzias & R. W. Wilson", "topic": "宇宙背景放射の発見", "title": "A Measurement of Excess Antenna Temperature at 4080 Mc/s.", "href": "https://doi.org/10.1086/148307", "text": ["background radiation", "independent of", "The excess signal was nearly independent of direction."], "ja": ["背景放射", "〜によらない", "余分な信号は観測方向にほとんど依存しなかった。"], "en": ["A faint signal that fills space.", "not affected by", "The signal was almost the same in every direction."], "note": ["ウィルソンの誕生日（1936年）", "Wilson’s birthday (1936)"], "evidenceDate": "https://data.nobelprize.org/resource/laureate/112"}, {"date": "2027-01-11", "year": 1935, "author": "A. Einstein, B. Podolsky & N. Rosen", "topic": "EPRのパラドックス", "title": "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?", "href": "https://doi.org/10.1103/PhysRev.47.777", "text": ["quantum state", "raises the question of", "The argument raises the question of completeness."], "ja": ["量子状態", "〜という問いを提起する", "この議論は完全性という問いを提起する。"], "en": ["A description used to predict measurement outcomes.", "makes us ask about", "Does quantum theory give a full description?"], "note": null, "evidenceDate": null}, {"date": "2027-01-12", "year": 1964, "author": "J. S. Bell", "topic": "ベルの不等式", "title": "On the Einstein Podolsky Rosen paradox", "href": "https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195", "text": ["hidden variable", "sets a bound on", "The inequality sets a bound on a combination of correlations."], "ja": ["隠れた変数", "〜に限界を与える", "この不等式は相関の組み合わせに限界を与える。"], "en": ["An extra quantity that might affect a measurement.", "limits the possible values of", "The correlations cannot exceed a certain limit under the assumptions."], "note": null, "evidenceDate": null}, {"date": "2027-01-13", "year": 1916, "author": "K. Schwarzschild", "topic": "シュヴァルツシルト解", "title": "Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie", "href": "https://arxiv.org/abs/physics/9905030", "text": ["spherical symmetry", "outside the source", "Outside the source, the metric solves the vacuum equations."], "ja": ["球対称性", "源の外側で", "重力源の外側で、この計量は真空の方程式を満たす。"], "en": ["A system looks the same under any rotation about its center.", "in the region beyond the matter", "The exterior geometry obeys the vacuum equations."], "note": ["1916年にアインシュタインが学士院で紹介", "Presented by Einstein in 1916"], "evidenceDate": "https://arxiv.org/abs/1411.7370"}, {"date": "2027-01-14", "year": 1982, "author": "A. Aspect, P. Grangier & G. Roger", "topic": "ベルの不等式の実験検証", "title": "Experimental Realization of Einstein-Podolsky-Rosen-Bohm Gedankenexperiment: A New Violation of Bell's Inequalities", "href": "https://doi.org/10.1103/PhysRevLett.49.91", "text": ["photon pair", "in agreement with", "The measured correlations are in agreement with quantum theory."], "ja": ["光子対", "〜と一致して", "測定された相関は量子論と一致している。"], "en": ["Two photons produced together.", "consistent with", "The experiment supports the quantum prediction."], "note": null, "evidenceDate": null}, {"date": "2027-01-15", "year": 1981, "author": "A. H. Guth", "topic": "宇宙のインフレーション", "title": "Inflationary universe: A possible solution to the horizon and flatness problems", "href": "https://doi.org/10.1103/PhysRevD.23.347", "text": ["cosmic inflation", "may account for", "Rapid expansion may account for the observed flatness."], "ja": ["宇宙のインフレーション", "〜を説明できるかもしれない", "急速な膨張は観測された平坦性を説明できるかもしれない。"], "en": ["A brief period of very rapid expansion.", "might explain", "Expansion could explain why the universe looks nearly flat."], "note": ["1981年に論文を刊行", "Published in 1981"], "evidenceDate": "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.23.347"}, {"date": "2027-01-16", "year": 1982, "author": "R. P. Feynman", "topic": "量子シミュレーション", "title": "Simulating physics with computers", "href": "https://doi.org/10.1007/BF02650179", "text": ["quantum simulator", "can be simulated by", "One quantum system can be simulated by another."], "ja": ["量子シミュレーター", "〜で模擬できる", "ある量子系を別の量子系で模擬できる。"], "en": ["A quantum device used to model another system.", "can be modeled using", "One system can mimic another."], "note": null, "evidenceDate": null}, {"date": "2027-01-17", "year": 1929, "author": "E. Hubble", "topic": "銀河の距離と後退速度", "title": "A Relation between Distance and Radial Velocity among Extra-Galactic Nebulae", "href": "https://doi.org/10.1073/pnas.15.3.168", "text": ["radial velocity", "on average", "On average, more distant galaxies recede faster."], "ja": ["視線速度", "平均すると", "平均すると、遠い銀河ほど速く遠ざかる。"], "en": ["The speed along the line of sight, with a sign for direction.", "as a general trend", "More distant galaxies tend to move away faster."], "note": ["1929年に学士院へ伝達（Communicated）", "Communicated in 1929"], "evidenceDate": "https://science.nasa.gov/apod/a-relation-between-distance-and-radial-velocity-among-extra-galactic-nebulae/"}, {"date": "2027-01-18", "year": 1954, "author": "C. N. Yang & R. L. Mills", "topic": "ヤン＝ミルズ理論", "title": "Conservation of Isotopic Spin and Isotopic Gauge Invariance", "href": "https://doi.org/10.1103/PhysRev.96.191", "text": ["gauge field", "invariant under", "The action is invariant under local gauge transformations."], "ja": ["ゲージ場", "〜のもとで不変な", "作用は局所ゲージ変換のもとで不変である。"], "en": ["A field that connects local choices of reference.", "unchanged by", "A change of gauge leaves the action unchanged."], "note": null, "evidenceDate": null}, {"date": "2027-01-19", "year": 1967, "author": "L. D. Faddeev & V. N. Popov", "topic": "FPゴースト", "title": "Feynman diagrams for the Yang-Mills field", "href": "https://doi.org/10.1016/0370-2693(67)90067-6", "text": ["Faddeev-Popov ghost", "in terms of", "We express the determinant in terms of ghost fields."], "ja": ["ファデーエフ＝ポポフゴースト", "〜を使って", "行列式をゴースト場を使って表す。"], "en": ["An auxiliary field used to fix gauge redundancy.", "using", "Ghost fields let us represent a determinant."], "note": null, "evidenceDate": null}, {"date": "2027-01-20", "year": 1964, "author": "P. W. Higgs", "topic": "ヒッグス機構", "title": "Broken Symmetries and the Masses of Gauge Bosons", "href": "https://doi.org/10.1103/PhysRevLett.13.508", "text": ["gauge boson", "acquires a mass", "The gauge boson acquires a mass in this phase."], "ja": ["ゲージ粒子", "質量を獲得する", "この相ではゲージ粒子が質量を獲得する。"], "en": ["A particle associated with a gauge field.", "becomes massive", "In this phase, the particle has mass."], "note": null, "evidenceDate": null}, {"date": "2027-01-21", "year": 1967, "author": "S. Weinberg", "topic": "電弱統一", "title": "A Model of Leptons", "href": "https://doi.org/10.1103/PhysRevLett.19.1264", "text": ["weak interaction", "within a single framework", "We describe both interactions within a single framework."], "ja": ["弱い相互作用", "一つの枠組みの中で", "二つの相互作用を一つの枠組みで記述する。"], "en": ["An interaction responsible for beta decay.", "using one common theory", "One theory covers two forces."], "note": null, "evidenceDate": null}, {"date": "2027-01-22", "year": 1946, "author": "L. D. Landau", "topic": "ランダウ減衰", "title": "On the Vibrations of the Electronic Plasma", "href": "https://www.princeton.edu/~vnd/Landau1946.pdf", "text": ["plasma oscillation", "in the absence of", "The wave can decay in the absence of collisions."], "ja": ["プラズマ振動", "〜がない場合にも", "衝突がなくても波は減衰しうる。"], "en": ["Collective motion of charged particles.", "without", "The wave can lose energy even without collisions."], "note": ["ランダウの誕生日（1908年）", "Landau’s birthday (1908)"], "evidenceDate": "https://mathshistory.st-andrews.ac.uk/Biographies/Landau_Lev/"}, {"date": "2027-01-23", "year": 1935, "author": "H. Yukawa", "topic": "湯川の中間子論", "title": "On the Interaction of Elementary Particles. I", "href": "https://doi.org/10.11429/ppmsj1919.17.0_48", "text": ["meson exchange", "falls off exponentially", "At large distances, the potential falls off exponentially."], "ja": ["中間子交換", "指数関数的に減衰する", "遠距離ではポテンシャルは指数関数的に減衰する。"], "en": ["A process in which a meson carries a force.", "decreases by a fixed factor over equal intervals asymptotically", "The force has a short range."], "note": ["湯川秀樹の生誕120年（1907年生まれ）", "120 years since Yukawa’s birth (1907)"], "evidenceDate": "https://www.kyoto-u.ac.jp/sites/default/files/2026-11/shimogamo-kyueiso-special_open-d915594ed4dee67d22bce80177e8af5e.pdf#page=1"}, {"date": "2027-01-24", "year": 1925, "author": "E. Ising", "topic": "一次元イジング模型", "title": "Beitrag zur Theorie des Ferromagnetismus", "href": "https://doi.org/10.1007/BF02980577", "text": ["spin chain", "at any finite temperature", "The chain lacks magnetic order at any finite temperature."], "ja": ["スピン鎖", "任意の有限温度で", "この鎖には有限温度で磁気秩序がない。"], "en": ["A line of interacting spins.", "at every nonzero temperature here", "The short-range one-dimensional model has no spontaneous magnetization at positive temperature."], "note": null, "evidenceDate": null}, {"date": "2027-01-25", "year": 1944, "author": "L. Onsager", "topic": "二次元イジング模型の厳密解", "title": "Crystal Statistics. I. A Two-Dimensional Model with an Order-Disorder Transition", "href": "https://doi.org/10.1103/PhysRev.65.117", "text": ["critical temperature", "diverges logarithmically", "The specific heat diverges logarithmically at the transition."], "ja": ["臨界温度", "対数的に発散する", "比熱は転移点で対数的に発散する。"], "en": ["The temperature of a phase transition.", "grows without bound like a logarithm", "The heat capacity grows sharply near the critical point."], "note": null, "evidenceDate": null}, {"date": "2027-01-26", "year": 1958, "author": "P. W. Anderson", "topic": "アンダーソン局在", "title": "Absence of Diffusion in Certain Random Lattices", "href": "https://doi.org/10.1103/PhysRev.109.1492", "text": ["localization", "in the presence of", "In the presence of strong disorder, states can become localized."], "ja": ["局在", "〜が存在するとき", "強い乱れが存在すると状態は局在しうる。"], "en": ["A state stays confined to a region of space.", "when there is", "Disorder can keep a wave from spreading."], "note": null, "evidenceDate": null}, {"date": "2027-01-27", "year": 1926, "author": "E. Schrödinger", "topic": "波動力学の誕生", "title": "Quantisierung als Eigenwertproblem (Erste Mitteilung)", "href": "https://doi.org/10.1002/andp.19263840404", "text": ["eigenvalue problem", "can be formulated as", "The problem can be formulated as an eigenvalue problem."], "ja": ["固有値問題", "〜として定式化できる", "この問題は固有値問題として定式化できる。"], "en": ["A search for the allowed values of an operator.", "can be written as", "We can find the allowed energies by solving an equation."], "note": ["1926年に波動力学の第1論文を受付", "First wave mechanics paper received in 1926"], "evidenceDate": "https://www2.physik.lmu.de/lehre/vorlesungen/sose_23/E4-E4p-Atom-und-Molekuelphysik/etc_/_auth/schroedinger-ann-d-phys-1926.pdf#page=16"}, {"date": "2027-01-28", "year": 1957, "author": "J. Bardeen, L. N. Cooper & J. R. Schrieffer", "topic": "BCS超伝導理論", "title": "Theory of Superconductivity", "href": "https://doi.org/10.1103/PhysRev.108.1175", "text": ["energy gap", "opens up", "An energy gap opens up below the critical temperature."], "ja": ["エネルギーギャップ", "開く", "臨界温度を下回るとエネルギーギャップが開く。"], "en": ["A range of energies with no allowed excitations.", "appears", "A gap forms as the material cools."], "note": null, "evidenceDate": null}, {"date": "2027-01-29", "year": 1964, "author": "P. Hohenberg & W. Kohn", "topic": "密度汎関数理論", "title": "Inhomogeneous Electron Gas", "href": "https://doi.org/10.1103/PhysRev.136.B864", "text": ["electron density", "up to a constant", "The ground-state density fixes the potential up to a constant."], "ja": ["電子密度", "定数の差を除いて", "基底状態の密度は定数の差を除いて外場ポテンシャルを決める。"], "en": ["The number of electrons per unit volume.", "apart from an additive constant", "The potential is fixed except for the choice of zero."], "note": null, "evidenceDate": null}, {"date": "2027-01-30", "year": 1965, "author": "W. Kohn & L. J. Sham", "topic": "コーン＝シャム方程式", "title": "Self-Consistent Equations Including Exchange and Correlation Effects", "href": "https://doi.org/10.1103/PhysRev.140.A1133", "text": ["effective potential", "is determined by", "The potential is determined by a self-consistency condition."], "ja": ["有効ポテンシャル", "〜によって決まる", "ポテンシャルは自己無撞着条件によって決まる。"], "en": ["The potential in an auxiliary one-particle equation.", "is fixed by", "The output density must match the input density."], "note": null, "evidenceDate": null}, {"date": "2027-01-31", "year": 1983, "author": "R. B. Laughlin", "topic": "分数量子ホール効果", "title": "Anomalous Quantum Hall Effect: An Incompressible Quantum Fluid with Fractionally Charged Excitations", "href": "https://doi.org/10.1103/PhysRevLett.50.1395", "text": ["fractional charge", "a fraction of", "The quasihole carries a fraction of the elementary charge."], "ja": ["分数電荷", "〜の一部", "準正孔は電気素量の一部に相当する電荷をもつ。"], "en": ["A charge smaller in magnitude than the elementary charge here.", "a part of", "The excitation carries less than one unit of charge."], "note": null, "evidenceDate": null}]}</script>
+<script>
+'use strict';
+// TypeLab • original pixel scenery. All coordinates are in virtual pixels.
+const $=id=>document.getElementById(id);
+const icons={
+ time:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ star:'<path fill="currentColor" d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
+ fire:'<path fill="currentColor" d="M12 2c1 6-8 9-7 14s5 6 7 6c7 0 10-7 6-14l-2 4c0-6-2-8-4-10Z"/><path fill="#ffe599" stroke="none" d="M12 12q-7 9 0 10 7-1 0-10"/>',
+ cap:'<path d="m2 9 10-5 10 5-10 5zM6 11v6q6 4 12 0v-6M22 9v8"/>',
+ book:'<path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3v.2"/>',
+ mute:'<path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/>',
+ sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q5 6 0 12"/>',
+ levels:'<path d="M3 20v-5h4v5zM10 20V9h4v11zM17 20V3h4v17z"/>',
+ translate:'<path d="M2 6h13M8 3v3m4 0Q9 15 3 17M5 9q1 3 6 6m1 6 5-12 5 12m-8-4h6"/>',
+ pages:'<path d="M7 3h10l3 3v12H7zM4 7v14h12M10 9h7m-7 4h5"/>',
+ film:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+ play:'<path fill="currentColor" d="M5 3v18l15-9z"/>',
+ pause:'<path stroke-width="4" d="M8 5v14m8-14v14"/>'
+};
+const svg=s=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[s]+'</svg>';
+document.querySelectorAll('i[data-icon]').forEach(i=>i.innerHTML=svg(i.dataset.icon));
+const art=(()=>{
+let c=$('logo').getContext('2d'),w,h,m,p,cache,action='',since=0,t=0,rand=1,rank=0;
+const dark='#151329',cream='#fff0bf',sun='#ffc56c',wood='#ad5e40';
+function r(x,y,a,b,k){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),Math.round(a),Math.round(b))}
+function box(x,y,a,b,k,z=dark){r(x,y,a,b,z);r(x+1,y+1,a-2,b-2,k)}
+function line(x,y,a,b,col,size=1){let n=Math.max(Math.abs(a-x),Math.abs(b-y),1);for(let j=0;j<=n;j++)r(x+(a-x)*j/n,y+(b-y)*j/n,size,size,col)}
+function disc(x,y,d,col){for(let i=-d;i<=d;i++){let l=Math.round(Math.sqrt(d*d-i*i));r(x-l,y+i,2*l+1,1,col)}}
+function glow(x,y,d,col){let g=c.createRadialGradient(x,y,0,x,y,d);g.addColorStop(0,col);g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(x-d,y-d,d*2,d*2)}
+function random(n){rand=rand*16807%2147483647;return Math.floor(rand/2147483647*n)}
+function star(x,y,col){r(x-1,y,3,1,col);r(x,y-2,1,5,col)}
+function pixels(x,y,rows,palette){rows.forEach((s,j)=>[...s].forEach((ch,i)=>{if(palette[ch])r(x+i,y+j,1,1,palette[ch])}))}
+const letters={
+T:[31,31,4,4,4,4,4],y:[0,0,17,17,17,15,1,17,14],p:[0,0,30,17,17,17,30,16,16],e:[0,0,14,17,31,16,15],L:[16,16,16,16,16,16,31],a:[0,0,14,1,15,17,15],b:[16,16,30,17,17,17,30]};
+$('logo').width=115;$('logo').height=23;
+pixels(1,0,['.........t....y','....t.........y','...ttt.......yyy','....t..wwwwww.y','.......w..tw','.......w...w..t','.......w...w','.......w.t.w','......ww...ww','......w.....w','.....w.......w','....w...tttt..w','....w.ttttttt.w','...w.tttttwttt.w','..w.ttttttttttt.w','..w.twttttttttt.w','..w.ttttttttttt.w','...wwwwwwwwwwwww'],{t:'#78e2c0',w:cream,y:sun});
+[...'TypeLab'].forEach((s,i)=>letters[s].forEach((a,j)=>{for(let k=0;k<5;k++)if(a&(16>>k))r(24+i*13+k*2,3+j*2,3,2,i<4?'#fff5d5':'#ffcd65')}));
+const cols=['#7e4a57','#427085','#c47c4c','#745576','#486957','#9e5342','#524d80'];
+function books(x,y,num){for(let i=0;i<num;i++){let a=4+random(5),b=13+random(17);box(x,y-b,a+1,b,cols[random(cols.length)]);r(x+1,y+2-b,a-1,1,'#ffdf976f');r(x+1,y-4,a-1,1,'#ffe9a560');if(a>6)r(x+2,y-b+5,2,4,'#deb490');x+=a}}
+function pile(x,y,n){for(let i=0;i<n;i++){let a=23+random(10),u=x+random(6);box(u,y-6,a,7,cols[(i+1)%7]);r(u+3,y-4,a-4,3,'#c09678');r(u+3,y-4,a-4,1,'#ffe0a4');r(u+6,y-3,a-10,1,'#e6bf8e');r(u+1,y-5,2,1,'#ffd286');y-=6}}
+function plant(x,y,b=1){
+for(let i=-3;i<=3;i++){
+ let a=x+i*4*b,v=y-(21-Math.abs(i)*4+random(6))*b;
+ line(x,y-2,a,v,'#295050',2);
+ r(a-2*b,v-1*b,5*b,6*b,'#23424b');r(a-3*b,v,6*b,4*b,'#317058');r(a-2*b,v-b,4*b,3*b,'#529560');r(a-2*b,v-b,3*b,b,'#9eb56b')
+}
+box(x-7*b,y,14*b,11*b,'#a6513e');r(x-5*b,y+2*b,6*b,8*b,'#da7851');box(x-9*b,y-2*b,18*b,5*b,'#f09c62');r(x-7*b,y-b,8*b,b,'#ffca77')
+}
+function backdrop(){
+rand=32;cache=document.createElement('canvas');cache.width=w;cache.height=h;c=cache.getContext('2d');
+r(0,0,w,h,'#393049');
+for(let i=0;i<w;i+=15){r(i,0,1,h,'#221f38');r(i+1,0,1,h,'#4d3954');for(let j=0;j<7;j++)r(i+random(14),random(h),1,10,'#281f341f')}
+r(0,0,w,4,'#221f35');r(0,4,w,1,'#59435a');
+let edge=Math.ceil((w-$('frame').offsetWidth/p)/2),win=Math.max(59,edge-5),floor=h-34,bottom=h-78;
+box(-6,8,win+8,bottom-9,'#714438');box(-5,11,win+3,bottom-16,'#252850');
+for(let i=0;i<bottom-20;i++){c.fillStyle='hsl('+(231+i/(bottom-20)*45)+',49%,'+(23+i/(bottom-20)*42)+'%)';c.fillRect(0,13+i,win-6,1)}
+for(let i=0;i<65;i++)r(random(win-7),14+random(bottom-43),1,1,random(2)?'#9084ed':'#c3dfff');
+let mx=Math.round(win*.38),my=Math.round(bottom*.26);
+glow(mx,my,28,'#ffedaa44');disc(mx,my,10,'#ffda90');disc(mx-1,my-1,9,cream);disc(mx+4,my-4,9,'#393a8b');
+star(mx-14,my+15,'#ecdcff');star(mx+19,my+6,cream);
+for(let i=0;i<14;i++){let x=random(win-14),y=bottom-76+random(39);r(x,y,8+random(14),2,'#d89ccc33');r(x+4,y-2,6,2,'#efc1d533')}
+for(let l=0;l<2;l++)for(let x=-4;x<win-9;){let a=10+random(10),y=bottom-19-random(35)+l*10,k=l?'#242240':'#4c4680';r(x,y,a,bottom-y,k);r(x+3,y-4,4,5,k);r(x+4,y-11,1,11,k);if(!random(3))r(x+4,y-11,1,1,'#ff816d');for(let u=x+2;u<x+a-1;u+=4)for(let v=y+3;v<bottom-10;v+=6)r(u,v,2,3,random(4)?'#69659f':random(2)?'#fca569':'#ffda8f');x+=a+1}
+let cross=Math.round(bottom*.52);
+r(Math.round(win*.68),12,4,bottom-14,'#261d32');r(0,cross,win,4,'#211d35');r(0,cross+4,win,1,'#97605a');r(win-6,11,6,bottom-10,'#312338');r(win-4,12,2,bottom-12,'#86504a');
+box(-4,bottom-4,win+9,7,'#77433e');r(0,bottom-3,win+3,1,'#dc8e5b');plant(16,bottom-15,.95);
+let sx=w-Math.max(60,edge-6);
+box(sx,6,w-sx+4,floor-4,'#724234');r(sx+2,7,2,floor-7,'#b46942');
+for(let i=floor-2;i>7;i-=40){
+ r(sx+5,i-37,w-sx,36,'#221932');
+ if(i>46){
+ if(i===floor-42){plant(sx+23,i-15);books(sx+37,i-4,8)}
+ else if(i===floor-82){books(sx+7,i-4,3);pile(sx+29,i-5,3)}
+ else books(sx+7,i-4,Math.ceil((w-sx)/4))
+ }
+ r(sx+4,i-4,w-sx,6,'#4c2b32');r(sx+4,i-3,w-sx,2,'#a75f41');r(sx+4,i+1,w-sx,1,dark)
+}
+if(edge>=46){let x=w-Math.min(36,Math.round(edge/2)),y=32;
+r(sx+5,8,w-sx,46,'#37263d');disc(x,y,18,dark);disc(x,y,16,'#995949');disc(x,y,14,'#f4c986');disc(x,y,13,'#fce7b9');
+for(let i=0;i<12;i++)r(x+11*Math.cos(i*Math.PI/6),y+11*Math.sin(i*Math.PI/6),1,2,'#67383b');
+line(x,y,x-6,y-4,'#35233a',2);line(x,y,x+4,y-8,'#35233a');disc(x,y,1,'#bd4d34')}
+for(let side of [0,1]){let a=side?w-8:0;r(a,0,7,h,'#14142a55')}
+for(let i of [0,1,4,5]){let x=m-105+i*37+random(9)-4,y=h-75+random(9);if(x>=sx-20||x<=win)continue;box(x,y,18,24,'#c7a376','#624039');r(x+7,y-1,4,3,'#e87854');for(let u=4;u<18;u+=4)r(x+3,y+u,6+random(7),1,'#866054')}
+if(rank>0){let x=m+52;box(x,h-79,32,22,cream);box(x+2,h-77,28,18,cream,'#aa6b3a');r(x+9,h-74,14,2,'#654552');for(let j=0;j<3;j++)r(x+6,h-70+j*2,20,1,'#b08167');disc(x+22,h-63,3,'#b14943')}
+if(rank>=3){let x=m+102;disc(x,h-66,11,dark);disc(x,h-66,10,'#518bac');r(x-7,h-69,7,6,'#6da970');r(x-3,h-64,4,6,'#adbe76');r(x+4,h-72,5,6,'#83b769');r(x-1,h-55,3,22,'#c9824e')}
+r(0,floor-2,w,36,dark);r(0,floor,w,31,'#a55a3f');r(0,floor+2,w,18,'#be7950');
+for(let i=0;i<w/2;i++){r(random(w),floor+random(27),2+random(19),1,random(2)?'#ffcb791f':'#76353944')}
+r(0,h-7,w,2,'#e69155');r(0,h-5,w,5,'#502c34');
+let x=m-Math.min(117,Math.round(w*.35));
+pile(x-46,floor+6,3+rank);pile(m+Math.min(155,Math.round(w*.41)),floor+6,4);
+if(w>365){plant(29,floor-7,1.5);books(48,floor+3,5);plant(w-16,floor-12,1.35)}
+// articulated brass and teal desk lamp
+box(x-13,floor,27,5,'#233647');r(x-11,floor+1,19,1,'#75aa8d');
+for(let v of [0,4]){
+ line(x+v,floor,x-11+v,floor-26,dark,3);line(x+v+1,floor-1,x-10+v,floor-26,'#a17452');
+ line(x-10+v,floor-26,x+13+v,floor-41,dark,3);line(x-9+v,floor-26,x+14+v,floor-41,'#f2ae59')
+}
+disc(x-8,floor-25,4,dark);disc(x-8,floor-25,2,sun);
+for(let j=0;j<=42;j++)r(x+10-j*.3,floor-34+j,16+j*1.1,1,'#ffcf651e');
+disc(x+22,floor-30,5,cream);
+for(let i=0;i<14;i++){let a=x+12-i*.5; r(a,floor-44+i,9+i*1.15,1,dark);if(i>0&&i<12){r(a+1,floor-44+i,7+i*1.15,1,'#236860');r(a+3,floor-44+i,4,1,'#56af85')}}
+r(x+6,floor-33,24,2,'#8ed69c');r(x+7,floor-31,23,2,'#ffdc72');
+glow(x+21,floor-24,49,'#ffba475e');glow(x+33,floor,45,'#ffce6442');
+if(rank>=4){box(x-32,floor-41,16,11,'#ffcd50');disc(x-24,floor-33,6,'#edac39');r(x-26,floor-30,4,9,'#ffe381');box(x-31,floor-23,14,4,'#894832')}
+if(w>372)pile(m-180,floor+14,3);
+}
+
+let avatar=0,flare="";
+function mug(x,y){
+box(x-1,y+3,7,8,'#bd8160');r(x+1,y+5,4,4,'#513444');
+box(x+4,y,15,15,'#d49164');r(x+5,y+1,10,12,'#ffdf9f');r(x+6,y+1,11,2,'#673229');r(x+9,y+6,4,4,'#b35042');r(x+10,y+10,2,1,'#b35042');
+for(let j=0;j<10;j++)r(x+10+Math.sin(j/2+t/320)*1.5,y-3-j,2,1,'#fff0ba7a')
+}
+function scientist(u){
+let good=u<1220,who=good?action:'',jump=who==='jump'||who==='combo',err=who==='miss'||who==='confused'||who==='oops';
+let x=m-1,y=h-64+(Math.floor(t/850)%2)-(jump?Math.abs(Math.round(Math.sin(u/100)*7)):0)+(err&&u<300?3:0);
+if(err)x+=Math.round(Math.sin(u/45)*2);
+if(who==='coffee')y-=2;
+box(m-23,h-58,46,32,'#613647');box(m-21,h-57,42,27,'#9a5044');
+box(x-15,y+17,31,25,'#a2afc8');r(x-13,y+18,24,21,'#eee6ca');r(x-6,y+20,12,16,'#1a3549');r(x-2,y+22,4,14,'#46a68c');r(x-3,y+21,6,3,'#78ddac');
+for(let j=0;j<10;j++){r(x-10+j/2,y+20+j,5,1,'#fff2db');r(x+6-j/2,y+20+j,5,1,'#fff2db')}
+r(x+8,y+29,5,5,'#79879c');r(x+9,y+27,2,3,'#cc543b');
+if(avatar===0){box(x-15,y-6,31,25,'#ce7651');r(x-13,y-6,26,25,'#f6ac72');r(x-11,y-1,21,20,'#ffd28c');r(x-10,y+19,19,2,'#281e32');r(x-9,y+18,18,2,'#f69c64');
+for(let s of [-1,1]){box(x+s*15-3,y+5,6,8,'#f0a06a');r(x+s*10-3,y+13,5,2,'#ee8761')}
+// tufts, copper rim light and deep indigo shadows
+const hair='#38253a';
+for(let a of [[-12,-6,7],[-8,-10,7],[-1,-12,7],[7,-9,8],[13,-4,6],[-15,0,5],[15,1,4]])disc(x+a[0],y+a[1],a[2]+1,dark);
+for(let a of [[-12,-6,7],[-8,-10,7],[-1,-12,7],[7,-9,8],[13,-4,6],[-15,0,5],[15,1,4]])disc(x+a[0],y+a[1],a[2],hair);
+pixels(x-18,y-20,['.........oo..ooo.....','........oGGooGGGo....','.........oGGGGGGGG...','.....ooooGGGGGGGGGG..','....oGGGGGGGGGGGGGG..','..ooGGGGGGGGGbbbGGGGG','...oGGGGbbGGbbbbbbGGG','..oGGGbbbbbbbbbbbbbbb','oGGGGbbbbbbbbbbbbbbbb','oGGbbbbbbbbb.........','oGbbbbb..............'],{o:dark,G:'#86503b',b:'#552e35'});
+r(x-17,y-9,3,4,'#d67d41');r(x-14,y-13,5,2,'#e5944e');r(x-8,y-15,4,1,'#efae57');r(x-18,y-4,2,6,'#a85a39');
+for(let j=0;j<7;j++){r(x-11+j/2,y-4+j,10-j,1,hair);r(x+2+j,y-3+j,9-j,1,hair)}
+r(x-16,y,4,7,hair);r(x+12,y,4,6,hair);
+r(x-3,y+7,7,2,dark);
+for(let s of [-1,1]){
+ let a=x+s*8-6;
+ r(a+2,y+3,9,11,dark);r(a,y+5,13,7,dark);r(a+1,y+4,11,9,dark);r(a+2,y+5,9,7,'#ffdab0');r(a+3,y+6,2,2,'#fff9da');
+ if(err){line(a+5,y+7,a+8,y+9,dark);line(a+5,y+10,a+8,y+8,dark)}
+ else if(t%3850<180||jump)r(a+5,y+9,4,1,dark);else r(a+6,y+7,2,4,dark)
+}
+r(x-1,y+16,4,1,'#8d433e');if(err)r(x,y+15,2,3,dark);
+}else special(x,y,avatar,jump,err);
+if(jump){for(let s of [-1,1]){line(x+s*14-3,y+24,x+s*24-3,y+9,dark,8);line(x+s*14-2,y+24,x+s*24-2,y+9,cream,6);box(x+s*24-3,y+5,7,7,'#ffbf7b')}}
+else{box(x-22,y+23,10,15,'#f3dcb9');box(x+13,y+23,10,15,'#bfc3cf')}
+let v=h-27;
+r(m-43,v+8,70,7,'#60313b70');
+for(let i=0;i<14;i++){r(m-34-i*.6,v+i,57+i,1,i>11?'#b47354':'#ffe3a4');r(m-5,v+i,2,1,'#d49b69')}
+for(let j=0;j<4;j++){r(m-30,v+j*3+1,18,1,'#b78467');r(m+1,v+j*3+1,14,1,'#b78467')}
+let pen=m-18+Math.round(Math.sin(t/(who==='write'?39:390))*3);
+if(!jump){
+ box(m+10,v-5,11,8,'#ef9b6a');
+ if(who==='coffee')mug(x-24,y+12);
+ else{box(pen-7,v-5,10,8,'#ffbc79');line(pen-7,v-10,pen+3,v+6,dark,3);line(pen-6,v-10,pen+3,v+4,'#f8bd41',2);r(pen-7,v-10,3,3,'#f37953')}
+}
+if(who!=='coffee'&&w>145)mug(m-65,v-10);
+if(who==='idea'||who==='combo'){glow(m+25,y-10,17,'#ffce5588');disc(m+25,y-10,5,sun);disc(m+24,y-11,3,cream);r(m+23,y-4,5,2,cream);star(m+32,y-16,cream)}
+if(err){let a=x+22,b=y-11;r(a,b,3,8,'#ff835e');r(a,b+10,3,3,'#ff835e');if(who==='miss'){line(a+5,b+7,a+9,b+4,cream,2);line(a+12,b+3,a+16,b,cream,2)}if(who==='oops')for(let j=0;j<5;j++)r(m-57+Math.sin(j*3)*10,v-12-Math.sin(u/300)*j*2,2,2,'#8c3624')}
+if(who==='paper'||who==='confused'){let a=m+25+u/22,b=h-38-32*Math.sin(u/315);if(who==='paper'){box(a,b,13,16,cream);for(let i=1;i<5;i++)r(a+3,b+i*3,7,1,'#7b5e4a')}else disc(a,b,4,cream)}
+if(who==='combo'||who==='jump')for(let i=0;i<13;i++){let a=m+(i%2?1:-1)*(24+(i*17)%51),b=h-88+((u/22+i*13)%54);r(a,b,2,3,[sun,'#65f8cf','#ff9470'][i%3])}
+}
+function laptop(x,y){
+r(x-7,y+22,48,3,'#633442');box(x-6,y+19,46,4,'#a5adbb');
+for(let i=0;i<21;i++){let a=x-i*.19;r(a,y+i,36,1,dark);if(i>0&&i<20){r(a+1,y+i,34,1,'#495074');r(a+1,y+i,2,1,'#818398');if(i===1)r(a+1,y+i,33,1,'#aaa9a5')}}
+star(x+16,y+11,'#9de5d2');r(x+14,y+11,5,1,'#b4fadc');r(x+16,y+8,1,7,'#b4fadc')
+}
+function cat(x,y){let b=Math.floor(t/1000)%2;
+r(x-19,y,40,2,'#743f3a');
+disc(x+5,y-6,9+b,dark);disc(x+12,y-6,8+b,dark);r(x-4,y-8,25,9,dark);
+disc(x+5,y-6,8+b,'#f0a052');disc(x+12,y-6,7+b,'#ea8b46');
+r(x-3,y-7,23,7,'#f8bd6e');r(x+5,y-14-b,3,6,'#b9583e');r(x+11,y-13-b,3,5,'#b9583e');
+pixels(x-18,y-16,['..k.........k..','..kk.......kk..','..kokkkkkkkok..','..koooooooook..','.kooooraorooook','.koooowwooooook','koowwwwwwwwwoook','kwwwwwwwwwwwwwwk','kwwkkkwwwwkkkwwk','kwwwwwwrrwwwwwwk','.kwwwwwwwwwwwwk','..kkwwwwwwwwkk.','...kkkkkkkkkk..'],{k:dark,o:'#ee9048',r:'#b5573e',a:cream,w:'#ffdfa0'});
+box(x-13,y-4,8,5,cream);box(x-5,y-4,8,5,cream);
+r(x+5,y-4,15,5,'#b6593a');r(x+4,y-4,13,3,'#ee9340');r(x+3,y-4,4,3,cream)
+let f=Math.floor(t/500)%6;
+for(let i=0;i<2;i++)pixels(x-16+i*7,y-22-f-i*5,['xxx','..x','.x.','x..','xxx'],{x:'#f6e5bc'})
+}
+
+const teal='#68e1c0',blue='#5d64ac',ink='#242444',rose='#db5852';
+function special(x,y,n,jump,err){
+ if(n>=4)return guest(x,y,n,jump,err);
+ const blink=t%3900<175||jump;
+ const orange='#dc8341',gold='#ffc365',skin=n===2?'#c67652':'#ffd298',hair=n===1?'#483456':'#b7dbd5';
+ const head=(X,Y,d,v)=>{disc(X,Y,d+1,dark);disc(X,Y,d,v)};
+ if(n===3){
+  // A calico with a small academic cap
+  head(x,y+3,17,cream);
+  for(let s of [-1,1]){
+   for(let i=0;i<17;i++){
+    let a=x+s*14-i/2;r(a,y-18+i,i+4,1,dark);if(i>=2)r(a+2,y-18+i,i,1,s===1?orange:'#544052');
+    if(i>=6)r(a+4,y-18+i,i-5,1,'#e99672')
+   }
+   disc(x+s*13,y+4,6,dark);disc(x+s*13,y+4,5,cream);
+   disc(x+s*9,y-3,7,s===1?orange:'#544052');
+   r(x+s*16-3,y+8,8,1,dark);line(x+s*15,y+10,x+s*22,y+13,dark);
+   r(x+s*11-2,y+10,4,2,'#f99468')
+  }
+  r(x-2,y+8,5,2,'#9e493e');r(x,y+10,1,2,dark);r(x-3,y+12,3,1,dark);r(x+1,y+12,3,1,dark);
+  for(let j=0;j<6;j++)r(x-10+j,y+18+j,21-2*j,1,rose);
+  disc(x,y+25,3,dark);disc(x,y+25,2,sun);
+  box(x-9,y-18,18,7,ink);for(let j=-4;j<=4;j++){let v=16-3*Math.abs(j);r(x-v,y-19+j,2*v,1,dark);if(v>5)r(x-v+2,y-19+j,2*v-4,1,blue)}
+  r(x+10,y-20,1,11,sun);r(x+9,y-10,3,4,sun)
+ }else{
+  if(n===1){
+   head(x-18,y-8,8,hair);head(x-21,y+4,7,hair);disc(x-20,y+11,5,hair);disc(x-23,y+15,3,hair);
+   r(x-22,y-12,3,5,'#9174a2');r(x-24,y+1,2,5,'#765686');box(x-19,y-12,6,9,rose)
+  }
+  head(x,y,18,hair);head(x,y+5,14,skin);r(x-14,y-1,29,10,skin);
+  if(n===1){
+   for(let j=0;j<13;j++){r(x-16,y-8+j,18-j*1.16,1,hair);r(x+1+j*.7,y-8+j,15-j*.7,1,hair)}
+   r(x-16,y+3,3,10,hair);r(x+14,y+2,3,12,hair);r(x-10,y-13,6,2,'#9076a5');r(x-13,y-10,4,2,'#9579aa');r(x+10,y-8,5,1,'#ad799e');
+   for(let j=0;j<4;j++){r(x+12+j*2,y-6+j*3,2,2,'#f5c457')}
+   r(x-13,y+20,27,17,'#365470');box(x-11,y+17,23,8,'#dd7735');r(x-10,y+18,20,3,sun);box(x+1,y+21,8,13,'#f29f43');r(x+2,y+29,6,2,'#ffda74');
+   for(let j=0;j<5;j++)r(x+2+j*2,y+33,1,3,sun);
+   star(x+16,y+9,cream)
+  }else{
+   for(let a of [[-12,-9,6],[-5,-15,6],[5,-16,7],[13,-10,6],[14,-3,5],[-14,-1,5]])head(x+a[0],y+a[1],a[2],hair);
+   r(x-14,y-10,29,10,hair);r(x-13,y-19,4,2,cream);r(x+4,y-21,4,2,cream);
+   box(x-18,y-9,37,5,'#23556e');box(x-13,y-13,27,12,'#47757b');
+   for(let s of [-1,1]){box(x-5+s*6,y-11,11,8,'#6ae2c9');line(x+s*6-3,y-6,x+s*6,y-10,cream,2)}
+   box(x-14,y+17,29,19,'#1d6268');r(x-10,y+18,20,3,'#4d9592');r(x-1,y+18,2,17,sun);r(x+4,y+24,6,4,cream);r(x-11,y+25,7,1,'#8adcc5')
+  }
+  r(x-2,y+13,5,1,'#843d39');r(x-1,y+14,3,1,'#953b34');
+  for(let s of [-1,1])r(x+s*10-2,y+9,5,2,n===1?'#f29571':'#ae5644')
+ }
+ for(let s of [-1,1]){
+  let a=x+s*7,b=y+4;
+  if(err){line(a-2,b,a+2,b+4,dark);line(a-2,b+4,a+2,b,dark)}
+  else if(blink){r(a-2,b+2,5,1,dark);r(a-1,b+1,3,1,dark)}
+  else{r(a-2,b-1,4,6,dark);r(a-1,b,1,2,'#fff');if(n===1)r(a-3,b-1,6,1,dark)}
+ }
+}
+function init(cv,a=0){c=cv.getContext('2d');w=cv.width;h=cv.height;m=Math.floor(w/2);avatar=a;rand=163;c.clearRect(0,0,w,h)}
+function fade(top,bottom){let g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,top);g.addColorStop(1,bottom);c.fillStyle=g;c.fillRect(0,0,w,h)}
+function orbit(x,y,a,b,angle,color,s=0){
+ let co=Math.cos(angle),si=Math.sin(angle);
+ for(let i=0;i<360;i++){let j=i*Math.PI/180,X=a*Math.sin(j),Y=b*Math.cos(j);r(x+X*co-Y*si,y+Y*co+X*si,1,1,color)}
+ if(s){let X=a*Math.sin(s),Y=b*Math.cos(s);disc(x+X*co-Y*si,y+Y*co+X*si,2,sun)}
+}
+function stars(n=55){
+ for(let i=0;i<n;i++){let x=random(w),y=random(h);r(x,y,1,1,[cream,'#a4a7da','#dfc5a7','#9c93bb'][random(4)]);if(i%12===0)star(x,y,Math.sin(t/510+i)>0?cream:'#8aa1ea')}
+}
+function skyline(y,day=false){
+ for(let i=0;i<2;i++)for(let x=-1;x<w;){
+  let a=7+random(13),v=y-random(21)+i*9;
+  let col=day?['#a15b68','#5d4055'][i]:['#403c75','#1a203f'][i];
+  r(x,v,a,h-v,col);r(x+2,v-3,4,4,col);if(a>14)r(x+4,v-8,1,6,col);
+  for(let b=0;b<6;b++)for(let j=0;j<a-3;j+=4)r(x+2+j,v+2+b*5,2,2,random(6)?(day?'#f49b63':'#6160a2'):cream);
+  x+=a+1
+ }
+}
+function woodDesk(){
+ let y=h-34;
+ r(0,y-1,w,35,dark);r(0,y,w,28,'#a76346');r(0,y+2,w,18,'#ce8251');
+ for(let i=0;i<100;i++)r(random(w),y+random(27),random(13),1,'#863f3438');
+ r(0,h-7,w,2,'#fbaa63');r(0,h-5,w,5,'#582e38')
+}
+function starscope(x,y){
+ for(let j of [-1,1])line(x,y-19,x+j*13,y,dark,3);
+ line(x-15,y-29,x+10,y-17,dark,8);line(x-14,y-28,x+9,y-17,'#8ca4b5',6);
+ for(let j=0;j<2;j++)line(x-14+j*16,y-32+j*8,x-20+j*16,y-22+j*8,dark,3);
+ line(x-16,y-31,x-20,y-23,sun);disc(x,y-15,4,dark);disc(x,y-15,2,sun)
+}
+function titleLogo(x,y,k,pal){
+ const word=[...'TypeLab'];
+ function layer(dx,dy,a,b){word.forEach((s,i)=>letters[s].forEach((m,j)=>{for(let l=0;l<5;l++)if(m&(16>>l))r(x+dx+(i*6+l)*k,y+dy+j*k,k+(k>2?1:0),k,i<4?a:b)}))}
+ layer(1,3,pal[2],pal[2]);layer(0,0,pal[0],pal[1])
+}
+function label(text,x,y,size,col,font='monospace'){c.textAlign='center';c.font='bold '+size+'px '+font;c.fillStyle=col;c.fillText(text,x,y)}
+function paper(x,y,a,b){box(x,y,a,b,'#fff3cf','#be8a65');for(let j=0;j<b-8;j+=5)r(x+4,y+6+j,a-8,1,'#d7d2b3');r(x+8,y+1,1,b-2,'#f0ae80')}
+function scene(cv,id,a=0){
+ init(cv,a);
+ let y=h-34;action='';
+ if(id===0){
+  fade('#152756','#b772a2');stars(140);skyline(h-65);
+  disc(26,32,11,cream);disc(31,28,10,'#373566');star(36,46,cream);
+  for(let j of [7,44])r(j,0,4,h,dark);
+  r(0,72,60,4,dark);r(w-52,0,52,h,'#271e32');
+  for(let j=0;j<4;j++){books(w-50,43+j*42,10);r(w-54,43+j*42,57,3,'#ac6241')}
+  box(48,4,w-96,h-53,wood);box(51,7,w-102,h-60,'#204949');
+  r(51,5,w-102,1,'#ffc473');r(46,h-54,w-92,3,'#d18a4f');
+  for(let j=0;j<420;j++)r(54+random(w-110),9+random(h-71),random(4),1,'#ebddc508');
+  for(let j=0;j<3;j++)orbit(78,52,18,5,j*1.04,'#8dc5b591');disc(78,52,2,sun);
+  for(let j=0;j<37;j++)r(w-96+j,44+Math.sin(j*.32)*7,1,2,'#86bcaa');
+  label('E = mc²',w-79,73,9,'#9ac5b0','serif');
+  label('PHYSICS  TYPING',m,29,8,'#94e3c6');titleLogo(m-62,41,3,[cream,sun,'#101d26']);
+  woodDesk();plant(47,y-8,.93);pile(w-43,y+9,4);cat(w-90,y+12);
+  m=84;scientist(3000);m=w/2;laptop(116,y-9);
+ }else if(id===1){
+  fade('#141836','#675397');stars(185);
+  for(let i=0;i<86;i++)r(random(w),random(35)+103,random(7),1,'#e786c533');
+  glow(61,47,44,'#ee865843');disc(61,47,21,'#bb544e');disc(59,44,19,'#f0925c');
+  for(let a=0;a<12;a++)r(45+random(24),32+random(26),random(8)+2,1,'#ffc075');
+  orbit(61,47,35,6,-.38,cream,t/1800);
+  const pts=[[244,49],[257,38],[270,39],[283,31],[291,49],[309,38],[301,23],[283,31]];
+  for(let a=0;a<pts.length-1;a++){line(...pts[a],...pts[a+1],'#dbf0ff48');star(...pts[a],'#fff4b9')}
+  let z=(t/28)%390;line(z+10,18+z*.18,z+24,21+z*.18,'#c1d9eb88');star(z+24,21+z*.18,cream);
+  skyline(h-55);r(0,y,w,34,'#282139');r(0,y+2,w,2,'#645182');
+  starscope(69,y+3);m=w-56;scientist(3000);m=w/2;
+  label('THE NIGHT SKY',m,28,8,'#a7dced');titleLogo(m-62,40,3,[cream,'#98f9dc','#1f1233']);
+  for(let i=0;i<52;i++){let s=(i-26)/22;r(m-26+i,88+Math.sin(i*.95+t/300)*6*Math.exp(-4*s*s),1,1,'#95e4ef')}
+  cat(167,h-13)
+ }else if(id===2){
+  fade('#755079','#eb8650');r(0,54,w,99,'#fba262');r(0,77,w,49,'#ffc16a');
+  disc(251,67,34,'#ffe09a');disc(251,67,30,'#fff1b2');
+  for(let j=0;j<31;j++)r(random(w),random(80),random(59)+4,random(2)+1,'#ffda916e');
+  skyline(h-79,true);r(0,0,6,h,dark);r(0,0,w,6,dark);r(0,96,w,4,dark);
+  for(let x of [66,231,w-12])r(x,0,6,h,'#352338');
+  for(let x of [19,294]){r(x,0,3,22,dark);disc(x,26,7,dark);r(x-9,26,19,4,ink);r(x-5,30,10,2,cream)}
+  box(25,15,176,99,wood);box(29,19,168,91,'#283f41');r(29,16,168,1,'#ffc563');
+  m=113;titleLogo(m-62,33,3,['#fff3cb','#ffab76','#182133']);label('AFTER CLASS',m,75,8,'#ffdea5');
+  for(let i=0;i<3;i++)orbit(175,84,12,4,i*1.08,'#809f91');
+  woodDesk();m=248;scientist(3000);laptop(274,y-11);m=w/2;pile(7,y+1,4);plant(50,y-8);cat(92,y+7);
+  for(let k=0;k<12;k++)r(196+(k*17)%129,20+(k*31+t/92)%115,1,1,'#fff2bf')
+ }else{
+  fade('#27454d','#122b39');
+  for(let j=0;j<w;j+=10)r(j,0,1,h,'#c7edf216');
+  for(let j=0;j<h;j+=10)r(0,j,w,1,'#c7edf216');
+  box(22,13,282,150,dark);paper(18,10,275,146);r(23,11,2,143,'#d78366');
+  r(178,10,3,146,'#d8b384');r(181,10,2,146,'#e7c597');
+  for(let j=16;j<151;j+=10)box(174,j,13,4,'#c1ad84',ink);
+  r(36,22,125,1,ink);r(36,87,125,1,ink);m=99;
+  label('LAB  NOTES    01',m,33,8,'#4a696a');titleLogo(m-62,44,3,['#20364b','#b24731','#d8b99b']);
+  for(let j=0;j<3;j++)orbit(242,45,26,8,j*1.05,'#698d86');disc(242,45,4,rose);star(261,29,rose);
+  r(196,5,31,11,'#fdbd56cb');r(55,5,29,10,'#9db9a6cf');
+  line(282,130,305,63,dark,6);line(283,130,306,63,sun,4);line(303,72,306,63,rose,4);
+  for(let j=0;j<74;j++)r(59+j,137+Math.sin(j*.21)*6,1,1,'#7d8980');
+  m=245;scientist(3000);m=w/2;
+ }
+}
+// Four original visitors. The head, clothing and expressions are drawn in sprite coordinates.
+function guest(x,y,n,jump,err){
+ const white='#fff7df',d='#211930',line2='#422339',blush='#df8864',blink=jump||t%3480<150;
+ const dot=(a,b,u,v)=>{disc(a,b,u+1,d);disc(a,b,u,v)};
+ const eyes=(a,b,k=d)=>{
+   if(err){line(a-2,b-2,a+2,b+2,k);line(a-2,b+2,a+2,b-2,k)}
+   else if(blink){r(a-2,b,5,1,k);r(a-1,b-1,3,1,k)}
+   else{r(a-2,b-2,4,5,k);r(a-1,b-1,1,1,white)}
+ };
+ if(n===4){
+  // Professor Finn: silver curls, a teal cardigan, and a star pin.
+  const hair='#fff9e9',shadow='#bfcade',skin='#ffcdac';
+  for(let s of [-1,1]){
+   dot(x+s*14,y-2,7,shadow);dot(x+s*14,y+6,4,'#f2ad85');r(x+s*15-1,y+6,3,3,blush)
+  }
+  dot(x,y+1,15,skin);r(x-14,y,29,11,skin);r(x-11,y+11,23,6,skin);
+  r(x-9,y+17,18,2,blush);r(x-7,y+19,14,1,d);
+  for(let s of [-1,1]){
+   r(x+14*s-1,y-5,3,9,hair);r(x+12*s-1,y+6,2,1,'#b5614c');
+   r(x+s*10-2,y+9,5,2,'#f59e76');
+   const lift=(s===-1?2:0)+(jump?2:0);
+   line(x+s*3,y-1-lift,x+s*10,y-lift,shadow,2);
+   line(x+s*3,y-2-lift,x+s*10,y-1-lift,hair,2);
+   if(s===1&&!err&&(action==='idea'||action==='coffee')&&t%2050<360)r(x+4,y+5,6,1,d);
+   else eyes(x+s*7,y+5)
+  }
+  for(let a of [[-16,-6,4],[-15,-11,5],[-10,-14,5],[-6,-16,5],[0,-16,6],[7,-16,6],[13,-12,6],[16,-6,4]])dot(x+a[0],y+a[1],a[2],shadow);
+  for(let a of [[-16,-9,4],[-11,-13,5],[-6,-15,5],[-2,-17,5],[4,-18,5],[9,-16,5],[14,-12,5],[16,-7,4]])disc(x+a[0],y+a[1],a[2],hair);
+  r(x-15,y-10,3,6,hair);r(x+12,y-9,4,6,hair);
+  r(x-4,y-7,8,1,'#e7a587');r(x-1,y-5,6,1,'#e99b77');
+  r(x-1,y+5,2,4,'#e29973');r(x-2,y+8,5,1,'#bd725b');
+  if(err)r(x-2,y+11,4,4,line2);
+  else{r(x-6,y+11,12,2,line2);r(x-5,y+12,10,3,line2);r(x-5,y+11,10,1,white);r(x+6,y+10,2,2,line2);r(x-2,y+14,5,1,rose)}
+  for(let s of [-1,1]){
+   r(x+s*10-4,y+19,9,17,'#165160');r(x+s*10-2,y+20,5,12,'#237a76');
+   for(let i=0;i<13;i++){r(x+s*(8-i*.43)-1,y+20+i,3,1,'#78cfaf');r(x+s*(6-i*.45)-1,y+19+i,2,1,white)}
+  }
+  r(x-4,y+20,9,9,white);r(x,y+26,1,7,'#78384a');
+  for(let j=0;j<4;j++)r(x-2-j*.4,y+20+j,5+j,1,'#cc5343');
+  box(x-2,y+20,5,5,'#ef7942');star(x+10,y+25,sun)
+ }else if(n===5){
+  // Terrapin, a ridged shell and a yellow striped neck.
+  const lime='#9dc751',edge='#24705a',belly='#fbe59b';
+  dot(x,y+19,21,'#28524a');disc(x,y+19,19,'#497649');
+  for(let s of [-1,1]){
+   line(x+s*13,y+8,x+s*17,y+22,'#b7ac5d',2);
+   line(x+s*17,y+22,x+s*10,y+28,'#baa753',2);
+  }
+  box(x-12,y+13,25,23,edge);r(x-10,y+17,21,17,belly);
+  for(let j of [20,26,32])r(x-9,y+j,19,1,'#d9ab5d');
+  r(x,y+18,1,16,'#d9ab5d');
+  dot(x,y-2,17,edge);disc(x,y-3,16,lime);
+  disc(x-2,y-6,12,'#b4d96a');
+  for(let s of [-1,1]){
+   dot(x+s*10,y-4,8,'#71a84a');disc(x+s*10,y-5,7,lime);
+   disc(x+s*10,y-4,5,white);eyes(x+s*10,y-4,'#261d37');
+   r(x+s*16-3,y+2,6,2,'#fa7b4a');r(x+s*15-2,y+5,6,2,belly)
+  }
+  disc(x,y+6,10,belly);r(x-13,y+3,27,8,belly);
+  r(x-6,y+1,13,5,'#d5e375');
+  for(let s of [-1,1]){r(x+3*s,y+3,1,2,edge);r(x+s*8,y+7,2,1,edge)}
+  r(x-7,y+8,16,1,edge);r(x-4,y+9,9,1,edge);
+  for(let k=0;k<5;k++)r(x-6+k,y-14-k%2,2,1,'#d8ed85');
+  box(x-13,y+15,26,6,'#427e99');r(x-11,y+16,19,2,'#84d4cd');box(x+3,y+18,6,11,'#36817f');
+  r(x+4,y+25,4,2,teal)
+ }else if(n===6){
+  // A narrow-faced midnight cat with an angular gaze and a single earring.
+  const fur='#343450',lit='#555b81',eye='#a7ffd5';
+  for(let s of [-1,1]){
+   for(let j=0;j<22;j++){
+    const a=x+s*(18-j*.26),b=y-21+j;
+    r(a-j*.4,b,3+.76*j,1,d);if(j>2)r(a+1-j*.36,b,1+.7*j,1,lit);
+    if(j>7)r(a+2-j*.24,b,.43*j,1,'#c27387')
+   }
+  }
+  for(let j=-11;j<=17;j++){
+   let u=j<0?18+j*.64:18-Math.max(0,j-4)*.9;
+   r(x-u,y+j,u*2+1,1,d);r(x-u+2,y+j,2*u-3,1,fur);r(x-u+2,y+j,3,1,lit)
+  }
+  for(let i=0;i<7;i++)r(x-3+i*.33,y-10+i,7-i,1,'#686487');
+  for(let s of [-1,1]){
+   line(x+s*4,y+3,x+s*13,y-1,d,3);
+   if(err||blink)line(x+s*4,y+3,x+s*13,y,dark,2);
+   else{for(let j=0;j<5;j++)r(x+s*(7+j*.7)-3,y+5-j,5,1,eye);r(x+s*9,y+1,1,5,dark);r(x+s*8,y+2,1,1,white)}
+   for(let j=0;j<2;j++)line(x+s*11,y+8+j*2,x+s*23,y+6+j*6,'#b5b6d2')
+  }
+  r(x-2,y+8,5,1,'#ee9f88');r(x-1,y+9,3,1,'#ee9f88');r(x,y+10,1,2,white);r(x-3,y+12,3,1,white);r(x+1,y+12,3,1,white);
+  box(x+16,y+5,4,6,sun);star(x+17,y+12,sun);
+  r(x-14,y+18,29,17,'#2d2946');for(let j=0;j<13;j++){r(x-8+j*.5,y+17+j,15-j,1,'#f4eacc')}
+  box(x-12,y+16,25,6,'#a63348');r(x-11,y+17,19,1,'#ef5c56');star(x,y+22,sun);
+  r(x+8,y+24,4,1,sun);
+ }else{
+  // CRT lab assistant.
+  const shell='#d9eae3',steel='#7091aa',light=err?'#ff795a':'#6bffda';
+  box(x-2,y-22,5,9,steel);dot(x,y-23,3,t%1400<700?sun:rose);r(x-1,y-24,2,1,white);
+  for(let s of [-1,1]){box(x+18*s-4,y-6,9,16,steel);box(x+s*21-1,y-3,4,10,sun)}
+  box(x-17,y-16,35,34,steel);box(x-19,y-13,39,29,shell);
+  r(x-16,y-14,33,3,shell);r(x-14,y-14,25,2,white);r(x-15,y+14,31,2,steel);
+  box(x-16,y-10,33,22,'#19314a');r(x-13,y-8,26,1,'#455975');r(x-14,y-6,2,3,'#355a70');
+  for(let s of [-1,1]){eyes(x+s*7,y,light);r(x+s*11-1,y+5,3,1,'#399c99')}
+  r(x-3,y+6,7,1,light);if(!err)r(x-2,y+7,5,1,light);
+  box(x-8,y+16,17,5,steel);box(x-14,y+20,29,16,'#ed9745');r(x-12,y+21,23,2,sun);
+  box(x-9,y+24,18,7,dark);for(let i=0;i<4;i++)r(x-7+4*i,y+26,2,3,i<Math.floor(t/330)%5?light:'#42576e')
+ }
+}
+
+function physics(u,type){
+ if(!type||u>1460||u<0)return;
+ const z=u/1460, X=m-48,Y=h-61,alpha=Math.min(1,(1-z)*5),a=z*10;
+ c.save();c.globalAlpha=alpha;
+ if(type==='photon'||type==='excite'){
+  for(let d of [10,19])orbit(X,Y,d,d,0,'#8ee4e1aa');
+  disc(X,Y,3,sun);let d=type==='excite'?10+9*Math.min(z*3,1):19-9*Math.min(z*3,1);
+  disc(X+d*Math.cos(a),Y+d*Math.sin(a),2,cream);
+  if(type==='photon')for(let i=0;i<33;i++)r(X-10-32*z-i,Y+4*Math.sin(i*.5-a),1,2,sun)
+ }else if(type==='pairs'){
+  for(let s of [-1,1]){
+   let px=X+s*z*34,py=Y-17*Math.sin(z*3.14);
+   disc(px,py,5,s<0?'#bf4a5b':'#2e8e9d');r(px-3,py,7,1,cream);if(s<0)r(px,py-3,1,7,cream)
+  }
+ }else if(type==='phase'||type==='break'){
+  for(let j=0;j<4;j++)for(let k=0;k<6;k++){
+   let px=X+k*6-13,py=Y+j*6-7;const up=(j*6+k)<z*28||((j+k)%2===0);
+   r(px,py,1,5,up?teal:rose);r(px-1,py+(up?1:3),3,1,up?teal:rose)
+  }
+ }else if(type==='hole'||type==='universe'){
+  for(let j=0;j<45;j++){
+   let d=(type==='hole'?1-z:z)*(10+(j*31)%37),ang=j*4+a;
+   r(X+d*Math.cos(ang),Y+d*.68*Math.sin(ang),2,2,[cream,teal,rose][j%3])
+  }
+  if(type==='hole'){disc(X,Y,11,'#0b0921');orbit(X,Y,19,5,-.45,sun);orbit(X,Y,21,6,-.45,'#ff8345')}
+  else glow(X,Y,38,'#ffd979b3')
+ }else if(type==='wave'){
+  for(let i=0;i<77;i++){let amp=Math.exp(-(((i-77*z)/16)**2));r(X+20-i,Y+8*Math.sin(i*.3-a)*amp,1,2,teal)}
+ }else if(type==='review'){
+  box(X-13,Y-13,29,25,cream);for(let j=0;j<4;j++)r(X-9,Y-9+j*5,20,1,'#caa281');label('− ?',X,Y+5,14,rose)
+ }else if(type==='lights'){
+  r(0,0,w,h,'#101224a8');disc(m-4,Y-2,2,sun);disc(m+4,Y-2,2,sun)
+ }else if(type==='nap'){cat(m,h-17)}
+ else if(type==='cats'){for(let j=-2;j<=2;j++)cat(m+j*43,h-34-Math.sin(a+j*3)*9)}
+ else if(type==='zero'||type==='diverge'||type==='ram'){
+  box(X-22,Y-12,45,24,'#26324b');label(type==='ram'?'OOM':type==='zero'?'1 / 0':'→ ∞',X,Y+5,13,'#ffcb7b')
+ }
+ c.restore()
+}
+
+function gallery(cv,id,n){
+ const old=[c,w,h,m,t,avatar,rand,action];
+ t=calm.matches?1100:performance.now();
+ if(id>=0)scene(cv,id,n);
+ else{
+  init(cv,n);action='';t=1060;
+  fade(['#163d45','#2b2546','#193353','#4e3034','#344061','#173c3c','#2d2457','#203451'][n],['#397768','#8e659d','#427a9e','#bd6543','#ba6646','#409074','#755578','#43848d'][n]);
+  stars(17);woodDesk();scientist(4000)
+ }
+ [c,w,h,m,t,avatar,rand,action]=old;
+}
+function resize(){
+const room=$('room'),sw=room.clientWidth;if(!sw)return;
+p=sw<741?Math.max(1.44,sw/222):Math.min(sw/465,Math.max(1.85,innerHeight*.0033),3.6);
+document.documentElement.style.setProperty('--p',p+'px');
+w=Math.round(sw/p);h=Math.round(room.clientHeight/p);m=Math.round(w/2);
+$('lab').width=w;$('lab').height=h;backdrop();draw()
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+function draw(){if(!cache)return;t=calm.matches?900:performance.now();c=$('lab').getContext('2d');c.drawImage(cache,0,0);
+scientist(calm.matches?1000:t-since);
+laptop(m+34,h-46);cat(m+Math.min(112,Math.floor(w*.39)),h-19);
+if(!calm.matches)physics(t-since,flare);if(w>330){star(9,32+Math.floor(t/1100)%2,'#ffedbc')}
+}
+new ResizeObserver(resize).observe($('room'));
+window.addEventListener('resize',resize);
+resize();setInterval(()=>{if(!document.hidden&&!calm.matches&&!$('room').hidden)draw()},66);
+return{gallery,resize,preview(cv,n,e,motion,u){
+ const old=[c,w,h,m,t,avatar,rand,action];init(cv,n);action=motion;t=u+1100;
+ fade('#193e42','#365967');stars(23);woodDesk();scientist(u);physics(u,e);
+ [c,w,h,m,t,avatar,rand,action]=old
+},select(n){avatar=n;draw()},act(name,effect=''){flare=effect;action=name;since=performance.now();draw()},promote(l){if(rank!==l){rank=l;if(cache){backdrop();draw()}}}}
+})();
+
+// Original one-shots. The same PCM generator drives both the offline comparison and live Web Audio.
+const hz=44100;
+function oneShot(kit,kind,k=0){
+ let n=7919+433*k+37*kit,seed=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/2147483648-1);
+ const space=kind===' ',tap=kind==='key'||space, dt=1/hz, out=new Float32Array(hz*(tap?.112:.21));
+ const pitch=(1+seed()*.045)*(space?.8:1),release=.036+.009*(1+seed()),tau=2*Math.PI;
+ let a=0,b=0;
+ for(let i=0;i<out.length;i++){
+  let t=i*dt,noise=seed(),v=0;
+  a+=.39*(noise-a);b+=.125*(a-b);
+  function hit(u,f,decay,amp){if(u>=0)v+=amp*Math.min(1,u*8000)*Math.exp(-u/decay)*Math.sin(tau*f*pitch*u)}
+  function rustle(u,decay,amp){if(u>=0)v+=amp*(a-b)*Math.exp(-u/decay)}
+  if(tap){
+   if(kit===0){
+    hit(t,356,.010,.31);hit(t,745,.006,.145);hit(t,1340,.003,.12);rustle(t,.004,.34);
+    hit(t-.003,247,.012,.2);hit(t-release,622,.006,.076);rustle(t-release,.004,.145)
+   }else if(kit===1){
+    hit(t,665,.006,.18);hit(t,1904,.004,.12);hit(t,3460,.0024,.095);rustle(t,.005,.46);
+    hit(t-.004,430,.008,.22);hit(t-release,1420,.004,.111);rustle(t-release,.003,.31)
+   }else{
+    hit(t,530,.018,.13);hit(t,1366,.014,.12);hit(t,2190,.012,.049);rustle(t,.002,.21);
+    hit(t-.002,295,.009,.18);hit(t-release,897,.011,.045)
+   }
+   if(space){hit(t,165,.017,.19);rustle(t-.007,.006,.18)}
+  }else if(kind==='bad'){
+   hit(t,162,.028,.18);hit(t,201,.026,.11);rustle(t,.014,.12);
+  }else{
+   const bright=kind==='combo';
+   hit(t,bright?838:720,.041,.12);hit(t,bright?1720:1150,.025,.071);rustle(t,.006,.18);
+   if(bright){hit(t-.048,1235,.048,.11);hit(t-.049,2390,.033,.04)}
+  }
+  out[i]=Math.tanh(v*1.25)*Math.min(1,(out.length-i)/128);
+ }
+ return out
+}
+function samplePattern(play){
+ let t=0,k=0;
+ for(const ch of 'spin chain'){play(ch===' '?' ':'key',k++%6,t);t+=ch===' '?.235:.112+.015*(k%4)}
+ play('ok',0,t);play('bad',0,t+.39);play('key',3,t+.60);play('key',1,t+.735);play('combo',0,t+.86)
+}
+let ctx,mainGain,serial=0,clips=new Map(),queued=[];
+function unlock(){
+ if(!profile.sound)return;
+ try{
+  if(!ctx){ctx=new AudioContext({latencyHint:'interactive'});mainGain=ctx.createGain();mainGain.connect(ctx.destination)}
+  mainGain.gain.value=profile.volume/100;
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+ }catch{}
+}
+function trigger(kind,k,offset=0){
+ if(!profile.sound||!ctx||!mainGain)return;
+ const key=[profile.kit,kind,k].join('.');
+ if(!clips.has(key)){
+  const samples=oneShot(profile.kit,kind,k),clip=ctx.createBuffer(1,samples.length,hz);
+  clip.getChannelData(0).set(samples);clips.set(key,clip)
+ }
+ const src=ctx.createBufferSource();src.buffer=clips.get(key);src.connect(mainGain);
+ src.start(ctx.currentTime+offset);return src
+}
+function stopSample(){for(let s of queued)if(s)try{s.stop()}catch{}queued=[]}
+function fx(type){
+ if(type==='tap'||type===' ')trigger(type===' '?' ':'key',serial++%6);else trigger(type,0);
+}
+function soundLabel(){
+ $('sound').innerHTML=ico(profile.sound?'sound':'mute');
+ $('sound').title=l('打鍵音と読み上げ','Sounds & voice');
+ $('sound').setAttribute('aria-label',$('sound').title)
+}
+function soundPanel(){
+ const labels=[['コトコト','低く丸い、木の響き','Soft, rounded taps'],['カチカチ','軽いスイッチの音','Crisp switch clicks'],['キラキラ','ガラスのような余韻','Glass-like shimmer']];
+ display('audio',l('打鍵音と読み上げ','Sounds & voice'),'<p>'+l('タップで選択・試聴。各サンプルの最後に正解、ミス、コンボの音が流れます。','Tap to select and preview. Each sample ends with a solve, a miss and a combo.')+'</p><div class="keys">'+labels.map((s,i)=>'<button class="keyPick" aria-pressed="'+(profile.sound&&profile.kit===i)+'" data-kit="'+i+'"><b>'+['A','B','C'][i]+'</b><span><strong>'+['Walnut','Switch','Crystal'][i]+'　'+l(s[0],'')+'</strong><small>'+l(s[1],s[2])+'</small></span><span>▶</span></button>').join('')+'</div><div class="vol"><span>'+l('音量','Volume')+'</span><input id="volume" aria-label="Volume" type="range" min="0" max="100" value="'+profile.volume+'"><output>'+profile.volume+'%</output></div><div class="row"><button class="secondary" id="quiet">'+l('打鍵音オフ','Mute keys')+'</button><button id="heard" class="gold">'+l('決定','Done')+'</button></div>');
+ function update(){soundLabel();save();document.querySelectorAll('[data-kit]').forEach(x=>x.setAttribute('aria-pressed',profile.sound&&profile.kit===+x.dataset.kit));$('quiet').disabled=!profile.sound}
+ document.querySelectorAll('[data-kit]').forEach(x=>x.onclick=()=>{
+  stopSample();profile.sound=true;profile.kit=Number(x.dataset.kit);unlock();update();
+  samplePattern((k,v,t)=>queued.push(trigger(k,v,t)))
+ });
+ $('volume').oninput=e=>{profile.volume=+e.target.value;if(mainGain)mainGain.gain.value=profile.volume/100;content.querySelector('output').textContent=profile.volume+'%';save()};
+ $('quiet').onclick=()=>{stopSample();profile.sound=false;update()};
+ $('heard').onclick=closeView;update();voicePanel()
+}
+
+const bank=JSON.parse($('data').textContent), lessons=bank.lessons;
+const modes=['term','phrase','sentence'],names=['Vocabulary','Expressions','Sentences'];
+const limits=[60,90,120,150,180],xpNeed=[0,120,400,1000,2100,4000];
+const storeKey='typelab.5';
+const randomItem=items=>items[Math.floor(Math.random()*items.length)];
+const labs=['Aurora','Quasar','Photon','Orbit','Neutrino','Pulsar'];
+const guestName=()=>randomItem(['Blue','Swift','Cosmic','Silver','Polar'])+randomItem(['Turtle','Cat','Otter','Crane','Fox'])+(100+Math.floor(Math.random()*900));
+let profile={nick:guestName(),lab:randomItem(labs),voice:'Off',practice:{},kit:0,volume:45,arcade:false,byMode:[0,0,0],daily:{},accepted:0,prizes:0,pack:0,avatar:0,theme:0,en:!navigator.language.startsWith('ja'),xp:0,mode:1,level:0,hint:navigator.language.startsWith('ja')?0:1,sound:false,bests:{},seen:{},saved:null};
+let persist=true;
+try{let d=JSON.parse(localStorage.getItem(storeKey));if(d)Object.assign(profile,d)}catch{persist=false}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(profile))}catch{persist=false}}
+save();
+const l=(ja,en)=>profile.en?en:ja;
+const levels=()=>l(['学部生','修士課程','博士課程','ポスドク','教授'],['Student','Master’s','PhD','Postdoc','Professor']);
+const ranks=()=>l(['学部生','修士課程','博士課程','ポスドク','准教授','教授'],['Student','Master’s','PhD','Postdoc','Assoc. prof.','Professor']);
+const rankOf=()=>xpNeed.filter(a=>profile.xp>=a).length-1;
+const ico=s=>'<i>'+svg(s)+'</i>';
+const escapeHTML=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function options(id,labels,value){
+ $(id).replaceChildren(...labels.map((s,i)=>new Option(s,i)));$(id).value=String(value);
+}
+let state='ready',deck=[],card,chars=[],idx,attempt,wrong,perfect,chain,best,points,correct,mistakes,records,ms,startTime,beginXP,exercise=false,practiceItems=[],view='',flash,fade,demo=0,rounds=0;
+const isPlay=()=>state==='live';
+const skey=()=>profile.pack+'-'+profile.mode+'-'+profile.level;
+const current=()=>card[modes[profile.mode]];
+function rankPaint(){
+ let n=rankOf();$('rank').textContent=ranks()[n];
+ $('xp').style.width=(n===5?100:100*(profile.xp-xpNeed[n])/(xpNeed[n+1]-xpNeed[n]))+'%';
+ $('rankBtn').title=l('研究者の歩み','Career')+' · '+profile.xp+' RP';
+ art.promote(n);
+}
+function prefs(){
+ roster();
+ document.documentElement.lang=l('ja','en');
+ options('mode',l(['物理用語','論文表現','論文英文'],names),profile.mode);
+ options('level',levels().map((s,i)=>s+' · '+limits[i]+'s'),profile.level);
+ options('hint',l(['日本語','Easy English','日英併記','非表示'],['Japanese','Easy English','Both','None']),profile.hint);
+ $('lang').textContent=l('EN','JA');
+ $('sound').innerHTML=ico(profile.sound?'sound':'mute');
+ $('show').querySelector('span').textContent=l('演出を見る','Preview');
+ $('start').innerHTML=ico('play')+l('スタート','Start')+' <kbd>SPACE</kbd>';
+ $('pause').querySelector('span').textContent=l('一時停止','Pause');
+ for(let [i,t] of Object.entries({show:l('演出を順に再生（正解・コンボ・ミス）','Preview the next animation'),book:l('研究ノート・復習','Notebook & review'),sound:profile.sound?l('音を消す','Mute'):l('効果音をオン','Enable sound'),lang:l('English','日本語'),help:l('遊び方','How to play'),pause:l('一時停止','Pause')})){
+  $(i).title=t;$(i).setAttribute('aria-label',t)
+ }
+ rankPaint();soundLabel();
+}
+function hints(){
+ $('hintJA').textContent=[0,2].includes(profile.hint)?current().ja:'';
+ $('hintEN').textContent=[1,2].includes(profile.hint)?current().en:'';
+}
+function timer(){
+ let left=Math.max(0,ms-(isPlay()?performance.now()-startTime:0));
+ $('time').textContent=exercise?'∞':Math.ceil(left/1000);
+ $('unit').hidden=exercise;
+ let part=exercise?1:left/(1000*limits[profile.level]);
+ let f=$('clockTrack').firstElementChild;f.style.width=Math.min(1,part)*100+'%';f.style.background=part<.15?'#ff9175':'';
+ return left;
+}
+function hud(){
+ $('score').textContent=exercise?correct:correct+'/'+goals[profile.level];
+ const floor=[0,...gates].filter(v=>v<=streak).pop();
+ const dest=gates.find(v=>v>streak)||200;
+ $('keyTrack').hidden=exercise;
+ $('keyTrack').firstElementChild.style.width=(plus>=15?100:(streak-floor)/(dest-floor)*100)+'%';
+ $('keyTrack').title=streak+' / '+dest+' · +'+plus+' s';
+ fight();$('combo').textContent=chain;
+ $('acc').textContent='ACC '+(correct?Math.round(100*correct/(correct+mistakes)):mistakes?0:100)+'%';
+ $('keyhelp').textContent=state==='ready'?'':exercise?l('復習','REVIEW'):chars[idx]?.textContent===' '?'SPACE':/[A-Z]/.test(chars[idx]?.textContent||'')?'Shift + '+chars[idx].textContent:l('英数入力','TYPE IN ENGLISH');
+ $('start').hidden=state!=='ready';$('playing').hidden=state==='ready';
+ for(let id of ['mode','pack','level','show'])$(id).disabled=state!=='ready';
+ timer()
+}
+function randomize(list){
+ for(let i=list.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ return list
+}
+function refill(){
+ let key=modes[profile.mode],n=profile.level;
+ let sorted=allCards().slice().sort((a,b)=>a[key].text.length-b[key].text.length);
+ if(profile.pack){deck=randomize(sorted);if(card&&deck[0].id===card.id)deck.reverse();return}
+ let cut=Math.round(n*(sorted.length-16)/4);
+ deck=randomize(sorted.slice(cut,cut+16));
+ if(card&&deck[0].id===card.id)deck.reverse();
+ if(!rounds&&!profile.xp&&!records.length&&n===0&&deck.some(d=>d.id===1)){deck=deck.filter(d=>d.id!==1);deck.unshift(lessons[0])}
+}
+function drawCard(){
+ const s=current().text;
+ $('category').textContent=exercise?l('復習','REVIEW'):names[profile.mode].toUpperCase()+(card.paper?' · '+card.paper.year:'');
+ $('qid').textContent='Q.'+String(records.length+1).padStart(2,'0')+(exercise?' / '+practiceItems.length:'');
+ $('target').className=s.length>40?'long':s.length>19?'medium':'';
+ $('chalk').style.opacity=s.length>19?'.065':'';
+ $('target').replaceChildren();chars=[];
+ let word;
+ for(let ch of s){
+  if(!word&&ch!==' '){word=document.createElement('span');$('target').append(word)}
+  let b=document.createElement('b');b.textContent=ch;
+  if(ch===' '){b.className='space';$('target').append(b);word=null}else word.append(b);
+  chars.push(b)
+ }
+ chars.forEach((b,i)=>b.classList.toggle('done',i<idx));
+ chars[idx]?.classList.add('current');
+ hints();hud();
+}
+function next(){
+ if(!deck.length){if(exercise){finish();return}refill()}
+ card=deck.shift();idx=0;attempt=false;wrong=[];perfect=true;
+ drawCard();if(isPlay()&&profile.mode===0)readTerm(current().text)
+}
+function reset(list=null){
+ $('keyboard').blur();
+ state='ready';exercise=!!list;practiceItems=list||[];deck=practiceItems.slice();records=[];card=null;
+ streak=plus=0;$('extra').hidden=true;correct=mistakes=points=chain=best=0;ms=limits[profile.level]*1000;beginXP=profile.xp;
+ clearTimeout(fade);$('feedback').className='';$('board').classList.remove('bad');
+ next();
+ $('room').classList.remove('hot');if(!exercise)landing();
+}
+function focusGame(){$('keyboard').value='';$('keyboard').focus({preventScroll:true})}
+function start(){
+ if(state==='live')return;
+ if(state!=='ready'&&state!=='paused')return;
+ $('launchLinks').hidden=true;$('entry').hidden=true;$('room').hidden=false;art.resize();window.scrollTo(0,0);
+ state='live';startTime=performance.now();focusGame();hud();unlock();if(profile.mode===0)readTerm(current().text);
+ if(innerWidth<741)$('board').scrollIntoView({block:'nearest'});
+}
+const actions={
+ write:['計算完了！','Solved!'],coffee:['ひと休み','Coffee!'],paper:['原稿が1枚増えた','Page ready!'],idea:['ひらめいた！','Aha!'],jump:['やった！','Got it!'],
+ miss:['チョークが…','Snap!'],confused:['符号ミス？','Wrong sign?'],oops:['こぼしそう！','Careful!'],
+ combo:['連続正解！','Combo!']
+};
+function play(name,msg='',effect=''){
+ const bad=['miss','confused','oops'].includes(name);
+ art.act(name,effect);
+ let toast=$('feedback');toast.textContent=msg||l(...actions[name]);toast.style.background=bad?'#ffb393':name==='combo'?'#ffdb63':'#fff0c3';
+ toast.className='visible';clearTimeout(fade);fade=setTimeout(()=>toast.className='',bad?690:1240);
+ fx(bad?'bad':name==='combo'?'combo':'ok')
+}
+function record(done){
+ let key=profile.mode+':'+card.id;
+ const obj={id:card.id,wrong:[...wrong],done,mode:profile.mode};
+ records.push(obj);profile.seen[key]=obj;
+}
+function complete(){
+ record(true);
+ if(perfect){chain++;best=Math.max(best,chain)}else chain=0;
+ save();
+ let event=streaks[chain],extra='';
+ if(chain===20)$('room').classList.add('hot');
+ if(event)play('combo',chain+' COMBO · '+l(event[1],event[2])+extra,event[0]);
+ else if(chain&&chain%5===0)play('combo',chain+' COMBO!'+extra,'cats');
+
+ else{
+  let v=regular[(records.length-1)%regular.length];
+  play(v[0],l(v[1],v[2]),v[0])
+ }
+ next()
+}
+function enter(ch){
+ if(!isPlay())return;
+ if(!exercise&&timer()===0){finish();return}
+ attempt=true;
+ if(ch===current().text[idx]){
+  $('board').classList.remove('bad');chars[idx].classList.remove('current');chars[idx++].classList.add('done');correct++;points=correct;fx(ch===' '?' ':'tap');keyBonus();
+  if(idx===chars.length){complete();return}
+  chars[idx].classList.add('current')
+ }else{
+  if(!wrong.includes(idx))wrong.push(idx);
+  mistakes++;perfect=false;chain=0;streak=0;
+  if(Math.random()<.18){
+   const v=surprises[Math.floor(Math.random()*surprises.length)];
+   play('miss',l(v[1],v[2]),v[0])
+  }else play(['miss','confused','oops'][(mistakes-1)%3]);
+  $('board').classList.add('bad');clearTimeout(flash);flash=setTimeout(()=>$('board').classList.remove('bad'),240)
+ }
+ hud()
+}
+const panel=$('panel'),content=$('content');
+function display(which,title,html){
+ stopVoice();
+ if(isPlay()){ms=timer();state='paused';$('keyboard').blur()}
+ panel.dataset.page=which;view=which;content.innerHTML=html;
+ $('panelTitle').textContent=title;
+ $('close').setAttribute('aria-label',l('閉じる','Close'));
+ $('guideBack').hidden=which!=='guide'||!guideOrigin;
+ if(!panel.open)panel.showModal();
+ panel.scrollTop=0;
+}
+const btn=(id,title,primary=false)=>'<button class="'+(primary?'gold':'secondary')+'" data-do="'+id+'">'+title+'</button>';
+function pause(){
+ if(!isPlay()&&state!=='paused')return;
+ display('pause',l('一時停止','Paused'),'<p>'+current().text+'</p><div class="row">'+btn('resume',l('再開','Resume'),true)+btn('finish',l('終了して復習','End & review'))+btn('home',l('最初に戻る','Home'))+'</div>')
+}
+function finish(){
+ if(state==='finished')return;
+ if(attempt&&idx<chars.length)record(false);
+ state='finished';rounds++;$('keyboard').blur();
+
+ let done=records.filter(a=>a.done).length;
+ const accepted=!exercise&&correct>=goals[profile.level],prize=accepted&&mistakes===0;
+ const before=rankOf();
+ if(!exercise&&done){
+  profile.bests[skey()]=Math.max(points,profile.bests[skey()]||0);
+  profile.xp+=points+(accepted?50:0)+(prize?100:0);
+  profile.byMode[profile.mode]+=points;
+  if(accepted)profile.accepted++;
+  if(prize)profile.prizes++;
+  if(plus===15)profile.critical=true;
+  if(profile.arcade&&done>=5)profile.slayer=true;
+  rankPaint()
+ }
+ let acc=correct+mistakes?Math.round(100*correct/(correct+mistakes)):0;
+ const a=records.slice().sort((a,b)=>b.wrong.length-a.wrong.length);
+ profile.saved={plus,accepted,prize,up:rankOf()>before,arcade:profile.arcade,pack:profile.pack,records:a,points,acc,done,best,xp:profile.xp-beginXP,exercise,hi:profile.bests[skey()]||0,mode:profile.mode,level:profile.level};
+ save();result()
+}
+function item(rec){
+ let d=lessons.find(i=>i.id===rec.id),q=d[modes[rec.mode]],src=bank.sources[d.source];
+ let text=[...q.text].map((ch,i)=>rec.wrong.includes(i)?'<mark>'+(ch===' '?'␣':escapeHTML(ch))+'</mark>':escapeHTML(ch)).join('');
+ let sentence=escapeHTML(d.sentence.text).replace(new RegExp(d.phrase.text.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&'),'i'),m=>'<b>'+m+'</b>');
+ let paper=d.paper;
+ let ref=paper?paper.name+' · <a href="https://doi.org/'+paper.doi+'" target="_blank" rel="noopener noreferrer">'+paper.title+' ↗</a>'+(paper.evidence?'<br>'+paper.journal+' · DOI '+paper.doi+' · <a href="'+paper.licenseUrl+'" target="_blank" rel="noopener">CC BY 3.0</a> · <a href="'+paper.evidence+'" target="_blank" rel="noopener">'+l('掲載版','Source')+'</a><br>'+l('要旨から一部抜粋。英文は原文のまま、日本語訳を追加。','Excerpt from the abstract. Original English, Japanese translation added.'):''):l('要旨の表現','From the abstract')+' · '+d.phrase.text+'<br>'+src.authors+' · <a href="https://arxiv.org/abs/'+d.source+'" target="_blank" rel="noopener noreferrer">'+src.title+' ↗</a>';
+ let tag=rec.newItem?l('未挑戦','New'):!rec.done?l('未完了','Unfinished'):rec.wrong.length?l('要復習','Review'):'✓';
+ let tryIt=state==='paused'?'':'<div class="mini">'+(paper?'<button class="guideJump" data-do="read'+d.id+'">'+l('論文解説','Read guide')+'</button>':'')+(rec.mode!==1?btn('phrase'+d.id,l('表現を打つ','Try phrase')):'')+btn('sentence'+d.id,l('例文を打つ','Try sentence'))+'</div>';
+ return '<article><small>'+tag+' · '+names[rec.mode]+'</small><strong>'+text+'</strong><div>'+q.ja+'</div><div>'+q.en+'</div><p>'+(paper?.evidence?l('原文抜粋','Excerpt'):l('練習例','Practice'))+' · '+sentence+'</p>'+(rec.mode===2?'':'<div>'+d.sentence.ja+'</div>')+'<small class="source">'+ref+'</small>'+tryIt+'</article>'
+}
+const retryable=a=>a.filter(d=>d.wrong.length||!d.done);
+function result(){
+ let a=profile.saved,errors=retryable(a.records);
+ display('result',a.exercise?l('復習結果','Review complete'):l('研究レポート','Lab report'),
+ '<div class="summary"><div><b>'+a.points+'</b>'+l(a.exercise?'文字':'引用',a.exercise?'KEYS':'CITATIONS')+'</div><div><b>'+a.acc+'%</b>'+l('正確さ','Accuracy')+'</div><div><b>'+a.best+'</b>'+l('最大コンボ','Best combo')+'</div></div>'+
+ '<p>'+names[a.mode]+' · '+(a.exercise?l('復習','Review'):levels()[a.level])+' · '+a.done+l(' 問完了',' solved')+' · +'+a.xp+' RP'+(a.exercise?'':'<br>'+l('自己ベスト','Personal best')+'　'+a.hi+' CIT · +'+a.plus+' s')+'</p>'+
+ (!a.exercise?'<div class="earned">'+(a.accepted?l('採択 +50 RP','Accepted +50 RP'):l('採択まであと '+(goals[a.level]-a.points)+' 文字',(goals[a.level]-a.points)+' keys to acceptance'))+(a.prize?l('　★ 無ミス賞 +100 RP',' · Flawless +100 RP'):'')+(a.arcade?'　'+l(a.done+' 体撃破',a.done+' defeated'):'')+(a.up?'　↑ '+ranks()[rankOf()]:'')+'</div>':'')+
+ '<div class="row">'+(errors.length?btn('retry',l('ミス・未完了を復習','Retry misses & unfinished')+' ('+errors.length+')',true):'')+btn('again',l('もう一度','Again'),!errors.length)+btn('home',l('ホーム','Home'))+'</div>'+
+ (a.records.length?'<h3>'+l('今回の問題','This session')+'</h3>'+a.records.map(item).join(''):''));reportExtras(a)
+}
+function notebook(){
+ let m=profile.mode,seen=Object.values(profile.seen).filter(a=>a.mode===m&&allCards().some(d=>d.id===a.id)),errors=retryable(seen);
+ let all=allCards().map(d=>profile.seen[m+':'+d.id]||{id:d.id,mode:m,done:false,newItem:true,wrong:[]});
+ display('book',l('研究ノート','Notebook'),'<p>'+names[m]+' · '+seen.filter(s=>s.done).length+' / '+allCards().length+l(' 問クリア',' completed')+'<br>'+l('論文を題材にした練習問題です。原文を使った箇所には出典と利用条件を表示しています。','Original exercises inspired by papers. Licensed excerpts include credits.')+'</p>'+
+ '<div class="row">'+(errors.length&&state==='ready'?btn('weak',l('苦手な問題を練習','Practice misses')+' ('+errors.length+')',true):'')+(profile.saved&&state==='ready'?btn('last',l('前回の結果','Last report')):'')+'</div>'+
+ all.map(a=>item(a)).join(''))
+}
+function career(){
+ display('career',l('研究者の歩み','Research career'),'<div class="refLine">'+escapeHTML(profile.nick)+' · '+escapeHTML(profile.lab)+' Lab · '+l('架空の研究室','Fictional lab')+'</div><p>'+profile.xp+' RP · '+l('3モード共通の研究成果ポイントで昇進します。各モードは300引用ごとに1レベル上がります。','Research points drive your career. Each mode gains a level every 300 citations.')+'</p>'+modeLines()+
+ '<h3>'+l('昇進','Promotion')+'</h3>'+ranks().map((r,i)=>'<div class="progressRow '+(i===rankOf()?'active':'')+'"><b>'+(i<=rankOf()?'✓ ':'')+r+'</b><span>'+xpNeed[i]+' RP</span></div>').join('')+
+ '<h3>'+l('隠し称号','Secret badges')+'</h3>'+shelf()+'<p>'+storageNote()+'</p>'+(state==='ready'?'<button id="purge">'+l('この端末の第5版の記録を消去','Erase local v5 progress')+'</button>':''));
+ backupButtons();
+ if($('purge'))$('purge').onclick=()=>{
+  if(!confirm(l('第5版の記録、称号、音の設定をこの端末から消去します。元には戻せません。','Delete v5 records, badges and preferences on this device? This cannot be undone.')))return;
+  try{localStorage.removeItem(storeKey);location.reload()}catch{alert(storageNote())}
+ }
+}
+function storageNote(){return persist?l('このブラウザに記録します。','Progress is saved in this browser.'):l('保存機能が使えないため、記録はこの画面を閉じるまで有効です。','Storage unavailable. Progress lasts until you close this page.')}
+function help(){
+ display('help',l('遊び方','How to play'),l(
+ '<p>黒板の英文を、空白や大文字、句読点も含めてそのまま入力します。スペースキーで開始。スマホでは「研究を始める」を押し、英語キーボードを使ってください。ミスしても削除は不要です。</p><h3>3つのモード</h3><p>用語・表現・英文の各56問。標準問題はコースに応じて36問中16問を出題します。名論文の4コースは各5問を一巡ごとに並べ替えます。本のアイコンから現在の問題集を読めます。「論文解説」では20本のガイドを選べます。</p><h3>コンボと昇進</h3><p>正しい1文字でゲーム内の引用が1増えます。1問以上完成して終了すると、引用数と同じRPを獲得。採択で50 RP、さらにノーミスなら100 RP。帽子から昇進と称号を確認できます。連続25・50・100・150・200文字で順に1〜5秒延長します（1プレイ最大15秒）。ミスで連続記録が切れます。バトルでは1問ごとにFP Ghostを1体倒します。</p><h3>復習</h3><p>Escで一時停止。終了後は赤く印のついた文字を確認し、ミスした問題だけを時間無制限で練習できます。復習ではRPは増えません。</p>',
+ '<p>Type the text exactly, including spaces, capitals and punctuation. Press Space to start. On mobile, tap Start and use an English keyboard. No backspace is needed.</p><h3>Three modes</h3><p>Each mode includes 36 core prompts and four paper sets of five. The core deck draws 16 by length. Each paper set reshuffles after five.</p><h3>Combos & career</h3><p>Each correct character earns one citation. Complete at least one prompt to earn the same number of RP. Acceptance adds 50 RP and a flawless acceptance adds another 100. In battle mode, each completed prompt defeats an FP Ghost. Mistakes break the combo. A special animation plays every five perfect prompts. Tap your rank to see your RP.</p><h3>Review</h3><p>Esc pauses play. Check red marks after a round and retry mistakes without a timer. Review does not earn RP.</p>')+'<p>'+storageNote()+'</p>')
+}
+function closeView(){
+ stopVoice();stopSample();clearInterval(watch);daily=null;
+ if(view==='intro'){openGuide(selectedPaper);return}
+ if(view==='guide'&&guideOrigin){returnFromGuide();return}
+ panel.close();
+ if(state==='ready'&&view==='audio')$('sound').blur();
+ if(state==='finished')reset();
+ else if(state==='paused')start();
+ else if(view==='result')reset()
+}
+$('close').onclick=closeView;panel.oncancel=e=>{e.preventDefault();closeView()};
+panel.onclick=e=>{if(e.target===panel)closeView()};
+content.onclick=e=>{
+ let id=e.target.closest('button')?.dataset.do;if(!id)return;
+ if(id.startsWith('read')){
+  guideOrigin={from:view,scroll:panel.scrollTop,button:id};
+  $('guideBack').textContent=view==='result'?l('‹ 結果に戻る','‹ Results'):l('‹ ノートに戻る','‹ Notebook');
+  openGuide(+id.slice(4));return
+ }
+ if(id==='guidePhrase'||id==='guideSentence')id=(id==='guidePhrase'?'phrase':'sentence')+selectedPaper;
+ if(id==='more'){demoScene();return}
+ if(id==='closeFX'){closeView();return}
+ if(id==='finish'){finish();return}
+ if(id==='last'){state='finished';result();return}
+ if(id==='resume'){closeView();return}
+ panel.close();
+ if(id.startsWith('sentence')||id.startsWith('phrase')){
+ let j=Number(id.match(/[0-9]+/)[0]);
+ profile.mode=id.startsWith('sentence')?2:1;
+ const chosen=lessons.find(d=>d.id===j);
+ profile.pack=chosen.pack||0;
+ prefs();reset([chosen]);start();return
+ }
+ if(id==='retry'||id==='weak'){
+ let a=id==='retry'?profile.saved.records:Object.values(profile.seen).filter(d=>d.mode===profile.mode&&allCards().some(x=>x.id===d.id));
+ profile.mode=a[0].mode;prefs();
+ reset([...new Set(retryable(a).map(d=>lessons.find(i=>i.id===d.id)))]);start()
+ }else if(id==='again'){
+ let a=profile.saved;profile.mode=a.mode;profile.pack=a.pack;profile.level=a.level;prefs();reset(a.exercise?a.records.map(i=>lessons.find(x=>x.id===i.id)):null);start()
+ }else reset()
+};
+$('rankBtn').onclick=career;$('book').onclick=notebook;$('help').onclick=help;
+$('sound').onclick=soundPanel;
+$('lang').onclick=()=>{profile.en=!profile.en;prefs();drawCard();save();if(isPlay())focusGame();else document.activeElement.blur()};
+for(let id of ['mode','level','hint','pack'])$(id).onchange=()=>{
+ profile[id]=+$(id).value;save();$(id).blur();
+ if(id==='hint'){hints();if(isPlay())focusGame()}else reset()
+};
+$('show').onclick=demoScene;
+$('start').onclick=start;
+$('board').onclick=e=>{if(e.target.closest('button')||e.target===$('keyboard'))return;if(isPlay())focusGame();else start()};
+$('pause').onclick=pause;
+document.addEventListener('keydown',e=>{
+ if(panel.open||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||e.target.tagName==='SELECT')return;
+ if(e.key==='Escape'&&isPlay()){e.preventDefault();pause();return}
+ if(e.key.length!==1||e.keyCode===229)return;
+ if(e.key===' '&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return;
+ if(state==='ready'){
+ if(e.key===' '){e.preventDefault();start();return}
+ if(!$('entry').hidden)return;
+ if(e.key!==current().text[0]){if(e.key.toLowerCase()===current().text[0].toLowerCase())play('miss',l('大文字・小文字に注意','Check case'));return;}
+ start()
+ }
+ if(isPlay()){e.preventDefault();if(!e.repeat)enter(e.key)}
+});
+$('keyboard').addEventListener('paste',e=>e.preventDefault());
+$('keyboard').addEventListener('input',e=>{
+ if(e.isComposing)return;
+ let str=e.target.value;e.target.value='';
+ if(e.inputType==='insertFromPaste'||e.inputType==='insertReplacementText')return;
+ for(let ch of str)enter(ch)
+});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
+ if(isPlay()&&visualViewport.height<innerHeight*.78&&innerWidth<741){
+  const y=$('target').getBoundingClientRect().top+scrollY;
+  window.scrollTo(0,Math.max(0,y-visualViewport.height*.32))
+ }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&isPlay())pause()});
+setInterval(()=>{if(isPlay()&&timer()===0&&!exercise)finish()},80);
+let selectedPaper=46,guideOrigin=null;
+function returnFromGuide(){
+ const back=guideOrigin;
+ guideOrigin=null;
+ if(back.from==='result')result();else notebook();
+ panel.scrollTop=back.scroll;
+ content.querySelector('[data-do="'+back.button+'"]')?.focus({preventScroll:true});
+}
+$('guideBack').onclick=returnFromGuide;
+const papers=lessons.filter(d=>d.paper);
+const paperTitle=d=>profile.en?d.paper.heading:d.paper.topic;
+function openGuide(id){
+ if(isPlay()||state==='paused')return;
+ const inPack=allCards().filter(d=>d.paper);
+ let row=papers.find(d=>d.id===id)||inPack.find(d=>d.id===selectedPaper)||inPack[0]||papers.find(d=>d.id===selectedPaper);
+ selectedPaper=row.id;
+ const q=row.paper;
+ const lang=profile.en?'En':'';
+ const z=q.sentence.toLowerCase().indexOf(q.expr.toLowerCase());
+ const sample=escapeHTML(q.sentence.slice(0,z))+'<em>'+escapeHTML(q.sentence.slice(z,z+q.expr.length))+'</em>'+escapeHTML(q.sentence.slice(z+q.expr.length));
+ const options=packs().map((n,i)=>i===0?'':'<optgroup label="'+n+'">'+papers.filter(d=>d.pack===i).map(d=>'<option value="'+d.id+'"'+(d===row?' selected':'')+'>'+d.paper.year+' · '+escapeHTML(paperTitle(d))+'</option>').join('')+'</optgroup>').join('');
+ display('guide',l('論文解説','Paper guide'),
+  '<div class="guideNav"><button id="gPrev" aria-label="'+l('前の論文','Previous paper')+'">‹</button><select id="choosePaper" aria-label="'+l('論文を選択','Select a paper')+'">'+options+'</select><button id="gNext" aria-label="'+l('次の論文','Next paper')+'">›</button></div>'+
+  '<section class="reading"><div class="refLine">'+(papers.indexOf(row)+1).toString().padStart(2,'0')+' / 20　 ·　'+escapeHTML(q.name)+'　 ·　'+q.year+'</div>'+
+  '<h1>'+escapeHTML(paperTitle(row))+'</h1><p>'+escapeHTML(q['idea'+lang])+'</p>'+
+  '<div class="sample"><small>'+l(q.evidence?'原文抜粋':'練習例文',q.evidence?'FROM THE ABSTRACT':'PRACTICE SENTENCE')+'</small><div lang="en">'+sample+'</div><p lang="ja">'+escapeHTML(q.ja)+'</p></div>'+
+  '<h3>'+l('表現の使い方','How to use it')+'</h3><p>'+escapeHTML(q['usage'+lang])+'</p>'+
+  '<div class="row">'+btn('guidePhrase',l('表現を打つ','Type the phrase'),true)+btn('guideSentence',l('英文を打つ','Type the sentence'))+'</div>'+
+  '<div class="credits"><div>'+l('参考論文','REFERENCE')+'</div>'+escapeHTML(q.name)+' ('+q.year+'). <a href="https://doi.org/'+q.doi+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(q.title)+' ↗</a>'+
+  (q.evidence?'<br>'+q.journal+' · DOI '+q.doi+' · <a href="'+q.licenseUrl+'" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · <a href="'+q.evidence+'" target="_blank" rel="noopener noreferrer">'+l('掲載版','Source')+'</a><br>'+l('要旨の一部を原文のまま抜粋。日本語訳と解説はTypeLabで作成。','Unmodified excerpt from the abstract. Japanese translation and commentary by TypeLab.'):
+  '<br>'+l('論文のテーマに沿ってTypeLabが作成した例文です。','TypeLab wrote the practice sentence to illustrate the topic.'))+'</div></section>'+
+  '<button id="introLab">'+l('別教材　数式付き Introduction を打つ →','Try an Introduction with equations →')+'</button>');
+ $('introLab').onclick=runIntro;
+ const near=delta=>openGuide(papers[(papers.indexOf(row)+delta+papers.length)%papers.length].id);
+ $('choosePaper').onchange=e=>openGuide(+e.target.value);
+ $('gPrev').onclick=()=>near(-1);$('gNext').onclick=()=>near(1);
+}
+$('readGuide').onclick=()=>{guideOrigin=null;openGuide()};
+
+const team=[
+ ['理論屋','Theory','眼鏡の理論屋','The theorist','余白を見つけると、まず式を書く。','Never leaves a margin empty.'],
+ ['観測屋','Stargazer','星を追う観測屋','The stargazer','流星群の夜は、研究室の屋上へ。','Up on the roof for every meteor shower.'],
+ ['実験屋','Inventor','ゴーグルの実験屋','The experimentalist','装置の修理はお手のもの。','Can fix almost any instrument.'],
+ ['三毛先生','Calico','三毛の先生','Professor Calico','黒板の前が一番の日なた。','Loves a sunny blackboard.'],
+ ['フィン教授','Prof. Finn','白髪のフィン教授','Professor Finn','難問は冗談と一緒に出す。','Never sets a puzzle without a joke.'],
+ ['カメ博士','Tortoise','カメ博士','Dr. Tortoise','一行ずつ、納得するまで。','Checks each line at a measured pace.'],
+ ['クロ','Kuro','理論猫のクロ','Kuro the cat','符号の間違いを見逃さない。','Always spots a missing minus sign.'],
+ ['ロボ助手','Bit','計算助手ビット','Bit the robot','答えが出るとアンテナが光る。','A bright idea lights up the antenna.']
+];
+const packs=()=>l(['標準問題','量子と相対論','相転移と双対性','場の理論と重力','観測と発見'],['Core','Quantum','Duality','Fields','Discoveries']);
+const allCards=()=>lessons.filter(d=>(d.pack||0)===profile.pack);
+const scenes=()=>l(['深夜の研究室','屋上の観測室','夕暮れの講義室','研究ノート'],['Midnight Lab','Observatory','After Class','Notebook']);
+const unlockAt=[0,120,400,1000];
+function roster(){
+ updateLaunch();
+ options('pack',packs(),profile.pack);
+ $('castTitle').textContent=l('研究者を選ぶ','Choose a researcher');
+ $('cast').innerHTML=team.map((a,j)=>'<button class="person" data-n="'+j+'"><canvas width="88" height="93"></canvas><span>'+a[+profile.en]+'</span></button>').join('');
+ $('cast').querySelectorAll('canvas').forEach((cv,i)=>art.gallery(cv,-1,i));
+ $('enter').innerHTML=ico('play')+l('研究を始める','Start typing')+' <kbd>SPACE</kbd>';
+ choose(profile.avatar);
+}
+let previewTheme=0;
+function renderScene(){
+ art.gallery($('titleScene'),previewTheme,profile.avatar);
+ const lock=profile.xp<unlockAt[previewTheme];
+ $('themeLabel').textContent=scenes()[previewTheme]+(lock?' · '+unlockAt[previewTheme]+' RP '+l('で解放','to unlock'):'')+'　'+(previewTheme+1)+' / 4';
+}
+function choose(n){
+ profile.avatar=n;
+ for(let b of $('cast').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.n===n);
+ $('counter').textContent='0'+(n+1)+' / 08';
+ $('name').textContent=team[n][2+(+profile.en)];
+ $('bio').textContent=team[n][4+(+profile.en)];
+ art.select(n);renderScene();
+}
+function landing(){
+ $('launchLinks').hidden=false;$('entry').hidden=false;$('room').hidden=true;
+ previewTheme=profile.theme;roster();window.scrollTo(0,0)
+}
+function setScene(delta){
+ previewTheme=(previewTheme+4+delta)%4;
+ if(profile.xp>=unlockAt[previewTheme]){profile.theme=previewTheme;save()}
+ renderScene()
+}
+$('prev').onclick=()=>setScene(-1);
+$('nextTheme').onclick=()=>setScene(1);
+$('cast').onclick=e=>{const b=e.target.closest('button');if(b){choose(+b.dataset.n);save();b.blur()}};
+$('brand').onclick=()=>{if(isPlay())pause();else if(state==='ready')landing()};
+$('enter').onclick=start;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+setInterval(()=>{if(!document.hidden&&!$('entry').hidden&&!reduced.matches&&!panel.open)art.gallery($('titleScene'),previewTheme,profile.avatar)},125);
+const streaks={
+ 5:['photon','光子を放出！','Photon emitted!'],10:['excite','励起状態へ！','Excited state!'],15:['pairs','対生成！','Pair created!'],20:['phase','相転移！','Phase transition!'],30:['break','自発的対称性の破れ！','Symmetry broken!'],50:['hole','ブラックホール出現！','Black hole!'],100:['universe','宇宙誕生！','Big Bang!']
+};
+const surprises=[
+ ['zero','分母がゼロ！','Division by zero!'],['diverge','積分が発散！','Divergent integral!'],['nap','猫がノートに…','Cat on the notebook!'],['review','査読者2の指摘','Reviewer 2!'],['ram','メモリが…','Out of memory!'],['lights','ブレーカーが…','Power outage!']
+];
+const regular=[['write','計算完了！','Solved!'],['coffee','ひと休み','Coffee!'],['paper','原稿が1枚増えた！','Page ready!'],['wave','波束が通過！','Wave packet!'],['idea','ひらめいた！','Aha!'],['cats','猫が大集合！','Cats everywhere!']];
+function demoScene(){
+ if(state!=='ready')return;
+ if(!panel.open)display('actions',l('研究室のひとコマ','Lab moments'),'<canvas id="previewCanvas" width="212" height="110"></canvas><div id="demoCaption"></div><div class="row">'+btn('more',l('次の演出','Next'),true)+btn('closeFX',l('戻る','Back'))+'</div>');
+ let order=[...regular,...Object.values(streaks),...surprises],k=demo++%order.length;
+ let entry=order[k],effect=entry[0];
+ $('demoCaption').textContent=(k>=6&&k<13?Object.keys(streaks)[k-6]+' COMBO · ':k>=13?l('ミス · ','Miss · '):'')+l(entry[1],entry[2]);
+ const stamp=performance.now(),own=demo;
+ function frame(){
+  if(!panel.open||view!=='actions'||own!==demo)return;
+  let u=performance.now()-stamp;
+  art.preview($('previewCanvas'),profile.avatar,effect,k>=6&&k<13?'combo':k>=13?'miss':effect,reduced.matches?460:u);
+  if(!reduced.matches&&u<1500)setTimeout(frame,60)
+ }
+ frame();
+}
+function reportExtras(a){
+ if(a.exercise||!a.done)return;
+ let target=lessons.find(d=>d.id===a.records.find(r=>r.done).id);
+ let n=document.createElement('div');n.innerHTML='<div class="snapshot"><canvas width="90" height="95"></canvas><div><small>'+l('今日の表現','TODAY’S PHRASE')+'</small><br><strong>'+escapeHTML(target.phrase.text)+'</strong><br>'+target.phrase.ja+'</div></div>';
+ $('content').querySelector('.row').after(n);art.gallery(n.querySelector('canvas'),-1,profile.avatar)
+}
+
+const goals=[100,225,400,625,900],gates=[25,50,100,150,200];
+let streak=0,plus=0,pulse=0;
+function refreshHub(){
+ soundLabel();
+ $('daily').innerHTML=ico('time')+'Daily Paper';
+ $('ranking').innerHTML=ico('star')+l('記録・順位','Ranking');
+ $('readGuide').innerHTML=ico('pages')+l('論文解説','Library');
+ $('arcade').setAttribute('aria-pressed',String(profile.arcade));
+ $('arcade').innerHTML=enemy+l(' バトル ',' Battle ')+(profile.arcade?'ON':'OFF');
+ $('arcade').title=l('1文字ごとにFP Ghostを攻撃','Each correct key hits the FP Ghost');
+ $('scoreLabel').textContent='CIT';
+}
+const enemy='<svg viewBox="0 0 16 14" width="20" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="#cbb1fc" d="M5 0H11V1H13V3H14V8H15V10H16V13H13V11H11V13H9V14H7V11H5V13H2V12H0V10H1V8H2V3H3V1H5Z"/><path fill="#231d42" d="M4 4h3v3H4zM9 4h3v3H9zM6 8h4v1H6z"/></svg>';
+function fight(){
+ const show=profile.arcade&&!exercise;
+ $('foe').hidden=!show;
+ if(!show)return;
+ $('foe').innerHTML=enemy+'<small>FP Ghost</small><span><i style="width:'+Math.max(0,100*(1-idx/chars.length))+'%"></i></span>';
+ $('foe').title='FP Ghost · HP '+(chars.length-idx)+' / '+chars.length;
+ if(idx>0&&!reduced.matches)$('foe').firstChild.animate([{transform:'translateX(4px)',filter:'brightness(1.8)'},{transform:'none',filter:'none'}],{duration:90})
+}
+function keyBonus(){
+ if(exercise)return;
+ streak++;
+ const slot=gates.indexOf(streak);
+ if(slot>=0&&plus<15){
+  const add=Math.min(15-plus,slot+1);ms+=1000*add;plus+=add;
+  const m=$('extra');
+  m.textContent='+'+add+' s';m.hidden=false;
+  clearTimeout(pulse);pulse=setTimeout(()=>m.hidden=true,760);fx('combo')
+ }
+ if(streak===200)streak=0
+}
+function modeLines(){
+ return profile.byMode.map((c,i)=>'<div class="progressRow"><b>'+l(['物理用語','論文表現','論文英文'][i],names[i])+' · Lv. '+(1+Math.floor(c/300))+'</b><span>'+c+' CIT</span></div>').join('')
+}
+function shelf(){
+ const unlocked=[['First Submission',l('投稿が採択された','First acceptance'),profile.accepted>0],['Exact Solution',l('無ミスで採択','Flawless acceptance'),profile.prizes>0],['Critical Point',l('合計15秒の延長を獲得','Earned 15 bonus seconds'),profile.critical],['Reviewer 2',l('1回のバトルで5体撃破','Beat five FP Ghosts in one run'),profile.slayer]];
+ return unlocked.map(([name,desc,won])=>'<div class="progressRow"><b>'+(won?'★ '+name:'? ? ?')+'</b><span>'+(won?desc:l('未発見','Locked'))+'</span></div>').join('')
+}
+function rankings(){
+ let list=Object.keys(profile.daily).sort().reverse().slice(0,14);
+ let mode=profile.mode;
+ let lines=levels().map((label,i)=>'<div class="progressRow"><b>'+label+'</b><span>'+(profile.bests[[profile.pack,mode,i].join('-')]||'—')+' CIT</span></div>').join('');
+ display('rankings',l('記録・ランキング','Ranking'),'<div class="refLine">'+l('この端末の記録　·　オンライン未接続','LOCAL RECORDS · OFFLINE')+'</div><h3>Daily Paper</h3>'+(list.length?list.map(date=>'<div class="progressRow"><b>'+date+'</b><span>'+(profile.daily[date].ms/1000).toFixed(2)+' s · '+profile.daily[date].miss+' MISS</span></div>').join(''):'<p>'+l('まだ記録がありません。','No records yet.')+'</p>')+'<button class="gold" id="goDaily">'+l('今日の3問に挑戦','Play Daily Paper')+'</button><h3>'+packs()[profile.pack]+' · '+names[mode]+'</h3>'+lines+'<div class="dayBox"><b>'+l('世界順位・研究室対抗','World and lab rankings')+'</b><p>'+l('この試作版ではオンライン集計は行いません。記録は端末内に保存され、外部には送られません。','Online rankings are not connected. Scores stay on this device.')+'</p></div><button class="secondary" id="careerLink">'+l('昇進と称号','Career and badges')+'</button>');
+ $('goDaily').onclick=()=>dayIntro();$('careerLink').onclick=career
+}
+$('daily').onclick=()=>dayIntro();
+$('ranking').onclick=rankings;
+$('arcade').onclick=()=>{profile.arcade=!profile.arcade;save();refreshHub();$('arcade').blur()};
+
+// January records outside the assigned UTC day are always marked as practice.
+const todayISO=()=>new Date().toISOString().slice(0,10);
+const isPreview=q=>q.topic&&q.date!==todayISO();
+const logFor=q=>isPreview(q)?profile.practice:profile.daily;
+function monthButton(){
+ const b=document.createElement('button');
+ b.className='secondary';b.id='monthButton';b.textContent=l('1月の31本','January archive');
+ b.onclick=showJanuary;content.querySelector('.row').append(b)
+}
+function januaryHeader(q){
+ const name=l(q.topic,q.text[0]);
+ return '<div class="refLine">'+q.date+' UTC · '+(isPreview(q)?l('練習','Practice'):'Daily Paper')+'</div><h3 class="jTopic">'+escapeHTML(name)+'</h3><p class="jInfo">'+(q.note?'<a target="_blank" rel="noopener noreferrer" href="'+q.evidenceDate+'">'+l(...q.note)+' ↗</a>':l('名論文特集','Classic paper'))+'</p><p class="authors">'+escapeHTML(q.author)+' ('+q.year+')</p><a class="jRef" target="_blank" rel="noopener noreferrer" href="'+q.href+'">'+escapeHTML(q.title)+(q.date.endsWith('-13')?l('（英訳）',' (translation)'):'')+' ↗</a>'
+}
+function showJanuary(){
+ const completed=bank.january.filter(q=>profile.daily[q.date]||profile.practice[q.date]).length;
+ let list=bank.january.map((q,i)=>{
+  const won=profile.daily[q.date]||profile.practice[q.date];
+  return '<button class="jRow" data-jan="'+i+'"><b>'+q.date.slice(-2)+'</b><span><strong>'+escapeHTML(l(q.topic,q.text[0]))+'</strong><small>'+escapeHTML(q.author)+' · '+q.year+'</small></span><em>'+(won?'✓':q.note?'✦':'›')+'</em></button>'
+ }).join('');
+ display('month',l('1月の名論文','January classics'),'<div class="refLine">JAN 2027　 /　 '+completed+' / 31 '+l('完了','complete')+'</div><p class="jHelp">'+l('1日1本、用語・表現・英文の3問。日付を選ぶといつでも練習できます。✦ は論文や著者にゆかりのある日です。','One paper, three prompts. Pick any day to practice. ✦ marks dates linked to a paper or author.')+'</p><div class="jList">'+list+'</div>');
+ content.querySelectorAll('[data-jan]').forEach(b=>b.onclick=()=>dayIntro(bank.january[+b.dataset.jan]))
+}
+function readHash(){
+ if(state!=='ready'||panel.open)return;
+ if(location.hash==='#january')showJanuary();
+ else if(/^#2027-01-(0[1-9]|[12][0-9]|3[01])$/.test(location.hash))dayIntro(bank.january[+location.hash.slice(-2)-1])
+}
+window.addEventListener('hashchange',readHash);
+function updateLaunch(){
+ refreshHub();
+ $('launchLinks').innerHTML='<button id="janLink"><b>JAN 2027</b>'+l('1月の名論文 31本','31 classic papers')+' →</button><button id="guestLink"></button><button id="privacy">'+l('データとプライバシー','Data & privacy')+'</button>';
+ $('janLink').onclick=showJanuary;
+ $('guestLink').textContent=profile.nick+' · '+profile.lab+' Lab';
+ $('guestLink').onclick=career;$('privacy').onclick=privacyView
+}
+function privacyView(){
+ display('privacy',l('データとプライバシー','Data & privacy'),l(
+ '<h3>端末に保存するもの</h3><p>登録は不要です。進み具合を引き継ぐため、自動生成名、架空の研究室、設定、得点、復習用の問題番号とミス位置をこのブラウザに保存します。消去するかサイトデータを削除するまで残ります。個人名やメールは求めません。下の「研究者の歩み」から消去できます。</p><h3>通信</h3><p>ゲームは打鍵内容や成績を送信しません。読み上げには端末内の英語音声を使います。広告、アクセス解析、オンライン順位の機能はありません。GitHub Pages は配信時にセキュリティのため IP アドレスを記録します。外部リンクを開くとリンク先の方針が適用されます。</p>',
+ '<h3>Local progress</h3><p>No registration. This browser keeps your generated name, fictional lab, preferences, scores, prompt IDs and mistake positions for review until you clear the records or site data. No email or real name is needed. Erase progress under Research career.</p><h3>Network</h3><p>The game does not transmit keystrokes or scores. Reading uses a local English voice. There are no ads, analytics or online rankings. GitHub Pages logs visitor IP addresses for security. External sites have their own privacy policies.</p>')+
+ '<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a><p>'+storageNote()+'</p><button id="viewCareer" class="secondary">'+l('研究者の歩み','Research career')+'</button>');
+ $('viewCareer').onclick=career
+}
+// The backup contains no credentials or raw keyboard input. Validate every field on import.
+function backupButtons(){
+ if(state!=='ready')return;
+ const block=document.createElement('div');block.className='row';
+ block.innerHTML='<button id="export" class="secondary">'+l('記録を書き出す','Export progress')+'</button><button id="import" class="secondary">'+l('記録を読み込む','Import progress')+'</button><input hidden id="localFile" type="file" accept=".json,application/json">';
+ $('purge').before(block);
+ $('export').onclick=()=>{
+  const {saved,...data}=profile;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({type:'typelab5',data})],{type:'application/json'}));
+  a.download='typelab-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ };
+ $('import').onclick=()=>$('localFile').click();
+ $('localFile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+   const ok=cond=>{if(!cond)throw Error('Invalid progress')};
+   ok(file.size<2e6);
+   const {type,data:d}=JSON.parse(await file.text());
+   ok(type==='typelab5');
+   const num=(n,m=1e10)=>{ok(Number.isSafeInteger(n)&&n>=0&&n<=m);return n};
+   const out={saved:null};
+   for(const [k,max] of Object.entries({kit:2,volume:100,pack:4,avatar:7,theme:3,mode:2,level:4,hint:3,accepted:1e8,prizes:1e8,xp:1e10}))out[k]=num(d[k],max);
+   for(const k of ['arcade','en','sound','slayer','critical'])out[k]=d[k]===true;
+   ok(/^[a-zA-Z]{4,22}[0-9]{3}$/.test(d.nick)&&labs.includes(d.lab)&&['Off','Standard','Retro','Slow'].includes(d.voice));
+   out.lab=d.lab;out.nick=String(d.nick);out.voice=d.voice;
+   ok(Array.isArray(d.byMode)&&d.byMode.length===3);out.byMode=d.byMode.map(x=>num(x));
+   for(let k of ['daily','practice']){
+    out[k]={};for(const [date,v] of Object.entries(d[k])){
+     ok(/^\d{4}-\d\d-\d\d$/.test(date));out[k][date]={ms:num(v.ms),miss:num(v.miss)}
+    }
+   }
+   out.bests={};for(const [key,val] of Object.entries(d.bests)){
+    ok(/^[0-4]-[0-2]-[0-4]$/.test(key));out.bests[key]=num(val)
+   }
+   out.seen={};for(const [key,r] of Object.entries(d.seen)){
+    ok(key===num(r.mode,2)+':'+num(r.id,lessons.length)&&r.id>0&&Array.isArray(r.wrong)&&r.wrong.length<=512);
+    out.seen[key]={id:r.id,mode:r.mode,done:r.done===true,wrong:r.wrong.map(x=>num(x,512))}
+   }
+   if(confirm(l('今の記録をファイルの内容で置き換えますか？ 前回の結果画面は引き継ぎません。','Replace local progress? The last report is excluded.'))){
+    localStorage.setItem(storeKey,JSON.stringify(out));location.reload()
+   }
+  }catch{alert(l('記録を復元できません。ファイルとブラウザの保存設定を確認してください。','Could not restore progress. Check the file and storage settings.'))}
+ }
+}
+function stopVoice(){try{window.speechSynthesis?.cancel()}catch{}}
+function localEnglish(){
+ try{return window.speechSynthesis.getVoices().filter(v=>v.localService&&/^en(-|_|$)/i.test(v.lang)).sort((a,b)=>Number(b.lang==='en-US')-Number(a.lang==='en-US'))[0]}catch{return null}
+}
+function readTerm(word){
+ stopVoice();
+ if(profile.voice==='Off')return;
+ const voice=localEnglish();
+ if(!voice)return;
+ try{
+  const u=new SpeechSynthesisUtterance(word);
+  u.voice=voice;u.lang=voice.lang;u.volume=profile.volume/100;
+  u.rate=profile.voice==='Slow'?.68:profile.voice==='Retro'?.86:1;
+  u.pitch=profile.voice==='Retro'?.58:1;
+  speechSynthesis.speak(u)
+ }catch{}
+}
+function voicePanel(){
+ const v=document.createElement('div');v.className='voice';
+ v.innerHTML='<h3>'+l('物理用語の読み上げ','Read terms aloud')+'</h3><div>'+['Standard','Retro','Slow','Off'].map(x=>'<button data-voice="'+x+'">'+x+'</button>').join('')+'</div><p class="fine" id="voiceInfo" aria-live="polite"></p>';
+ content.querySelector('.vol').before(v);
+ const sync=()=>{
+  if(!$('voiceInfo'))return;
+  v.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.voice===profile.voice));
+  $('voiceInfo').textContent=localEnglish()?l('端末の英語音声で試聴。Retro は低い声のロボ助手風、Slow はゆっくり。','Preview a local voice. Retro lowers the pitch. Slow reduces the speed.'):l('端末内の英語音声が見つかりません。英語音声を追加するか、別のブラウザでお試しください。','No local English voice found. Install an English voice or try another browser.')
+ };
+ v.querySelectorAll('button').forEach(b=>b.onclick=()=>{stopSample();profile.voice=b.dataset.voice;save();sync();readTerm('quantum field')});
+ sync();if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=sync
+}
+
+// Curated dates are the dates of v1 on arXiv in UTC. The English prompts here are original.
+const dated={
+ '12-29':{year:2024,id:'2412.20546',author:'C. Meng, X. Yang, T. Lan, Z. Gu',title:'Non-invertible SPTs: an on-site realization of (1+1)d anomaly-free fusion category symmetry',
+ text:['non-invertible symmetry','in the presence of','We study spin chains in the presence of a non-invertible symmetry.'],
+ ja:['非可逆対称性','〜があるときに','非可逆対称性のあるスピン鎖を調べる。'],
+ en:['A symmetry without an inverse.','When something is present.','We look at a spin chain with this symmetry.']},
+ '12-30':{year:2024,id:'2412.20905',author:'Roman Geiko',title:'Parametrized topological phases in 1d and T-duality',
+ text:['parameter space','as a function of','The ground state changes as a function of the coupling.'],
+ ja:['パラメータ空間','〜の関数として','基底状態は結合定数に応じて変化する。'],
+ en:['The set of possible parameter values.','How one quantity depends on another.','Changing the coupling changes the ground state.']},
+ '11-27':{year:1997,id:'hep-th/9711200',author:'Juan Maldacena',title:'The Large N Limit of Superconformal Field Theories and Supergravity',
+ text:['gauge theory','is dual to','The gauge theory is dual to a theory of gravity.'],
+ ja:['ゲージ理論','〜と双対である','そのゲージ理論はある重力理論と双対である。'],
+ en:['A theory with gauge symmetry.','Gives a different description of the same physics.','The two theories describe the same physics.']}
+};
+let daily=null,watch=0;
+function pickDay(now=new Date()){
+ const date=now.toISOString().slice(0,10),key=date.slice(5),stamp=dated[key];
+ if(date.startsWith('2027-01-'))return bank.january[+date.slice(-2)-1];
+ if(stamp&&Number(date.slice(0,4))>stamp.year){
+  return {...stamp,date,age:Number(date.slice(0,4))-stamp.year,href:'https://arxiv.org/abs/'+stamp.id}
+ }
+ const row=papers[Math.floor(now.getTime()/86400000)%papers.length],d=row.paper;
+ return {date,author:d.name,title:d.title,href:'https://doi.org/'+d.doi,guide:row.id,evidence:d.evidence,
+ text:modes.map(m=>row[m].text),ja:modes.map(m=>row[m].ja),en:modes.map(m=>row[m].en)}
+}
+function dateInfo(q){
+ if(q.topic)return januaryHeader(q);
+ return '<div class="refLine">'+q.date+' UTC　·　'+(q.age?l(q.age+'年前の今日、arXivに初投稿',q.age+' years ago on arXiv'):l('今日の選書','Daily selection'))+'</div><h3 class="dTitle">'+escapeHTML(q.title)+'</h3><p class="authors">'+escapeHTML(q.author)+'　<a href="'+q.href+'" target="_blank" rel="noreferrer noopener">'+(q.age?'arXiv':'DOI')+' ↗</a></p>'
+}
+function sourceInfo(q){
+ if(!q.evidence)return l('問題文は論文を題材にしたTypeLabの自作例です。','Original TypeLab prompts inspired by the paper.');
+ const paper=lessons[q.guide-1].paper;
+ return '<a target="_blank" rel="noopener noreferrer" href="'+q.evidence+'">'+paper.journal+'</a> · <a target="_blank" rel="noopener noreferrer" href="'+paper.licenseUrl+'">CC BY 3.0</a> · '+l('要旨から原文を抜粋。訳と解説を追加。','Excerpt from the abstract, unchanged. Translation and notes added.')
+}
+function dayIntro(q=pickDay()){
+ clearInterval(watch);daily=null;
+ const best=logFor(q)[q.date];
+ display('day', 'Daily Paper',dateInfo(q)+'<div class="dayBox"><div class="refLine">'+l('物理用語　→　論文表現　→　英文','TERM  →  PHRASE  →  SENTENCE')+'</div><p>'+l('全3問。開始ボタンを押すと計時を始めます。間違えた文字はそのまま打ち直せます。時間延長はありません。','Three prompts. The clock starts when you press Start. Retype a missed letter. No time bonuses.')+'</p><b>'+(isPreview(q)?l('練習ベスト　','Practice best　'):l('この端末のベスト　','Local best　'))+(best?(best.ms/1000).toFixed(2)+' s':'—')+'</b></div><div class="row"><button id="runDay" class="gold">'+l('3問に挑戦','Start')+'</button><button class="secondary" id="seeRanks">'+l('記録','Records')+'</button></div><small class="source">'+sourceInfo(q)+'</small>');
+ $('runDay').onclick=()=>runDay(q);$('seeRanks').onclick=rankings;monthButton()
+}
+function runDay(q){
+ unlock();clearInterval(watch);
+ display('daily','Daily Paper','<div class="dStats"><b id="dStep"></b><span id="dMiss"></span><b id="dTime">0.00 s</b></div><div class="dInput"><div id="dTarget" lang="en"></div><p id="dHint"></p><input id="dKey" type="text" aria-label="Type in English" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" inputmode="text"></div><p class="fine">'+l('英数入力で、空白と大文字もそのまま打ちます。× で中止。','Type spaces and capitals exactly as shown. Close to quit.')+'</p>');
+ daily={q,log:logFor(q),step:0,idx:0,miss:0,start:performance.now()};
+ const input=$('dKey');
+ function paint(){
+  const {q,step,idx,miss}=daily,t=q.text[step];
+  $('dStep').textContent=(step+1)+' / 3 · '+l(['用語','表現','英文'][step],['Term','Phrase','Sentence'][step]);
+  $('dMiss').textContent='MISS '+miss;
+  $('dTarget').innerHTML='<span>'+escapeHTML(t.slice(0,idx))+'</span><u>'+escapeHTML(t[idx])+'</u>'+escapeHTML(t.slice(idx+1));
+  $('dHint').textContent=[q.ja[step],q.en[step],q.ja[step]+'  /  '+q.en[step],''][profile.hint]
+ }
+ function type(ch){
+  if(!daily)return;
+  const d=daily,goal=q.text[d.step];
+  if(ch===goal[d.idx]){
+   fx(ch===' '?' ':'tap');d.idx++;
+   if(d.idx===goal.length){d.step++;d.idx=0;fx(d.step===3?'combo':'ok')}
+   if(d.step===3){doneDay();return}
+  }else{d.miss++;fx('bad')}
+  paint()
+ }
+ input.onkeydown=e=>{
+  if(e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.keyCode===229)return;
+  if(e.key.length===1){e.preventDefault();if(!e.repeat)type(e.key)}
+ };
+ input.onpaste=e=>e.preventDefault();
+ input.oninput=e=>{
+  if(e.isComposing)return;
+  const t=input.value;input.value='';
+  if(e.inputType==='insertFromPaste'||e.inputType==='insertReplacementText')return;
+  for(let c of t)type(c)
+ };
+ input.parentElement.onclick=()=>input.focus();
+ paint();input.focus();daily.start=performance.now();readTerm(q.text[0]);
+ watch=setInterval(()=>{if(daily&&$('dTime'))$('dTime').textContent=((performance.now()-daily.start)/1000).toFixed(2)+' s'},47)
+}
+function doneDay(){
+ const {q,start,miss,log}=daily,ms=Math.max(1,Math.round(performance.now()-start)),old=log[q.date];
+ clearInterval(watch);daily=null;
+ const better=!old||ms<old.ms||(ms===old.ms&&miss<old.miss);
+ if(better){log[q.date]={ms,miss};save()}
+ display('dayResult',l('3問クリア！','Paper complete'),'<div class="summary"><div><b>'+(ms/1000).toFixed(2)+'</b>SEC</div><div><b>'+miss+'</b>MISS</div><div><b>'+(log[q.date].ms/1000).toFixed(2)+'</b>BEST</div></div><p>'+(persist?l(better?'この端末のベストを更新！':'この端末にベストを保存済み。',better?'New local best!':'Saved on this device.'):storageNote())+'</p><div class="row"><button class="gold" id="dayAgain">'+l('再挑戦','Retry')+'</button><button class="secondary" id="dayList">'+l('記録','Records')+'</button></div><div class="sample"><small>'+l('今日の表現','TODAY’S PHRASE')+'</small><div>'+escapeHTML(q.text[1])+'</div><p>'+escapeHTML(q.ja[1])+'</p><p>'+escapeHTML(q.text[2])+'</p><p>'+escapeHTML(q.ja[2])+'</p></div>'+dateInfo(q)+'<small class="source">'+sourceInfo(q)+'</small>');
+ $('dayAgain').onclick=()=>runDay(q);$('dayList').onclick=rankings;if(q.topic)monthButton()
+}
+
+// A short, original introduction. Equations are rendered as separate, non-input nodes.
+const introLines=[
+ {chunks:['We consider a chain of ',{math:'L '},'spins.'],ja:'L個のスピンからなる鎖を考える。'},
+ {chunks:['The Hamiltonian is given by ',{math:'H = J ∑ᵢ Sᵢ · Sᵢ₊₁'},'.'],ja:'ハミルトニアンは上の式で与えられる。'},
+ {chunks:['For ',{math:'J > 0'},', the interaction is antiferromagnetic.'],ja:'J が正のとき、相互作用は反強磁性的である。'}
+];
+function runIntro(){
+ unlock();
+ const q=selectedPaper;
+ let k=0,miss=0;
+ const flat=introLines.map(t=>t.chunks.filter(c=>typeof c==='string').join('')).join('');
+ display('intro','Introduction','<div class="refLine">'+l('スピン鎖　/　自作の導入例','SPIN CHAINS　/　ORIGINAL TEXT')+'</div><p class="fine">'+l('黄色の文字を打ちます。紫色の数式は自動で通過します。␣ はスペースです。','Type the yellow character. Violet formulas are skipped. ␣ means space.')+'</p><div class="dInput"><div id="iLines" lang="en"></div><input id="iKey" aria-label="Type English text" type="text" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" inputmode="text"></div><p id="iNote"></p><div class="row"><button id="iAgain" class="gold" hidden>'+l('もう一度','Again')+'</button><button class="secondary" id="iExit">'+l('解説に戻る','Back to guide')+'</button></div>');
+ const input=$('iKey');
+ function paint(){
+  let index=0,stage=0;
+  $('iLines').innerHTML=introLines.map((line,n)=>{
+   const s=line.chunks.map(part=>{
+    if(typeof part!=='string')return '<em>'+escapeHTML(part.math)+'</em>';
+    const a=index;index+=part.length;
+    if(index<=k)return '<span>'+escapeHTML(part)+'</span>';
+    if(a>k)return escapeHTML(part);
+    stage=n;
+    return '<span>'+escapeHTML(part.slice(0,k-a))+'</span><u>'+(part[k-a]===' '?'␣':escapeHTML(part[k-a]))+'</u>'+escapeHTML(part.slice(k-a+1))
+   }).join('');
+   return '<div>'+s+'</div>'
+  }).join('');
+  $('iNote').textContent=(k===flat.length?l('読了！','Complete!'):l(introLines[stage].ja,'Sentence '+(stage+1)+' / 3'))+'　·　'+k+' / '+flat.length+'　·　MISS '+miss;
+  if(k===flat.length){fx('ok');input.blur();$('iAgain').hidden=false}
+ }
+ function type(c){if(k>=flat.length)return;if(c===flat[k]){fx(c===' '?' ':'tap');k++}else{miss++;fx('bad')}paint()}
+ input.onkeydown=e=>{if(!e.isComposing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.length===1&&e.keyCode!==229){e.preventDefault();if(!e.repeat)type(e.key)}};
+ input.onpaste=e=>e.preventDefault();
+ input.oninput=e=>{if(e.isComposing)return;const t=input.value;input.value='';if(!['insertFromPaste','insertReplacementText'].includes(e.inputType))for(const c of t)type(c)};
+ input.parentElement.onclick=()=>{if(k<flat.length)input.focus()};
+ $('iExit').onclick=()=>openGuide(q);$('iAgain').onclick=runIntro;
+ paint();input.focus()
+}
+
+prefs();reset();readHash()
+
+</script>
+</body></html>
