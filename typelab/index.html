@@ -7,7 +7,7 @@
 <meta name="description" content="TypeLab · 名論文で物理英語を練習するタイピングゲーム。Practice physics terms and expressions from classic papers.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
-<title>TypeLab · v9 Preview</title>
+<title>TypeLab · Physics Typing v9.1</title>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--yellow:#ffda76;--mint:#90f3d0;--bg:#14162b;--edge:#343856;--p:2px;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--board:clamp(268px,41.5vh,505px)}
 [hidden]{display:none!important}
@@ -672,6 +672,18 @@ footer .selects select{width:100%}
 #studyLink[hidden],#sHint[hidden],#sMore[hidden]{display:none}
 #sWord{letter-spacing:.02em}
 @media(min-width:370px) and (max-width:520px){.studyRun.row button{padding:10px 8px;font-size:13px}.studyRun.row{gap:7px}}
+.gList{margin:13px 0;border-top:1px dashed #647191;padding-top:12px}
+.gList summary{color:#a7ede2;font-weight:bold;cursor:pointer}
+.gList button{display:flex;width:100%;justify-content:space-between;margin:5px 0;padding:10px 12px;background:#2c3651;color:#fff2c9;font:15px var(--mono)}
+.gList button span,#gSave{color:#9be4ce}
+.gReady{margin:9px 0;color:#a8f3d5;font-size:14px}
+#gLanes{padding-top:8px;font:12px/1.4 var(--mono)}
+#gLanes div{display:grid;grid-template-columns:46px 1fr 74px;align-items:center;gap:5px;color:#9ff0d0}
+#gLanes div+div{color:#e2c0ff}
+#gLanes small{text-align:right;font-size:12px}
+#gLanes i{height:6px;background:#3c4563}
+#gLanes b{display:block;height:100%;background:currentColor;width:0}
+#gAgain{color:#a4f3d5}
 </style>
 </head>
 <body>
@@ -1370,9 +1382,9 @@ const randomItem=items=>items[Math.floor(Math.random()*items.length)];
 const labs=['Aurora','Quasar','Photon','Orbit','Neutrino','Pulsar'];
 const guestName=()=>randomItem(['Blue','Swift','Cosmic','Silver','Polar'])+randomItem(['Turtle','Cat','Otter','Crane','Fox'])+(100+Math.floor(Math.random()*900));
 const newEpoch=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
-function freshProfile(){return {storageEpoch:newEpoch(),nick:guestName(),lab:randomItem(labs),voice:'Off',practice:{},kit:0,volume:45,arcade:false,byMode:[0,0,0],daily:{},accepted:0,prizes:0,pack:0,avatar:0,theme:0,en:!navigator.language.startsWith('ja'),xp:0,mode:1,level:0,hint:navigator.language.startsWith('ja')?0:1,sound:false,bests:{},seen:{},study:{},saved:null}}
+function freshProfile(){return {storageEpoch:newEpoch(),nick:guestName(),lab:randomItem(labs),voice:'Off',practice:{},kit:0,volume:45,arcade:false,byMode:[0,0,0],daily:{},accepted:0,prizes:0,pack:0,avatar:0,theme:0,en:!navigator.language.startsWith('ja'),xp:0,mode:1,level:0,hint:navigator.language.startsWith('ja')?0:1,sound:false,bests:{},seen:{},ghosts:{},study:{},saved:null}}
 let profile=freshProfile(),persist=true,storageProblem='',expectedRaw=null,legacyRaw=null,migrating=false,writeChain=Promise.resolve(),pendingWrites=0,dirtyUnsaved=false,booting=true,intentionalLeave=false;
-let recovery={rounds:[],seen:[],study:[],daily:[],activity:{}};
+let recovery={rounds:[],seen:[],study:[],ghosts:[],daily:[],activity:{}};
 const plainMap=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const uint=(x,max=1e10)=>Number.isSafeInteger(x)&&x>=0&&x<=max;
 function validRecord(r){
@@ -1401,7 +1413,7 @@ function loadStored(d){
  map('bests',(k,v)=>(legacy?/^[0-4]-[0-2]-[0-4]$/:/^[0-6]-[0-2]-[0-4]$/).test(k)&&uint(v));
  map('previousBests',(k,v)=>/^[14]-[0-2]-[0-4]$/.test(k)&&uint(v));
  map('activity',(k,v)=>validDay(k)&&(v===1||v===2));
- map('study',validStudy);
+ map('study',validStudy);map('ghosts',validGhost);if(Object.keys(profile.ghosts).length>24)damaged=true;
  map('seen',(k,r)=>validRecord(r)&&k===r.mode+':'+r.id);
  if(has('saved')&&d.saved!==null){
   const r=d.saved,good=plainMap(r)&&[r.plus,r.points,r.acc,r.done,r.best,r.xp,r.hi].every(x=>uint(x))&&uint(r.mode,2)&&uint(r.level,4)&&uint(r.pack,legacy?4:6)&&Array.isArray(r.records)&&r.records.every(validRecord)&&(r.exerciseQueue===undefined||r.exerciseQueue===null||Array.isArray(r.exerciseQueue)&&r.exerciseQueue.length<=512&&r.exerciseQueue.every(id=>uint(id,lessons.length)&&id>0&&!!lessons[id-1]?.[modes[r.mode]]))&&['accepted','prize','up','arcade','exercise'].every(k=>typeof r[k]==='boolean');
@@ -1422,7 +1434,7 @@ function storageMessage(){
  return profile.en?'Storage unavailable. Play is temporary.':'保存機能を利用できません。このタブ内の仮の記録です。'
 }
 function discardOldEpoch(){
- recovery={rounds:[],seen:[],study:[],daily:[],activity:{}};dirtyUnsaved=false;intentionalLeave=true;persist=false;storageProblem='replaced';
+ recovery={rounds:[],seen:[],study:[],ghosts:[],daily:[],activity:{}};dirtyUnsaved=false;intentionalLeave=true;persist=false;storageProblem='replaced';
  // Keep the old DOM alive until navigation commits: canvas/UI intervals still reference it.
  // Block all interaction and cover old data immediately, without exposing it or allowing writes.
  try{stopRace();clearInterval(watch);daily=null;stopVoice();stopSample()}catch{}
@@ -1442,13 +1454,14 @@ function epochCurrent(){
  catch{return expectedRaw===null&&storageProblem==='blocked'}
  return true
 }
-function recoveryExists(){return recovery.study.length||recovery.rounds.length||recovery.seen.length||recovery.daily.length||Object.keys(recovery.activity).length}
+function recoveryExists(){return recovery.ghosts.length||recovery.study.length||recovery.rounds.length||recovery.seen.length||recovery.daily.length||Object.keys(recovery.activity).length}
 function recover(kind,v){
  if(intentionalLeave)return;
  const rec=r=>({id:r.id,mode:r.mode,done:r.done,wrong:[...r.wrong]});
  if(kind==='rounds'){
   const x=Object.fromEntries(['mode','pack','level','points','acc','done','best','plus','accepted','prize','arcade','exercise','xp'].map(k=>[k,v[k]]));x.records=v.records.map(rec);recovery.rounds.push(x)
  }else if(kind==='seen')recovery.seen.push(rec(v));
+ else if(kind==='ghost')recovery.ghosts.push(v);
  else if(kind==='study')recovery.study.push(v);
  else if(kind==='daily')recovery.daily.push({date:v.date,preview:v.preview,ms:v.ms,miss:v.miss});
  else if(kind==='activity')recovery.activity[v.day]=Math.max(recovery.activity[v.day]||0,v.value);
@@ -2111,6 +2124,7 @@ function rankings(){
   }).join('');
   content.insertAdjacentHTML('beforeend','<h3>'+l('旧問題集の記録','Earlier sets')+'</h3>'+past)
  }
+ content.insertAdjacentHTML('beforeend',ghostMenu());selectGhost();
  $('goDaily').onclick=()=>dayIntro();$('careerLink').onclick=career
 }
 $('daily').onclick=()=>dayIntro();
@@ -2232,8 +2246,8 @@ function updateLaunch(){
 }
 function privacyView(){
  display('privacy',l('データとプライバシー','Data & privacy'),l(
- '<h3>端末に保存するもの</h3><p>登録は不要です。進み具合を引き継ぐため、自動生成名、架空の研究室、訪問日と学習日、設定、得点、復習用の問題番号、ミス位置、達成内容、復習予定日と更新日時をこのブラウザに保存します。消去するかサイトデータを削除するまで残ります。個人名やメールは求めません。下の「研究者の歩み」から消去できます。</p><h3>通信</h3><p>ゲームは打鍵内容や成績を送信しません。読み上げには端末内の英語音声を使います。広告、アクセス解析、オンライン順位の機能はありません。GitHub Pages は配信時にセキュリティのため IP アドレスを記録します。外部リンクを開くとリンク先の方針が適用されます。</p>',
- '<h3>Local progress</h3><p>No registration. This browser keeps your generated name, fictional lab, dates of visits and practice, preferences, scores, prompt IDs, mistakes, learning milestones, review dates and update times for review until you clear the records or site data. No email or real name is needed. Erase progress under Research career.</p><h3>Network</h3><p>The game does not transmit keystrokes or scores. Reading uses a local English voice. There are no ads, analytics or online rankings. GitHub Pages logs visitor IP addresses for security. External sites have their own privacy policies.</p>')+
+ '<h3>端末に保存するもの</h3><p>登録は不要です。進み具合を引き継ぐため、自動生成名、架空の研究室、訪問日と学習日、設定、得点、復習用の問題番号、ミス位置、達成内容、復習予定日、更新日時、かるたの自己ベスト最大24組の問題番号と正答の経過時間をこのブラウザに保存します。消去するかサイトデータを削除するまで残ります。個人名やメールは求めません。下の「研究者の歩み」から消去できます。</p><h3>通信</h3><p>ゲームは打鍵内容や成績を送信しません。読み上げには端末内の英語音声を使います。広告、アクセス解析、オンライン順位の機能はありません。GitHub Pages は配信時にセキュリティのため IP アドレスを記録します。外部リンクを開くとリンク先の方針が適用されます。</p>',
+ '<h3>Local progress</h3><p>No registration. This browser keeps your generated name, fictional lab, dates of visits and practice, preferences, scores, prompt IDs, mistakes, learning milestones, review dates, update times, and question IDs and progress times for up to 24 Karuta bests for review until you clear the records or site data. No email or real name is needed. Erase progress under Research career.</p><h3>Network</h3><p>The game does not transmit keystrokes or scores. Reading uses a local English voice. There are no ads, analytics or online rankings. GitHub Pages logs visitor IP addresses for security. External sites have their own privacy policies.</p>')+
  '<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a><p>'+storageNote()+'</p><button id="viewCareer" class="secondary">'+l('研究者の歩み','Research career')+'</button>');
  $('viewCareer').onclick=career
 }
@@ -2277,6 +2291,8 @@ function backupButtons(){
     }
    }
    migrateProfile(out);
+   out.ghosts={};
+   if(d.ghosts!==undefined){ok(plainMap(d.ghosts)&&Object.keys(d.ghosts).length<=24);for(const [id,g] of Object.entries(d.ghosts)){ok(validGhost(id,g));out.ghosts[id]=g}}
    out.study={};
    if(d.study!==undefined){ok(plainMap(d.study));for(const [id,r] of Object.entries(d.study)){ok(validStudy(id,r));out.study[id]=r}}
    ok(plainMap(d.seen));out.seen={};for(const [key,r] of Object.entries(d.seen)){
@@ -2682,7 +2698,7 @@ function showLogbook(month=localDay().slice(0,7)){
  if($('lbPlay'))$('lbPlay').onclick=()=>dayIntro()
 }
 
-// A round code describes the question set only. Results never leave this tab.
+// Shared codes only identify questions. Solo ghosts are saved in the local profile.
 let match=null,raceTimer=null;
 function stopRace(){clearInterval(raceTimer);raceTimer=null}
 // Do not consume the question generator's seed when replacing a distractor.
@@ -2749,11 +2765,17 @@ function raceLobby(code,renew=false){
  const head='<div class="raceIntro">'+icon+'<div><small>TYPELAB &nbsp; / &nbsp; KARUTA</small><b>'+l('意味を読んで、札を打とう。','Read the clue. Type the card.')+'</b></div></div>';
  const how=l('例文の空欄に合う札を、先頭から最後まで打ちます。最初の1文字で札を選択。違う札を選ぶと2秒加算。途中のミスはそのまま打ち直そう。','Type the card that fills the blank. The first letter selects a card. A wrong card adds 2 seconds. Retype other slips without deleting.');
  const mode=l('1人で練習、または1台で最大8人まで交代。5問の合計タイムを比べます。','Play solo or take turns on one device with up to 8 players. Lowest time over five cards wins.');
+ const best=ghostFor(match);
+ const pace=best?l('前回ベストに挑戦　','Race your best　')+raceSec(best.steps.at(-1)):l('1人目が完走すると、次回は自分のベストと競えます。','Finish as P1 to race your best next time.');
  const group=!match.players.length?'<label class="sGroup">'+l('遊び方','Mode')+'<select id="raceGroup"><option value="0">'+l('練習・交代自由','Practice / pass and play')+'</option>'+[2,3,4,5,6,7,8].map(n=>'<option value="'+n+'">'+l(n+'人で対戦',n+' player match')+'</option>').join('')+'</select></label><p class="sFine">'+l('対戦では全員が終わるまで順位と解答を隠します。学習記録に残るのは練習の1人目だけです。','Matches hide results until everyone finishes. Only the first practice player updates this notebook.')+'</p>':'';
- display('karuta',raceName(),head+'<p>'+how+'</p><p>'+mode+'</p>'+group+raceScores()+
+ display('karuta',raceName(),head+'<p>'+how+'</p><p>'+mode+'</p>'+group+raceScores()+(!match.players.length?'<div class="gReady" id="gInfo">'+pace+'</div>':'')+
   '<div class="row">'+(!full?'<button class="gold" id="raceStart">P'+(match.players.length+1)+l('　スタート','　Start')+'</button>':'')+
   '<button class="secondary" id="shuffleRace">'+l('別の5問','New set')+'</button></div>'+
-  '<div class="raceShare"><span>SET · '+sixCode(match.code)+'</span><button id="raceCopy">'+l('同じ5問のリンクをコピー','Copy set link')+'</button></div><p id="copyStatus" class="raceFine" role="status">'+l('リンクには問題番号だけを含みます。別の端末とは順位を共有しません。記録は別の5問を選ぶか再読み込みすると消えます。','Only the set number is shared. Scores stay in this tab until you reload or choose a new set.')+'</p>');
+  '<div class="raceShare"><span>SET · '+sixCode(match.code)+'</span><button id="raceCopy">'+l('同じ5問のリンクをコピー','Copy set link')+'</button></div><p id="copyStatus" class="raceFine" role="status">'+l('リンクには問題番号だけを含みます。別の端末とは順位を共有しません。交代プレイの順位は新しい5問か再読み込みで消えます。','Only the set number is shared. Pass-and-play standings stay in this tab until you reload or choose a new set.')+'</p>');
+ if(!match.players.length){
+  content.insertAdjacentHTML('beforeend',ghostMenu());selectGhost();
+  $('raceGroup').onchange=()=>{$('gInfo').hidden=!!+$('raceGroup').value}
+ }
  if(!full)$('raceStart').onclick=()=>{if($('raceGroup'))match.limit=+$('raceGroup').value;startRace()};
  $('shuffleRace').onclick=()=>{
   if(match.players.length&&!confirm(l('結果を消して、別の5問にしますか？','Clear these times and play a new set?')))return;
@@ -2781,10 +2803,11 @@ function startRace(){
  if(match.players.length>=(match.limit||8))return;
  stopRace();unlock();
  const round=match.round;
+ const solo=!match.limit&&!match.players.length,ghost=solo?ghostFor(match):null,steps=[];
  let step=0,pos=0,bad=0,locked=false,miss=[];const missed=new Set();
  const starts=performance.now()+3000;
  display('karuta',raceName()+'　P'+(match.players.length+1),
-  '<div id="raceGame"><div class="raceTop"><b id="raceStep">0 / 5</b><span id="racePenalty"></span><span id="raceTime">0.00 s</span></div><div id="raceTrack"></div>'+
+  '<div id="raceGame"><div class="raceTop"><b id="raceStep">0 / 5</b><span id="racePenalty"></span><span id="raceTime">0.00 s</span></div><div id="raceTrack"></div>'+ghostLanes(ghost)+
   '<div id="raceMat"><div id="clueBox"><div id="raceClue"></div><div id="raceLine" lang="en"></div></div><div id="raceCards"></div><div id="raceTip" role="status"></div></div>'+
   '<div id="raceCountdown" aria-live="polite"></div><input aria-label="'+l('英語を入力','Type a phrase')+'" id="raceKey" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text"></div>');
  const input=$('raceKey');
@@ -2793,9 +2816,10 @@ function startRace(){
  const message=()=>l('正しい札の先頭から打とう','Type the matching card');
  function ask(){
   if(step===round.length){
-   const elapsed=Math.round((performance.now()-starts)/10)*10;
+   const elapsed=Math.max(10,Math.round((performance.now()-starts)/10)*10);
    stopRace();input.blur();
    match.players.push({number:match.players.length+1,bad,missed:[...missed],ms:elapsed+bad*2000});
+   if(solo){const p=match.players.at(-1);steps[steps.length-1]=p.ms;recordGhost(match,p,steps,ghost)}
    endRace();return
   }
   pos=0;locked=false;miss=[];
@@ -2827,7 +2851,7 @@ function startRace(){
    $('raceTip').textContent=!locked?message():l('次は ','Next: ')+(word[pos]===' '?'SPACE':word[pos]);
    fx('bad');return
   }
-  pos++;
+  pos++;if(solo)steps.push(Math.max(0,Math.round((performance.now()-starts)/10)*10)+bad*2000);
   if(pos===word.length){
    if(!match.limit&&!match.players.length)notePractice(target,1,!missed.has(step),miss);
    fx('ok');step++;ask();return
@@ -2848,7 +2872,7 @@ function startRace(){
   const delta=performance.now()-starts;
   if(delta<0){$('raceCountdown').textContent=Math.ceil(-delta/1000);return}
   if($('raceCountdown')){$('raceCountdown').remove();input.value='';ask()}
-  $('raceTime').textContent=raceSec(delta+bad*2000)
+  $('raceTime').textContent=raceSec(delta+bad*2000);racePace(ghost,steps.length,delta+bad*2000)
  }
  raceTimer=setInterval(tick,40);focus();tick()
 }
@@ -2861,6 +2885,7 @@ function endRace(){
  const summary='<div class="raceResult"><b>'+raceSec(last.ms)+'</b><span>'+raceSec(last.ms-last.bad*2000)+' + '+last.bad*2+' s</span></div>';
  const list=match.round.map(({target:d})=>'<article><strong>'+escapeHTML(d.phrase.text)+'</strong><div>'+l(d.phrase.ja,d.phrase.en)+'</div><p>'+escapeHTML(d.sentence.text).replace(d.phrase.text,'<b>'+escapeHTML(d.phrase.text)+'</b>')+'</p>'+(!profile.en?'<div>'+d.sentence.ja+'</div>':'')+usageTip(d)+'</article>').join('');
  display('karuta',raceName()+'　P'+last.number,summary+raceScores()+
+  (!match.limit&&last.number===1?'<div class="gReady">'+(last.gap||'')+' <span id="gSave">'+(last.ghostStatus||'')+'</span></div><button class="secondary" id="gAgain">'+l('ゴーストと再戦','Race my ghost')+'</button>':'')+
   '<div class="row">'+(last.number<(match.limit||8)?'<button class="gold" id="raceNext">'+'P'+(last.number+1)+l('　スタート','　Start')+'</button>':'')+
   '<button class="secondary" id="raceBack">'+l('かるたに戻る','Set menu')+'</button></div>'+
   (!match.limit&&last.number===1?'<div class="row">'+(last.missed.length?'<button id="raceRetry" class="secondary">'+l('間違えた札を練習','Retry missed cards')+'</button>':'')+'<button id="raceWrite" class="secondary">'+l('この5問の英文を打つ','Type all five sentences')+'</button></div>':'')+
@@ -2869,6 +2894,7 @@ function endRace(){
   const rows=indexes.map(i=>{const d=match.round[i].target;return {...studyRow(d),e:d.sentence.text,m:d.sentence.ja,p:d.phrase.text,j:d.phrase.ja}});
   routedPanel=true;activeHash='#study';replaceFragment(activeHash);studyRound(rows,kind)
  }
+ if($('gAgain'))$('gAgain').onclick=()=>{match.players=[];startRace()};
  if($('raceRetry'))$('raceRetry').onclick=()=>practice(last.missed,'recall');
  if($('raceWrite'))$('raceWrite').onclick=()=>practice([0,1,2,3,4],'sentence');
  if($('raceNext'))$('raceNext').onclick=startRace;
@@ -2940,6 +2966,7 @@ function combineProgress(base,mine,latest){
   latest.study[id]={...(!a||r.updated>=a.updated?r:a)};
   for(const k of ['typed','meaning','recall','sentence'])latest.study[id][k]=!!(a?.[k]||r[k])
  }
+ for(const [id,g] of Object.entries(mine.ghosts))if(changed(g,base.ghosts[id]))retainGhost(latest.ghosts,id,g);
  if(changed(mine.saved,base.saved))latest.saved=mine.saved;
  return verifiedProfile(profileJSON(latest))
 }
@@ -3151,6 +3178,66 @@ document.addEventListener('pointerdown',e=>{
  const input=content.querySelector('#studyKey,#practiceKey,#raceKey,#dKey,#iKey');
  if(input){e.preventDefault();input.focus({preventScroll:true})}
 });
+
+// K1 fixes the five targets, their order and a two-second penalty per distinct wrong card.
+function ghostKey(code){return 'K1-'+String(code).padStart(6,'0')}
+function validGhost(k,g){
+ if(!/^K1-\d{6}$/.test(k)||!plainMap(g)||Object.keys(g).sort().join(',')!=='ids,steps,updated'||
+ !uint(g.updated,8640000000000000)||!Array.isArray(g.ids)||g.ids.length!==5||!g.ids.every(i=>uint(i,220)&&i>=57)||
+ !Array.isArray(g.steps)||g.steps.length>512||g.steps.length!==g.ids.reduce((s,i)=>s+lessons[i-1].phrase.text.length,0))return false;
+ return g.steps.every((ms,i)=>uint(ms,3600000)&&(!i||ms>=g.steps[i-1]))&&g.steps.at(-1)>0
+}
+function ghostFor(m){
+ const g=profile.ghosts[ghostKey(m.code)];
+ return g&&m.round.every(({target},i)=>target.id===g.ids[i])?g:null
+}
+function retainGhost(map,key,g){
+ if(!validGhost(key,g))return false;
+ if(map[key]&&map[key].steps.at(-1)<=g.steps.at(-1))return false;
+ map[key]=g;
+ const keys=Object.keys(map).sort((a,b)=>map[b].updated-map[a].updated);
+ for(const k of keys.slice(24))delete map[k];
+ return true
+}
+function recentGhosts(){
+ return Object.entries(profile.ghosts).sort((a,b)=>b[1].updated-a[1].updated)
+}
+function ghostMenu(){
+ const list=recentGhosts();if(!list.length)return '';
+ return '<details class="gList"><summary>'+l('ゴーストに挑戦','Race your ghost')+'　'+list.length+'</summary>'+list.map(([key,g])=>'<button data-gset="'+key.slice(3)+'"><b>SET '+key.slice(3)+'</b><span>'+raceSec(g.steps.at(-1))+'　›</span></button>').join('')+'</details>'
+}
+function selectGhost(){
+ content.querySelectorAll('[data-gset]').forEach(b=>b.onclick=()=>{
+  if(match?.players.length&&!confirm(l('今の交代プレイの結果を閉じますか？','Close the current standings?')))return;
+  const code=Number(b.dataset.gset);routedPanel=true;activeHash='#karuta-'+sixCode(code);replaceFragment(activeHash);
+  raceLobby(code,true)
+ })
+}
+function ghostLanes(g){
+ if(!g)return '';
+ return '<div id="gLanes"><div><span>'+l('自分','You')+'</span><i><b id="gYou"></b></i><small id="gGap"></small></div><div><span>Ghost</span><i><b id="gRival"></b></i><small>'+raceSec(g.steps.at(-1))+'</small></div></div>'
+}
+function racePace(g,n,ms){
+ if(!g||!$('gLanes'))return;
+ const count=g.steps.length;let i=0;
+ while(i<count&&g.steps[i]<=ms)i++;
+ $('gYou').style.width=(n*100/count)+'%';$('gRival').style.width=(i*100/count)+'%';
+ $('gGap').textContent=(n>i?'+':'')+(n-i)+l(' 字',' keys')
+}
+function recordGhost(m,p,steps,old){
+ const g={ids:m.round.map(x=>x.target.id),steps,updated:Date.now()};
+ const key=ghostKey(m.code);const diff=old?p.ms-old.steps.at(-1):null;
+ p.gap=diff===null?'':diff===0?l('自己ベストと同タイム','Personal best matched'):raceSec(Math.abs(diff))+(diff<0?l(' 短縮',' faster'):l(' 遅れ',' slower'));
+ p.ghostBest=retainGhost(profile.ghosts,key,g);
+ if(p.ghostBest){
+  p.ghostStatus=l('保存中…','Saving…');
+  save().then(ok=>{
+   if(!ok)recover('ghost',{key,...g});
+   p.ghostStatus=ok?l('ゴースト保存済み','Ghost saved'):l('このタブのみ','This tab only');
+   if(m===match&&m.players.at(-1)===p&&$('gSave'))$('gSave').textContent=p.ghostStatus
+  })
+ }
+}
 
 initLogbook();prefs();reset();readHash()
 
