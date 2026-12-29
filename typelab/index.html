@@ -7,7 +7,7 @@
 <meta name="description" content="TypeLab · 名論文で物理英語を練習するタイピングゲーム。Practice physics terms and expressions from classic papers.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
-<title>TypeLab · Physics Typing v9.1</title>
+<title>TypeLab · Physics Typing v9.2</title>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--yellow:#ffda76;--mint:#90f3d0;--bg:#14162b;--edge:#343856;--p:2px;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--board:clamp(268px,41.5vh,505px)}
 [hidden]{display:none!important}
@@ -681,9 +681,35 @@ footer .selects select{width:100%}
 #gLanes div{display:grid;grid-template-columns:46px 1fr 74px;align-items:center;gap:5px;color:#9ff0d0}
 #gLanes div+div{color:#e2c0ff}
 #gLanes small{text-align:right;font-size:12px}
-#gLanes i{height:6px;background:#3c4563}
+#gLanes i{display:block;height:6px;background:#3c4563}
 #gLanes b{display:block;height:100%;background:currentColor;width:0}
 #gAgain{color:#a4f3d5}
+.tlBanner{padding:8px 11px;margin:8px 0;border-left:3px solid #e8bf64;background:#282e49;color:#ffecba;font-size:13px;line-height:1.65}
+.tlHead{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#a4ead8;font:600 14px/1.4 var(--mono);padding:8px 0}
+.tlHead strong{font-size:18px;color:#fff0cc}
+.tlTabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #5f698a;margin:8px 0 5px}
+.tlTabs button{color:#ced2e6;font-size:14px;font-weight:600;border-bottom:3px solid transparent;padding:11px 1px}
+.tlTabs button[aria-pressed=true]{background:#303854;border-bottom-color:#ffda7b;color:#ffda7b}
+.tlList{max-height:37dvh;overflow:auto;scrollbar-width:thin}
+.tlRow{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;line-height:1.45;border-bottom:1px solid #424a68;padding:10px 8px}
+.tlRow b{font:700 17px var(--mono);color:#ffe3a0;text-align:center}
+.tlRow span{font-size:15px;color:#fff4db;overflow-wrap:anywhere}
+.tlRow small{display:block;margin-top:3px;color:#b3bdd6;font-size:12px}
+.tlRow strong{font:700 16px var(--mono);color:#efedfc}
+.tlMine{background:#1b4346;box-shadow:inset 3px 0 #8cdac2}
+.tlMine span,.tlMine strong{color:#a3f4d7}
+.tlFine,#panel .tlFine{font-size:13px;color:#c2cbe4;line-height:1.6}
+.tlFine a{color:#a4f5de}
+#tlExit{color:#f1ba9a;font-size:13px;text-decoration:underline;margin:10px 0}
+#tlStart,#tlOpen{width:100%;padding:11px 2px;margin:8px 0}
+#tlLab{background:#272d48;color:#fff6da;border:1px solid #6e779d;padding:9px;margin-left:10px}
+@media(max-width:380px){.tlRow{grid-template-columns:20px 1fr auto;gap:5px;padding-inline:6px}.tlRow span,.tlRow b,.tlRow strong,.tlHead strong{font-size:13px}.tlTabs button{font-size:12px}.tlHead{font-size:12px}}
+
+#panel[data-page=league]{max-height:91dvh}
+#panel[data-page=league] #tlCaption{padding:5px 0 9px}
+#panel[data-page=league] #tlStart{margin:12px 0 4px}
+@media(max-width:410px){#panel[data-page=league] .inner{padding:14px 13px}.tlRow{padding-block:8px}.tlBanner{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -2074,7 +2100,7 @@ function refreshHub(){
  $('karuta').onclick=()=>raceLobby();
  $('daily').innerHTML=stamp('clock')+l('今日の論文','Daily Paper');
  $('janLink').innerHTML=stamp('calendar')+l('1月の31本','January');
- $('ranking').innerHTML=stamp('cup')+l('自己ベスト','My records');
+ $('ranking').innerHTML=stamp('cup')+l('記録と順位','Leaderboards');
  $('readGuide').innerHTML=stamp('book')+l('論文解説','Paper guide');
  $('show').innerHTML=stamp('film')+'<span>'+l('演出を見る','Preview')+'</span>';
  $('arcade').setAttribute('aria-pressed',String(profile.arcade));
@@ -2125,7 +2151,7 @@ function rankings(){
   content.insertAdjacentHTML('beforeend','<h3>'+l('旧問題集の記録','Earlier sets')+'</h3>'+past)
  }
  content.insertAdjacentHTML('beforeend',ghostMenu());selectGhost();
- $('goDaily').onclick=()=>dayIntro();$('careerLink').onclick=career
+ leagueTab();$('goDaily').onclick=()=>dayIntro();$('careerLink').onclick=career
 }
 $('daily').onclick=()=>dayIntro();
 $('ranking').onclick=rankings;
@@ -2158,6 +2184,7 @@ function showJanuary(){
 let routedPanel=false,activeHash='',routeRequest=null,routeGuard=null;
 const sixCode=code=>String(code).padStart(6,'0');
 function routeFor(hash=location.hash){
+ if(hash==='#league')return ()=>openLeague();
  if(hash==='#study')return ()=>studyHub();
  if(hash==='#phrases')return ()=>openPhrases();
  const k=hash.match(/^#karuta(?:-([0-9]{6}))?$/);
@@ -2377,11 +2404,11 @@ function dayIntro(q=pickDay()){
  display('day', 'Daily Paper',dateInfo(q)+'<div class="dayBox"><div class="refLine">'+l('物理用語　→　フレーズ　→　英文','TERM  →  PHRASE  →  SENTENCE')+'</div><p>'+l('日替わりはUTC 0時に更新。開始時の日付で判定します。3秒のカウントダウンでスタート。3問を打ち終えるまでのタイムを競います。ミスした文字はそのまま打ち直そう。','The daily set changes at midnight UTC. Your start date counts. Start after a three-second countdown. Finish all three prompts as fast as you can. Just retype any missed letter.')+'</p><b>'+(isPreview(q)?l('練習ベスト　','Practice best　'):l('この端末のベスト　','Local best　'))+(best?(best.ms/1000).toFixed(2)+' s':'—')+'</b></div><div class="row"><button id="runDay" class="gold">'+l('3問に挑戦','Start')+'</button><button class="secondary" id="seeRanks">'+l('記録','Records')+'</button></div><small class="source">'+sourceInfo(q)+'</small>');
  $('runDay').onclick=()=>runDay(q);$('seeRanks').onclick=rankings;monthButton()
 }
-function runDay(q){
+function runDay(q,ticket=null){
  q={...q,activeDay:todayISO()};
  unlock();clearInterval(watch);
  display('daily','Daily Paper','<div class="dStats"><b id="dStep"></b><span id="dMiss"></span><b id="dTime">0.00 s</b></div><div class="dInput prep"><div id="dCount" role="status"></div><div id="dTarget" lang="en"></div><p id="dHint"></p><input id="dKey" type="text" aria-label="Type in English" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" inputmode="text"></div><p class="fine" id="dInputNotice" aria-live="polite"></p><p class="fine">'+l('英数入力で、空白と大文字もそのまま打ちます。× で中止。','Type spaces and capitals exactly as shown. Close to quit.')+'</p>');
- daily={q,log:logFor(q),step:0,idx:0,miss:0,start:null};
+ daily={q,ticket,log:logFor(q),step:0,idx:0,miss:0,start:null};
  const input=$('dKey');
  function paint(){
   const {q,step,idx,miss}=daily,t=q.text[step];
@@ -2395,7 +2422,7 @@ function runDay(q){
   const d=daily,goal=q.text[d.step];
   if(ch===goal[d.idx]){
    fx(ch===' '?' ':'tap');d.idx++;
-   if(d.idx===goal.length){logActivity(true);d.step++;d.idx=0;fx(d.step===3?'combo':'ok')}
+   if(d.idx===goal.length){if(d.ticket)d.ticket.splits.push(Math.max(1,Math.round(performance.now()-d.start)));logActivity(true);d.step++;d.idx=0;fx(d.step===3?'combo':'ok')}
    if(d.step===3){doneDay();return}
   }else{d.miss++;fx('bad')}
   paint()
@@ -2427,12 +2454,12 @@ function runDay(q){
  paint();input.focus();watch=setInterval(tick,32);tick()
 }
 function doneDay(){
- const {q,start,miss,log}=daily,ms=Math.max(1,Math.round(performance.now()-start)),old=log[q.date];
+ const {q,start,miss,log,ticket}=daily,ms=Math.max(1,Math.round(performance.now()-start)),old=log[q.date];
  clearInterval(watch);daily=null;
  const better=!old||ms<old.ms||(ms===old.ms&&miss<old.miss);
  let saved=Promise.resolve(persist);if(better){log[q.date]={ms,miss};saved=save()}
  display('dayResult',l('3問クリア！','Paper complete'),'<div class="summary"><div><b>'+(ms/1000).toFixed(2)+'</b>SEC</div><div><b>'+miss+'</b>MISS</div><div><b>'+(log[q.date].ms/1000).toFixed(2)+'</b>BEST</div></div><p id="daySaveStatus">'+(persist?l(better?'保存中…':'この端末にベストを保存済み。',better?'Saving…':'Saved on this device.'):storageNote())+'</p><div class="row"><button class="gold" id="dayAgain">'+l('再挑戦','Retry')+'</button><button class="secondary" id="dayList">'+l('記録','Records')+'</button></div><div class="sample"><small>'+l('今日のフレーズ','TODAY’S PHRASE')+'</small><div>'+escapeHTML(q.text[1])+'</div><p>'+escapeHTML(q.ja[1])+'</p><p>'+escapeHTML(q.text[2])+'</p><p>'+escapeHTML(q.ja[2])+'</p></div>'+dateInfo(q)+'<small class="source">'+sourceInfo(q)+'</small>');
- $('dayAgain').onclick=()=>runDay(q);$('dayList').onclick=rankings;if(q.topic)monthButton();saved.then(ok=>{if(better&&!ok)recover('daily',{date:q.date,preview:log===profile.practice,ms,miss});if(view==='dayResult'&&$('daySaveStatus'))$('daySaveStatus').textContent=ok?l(better?'この端末のベストを更新！':'この端末にベストを保存済み。',better?'New local best!':'Saved on this device.'):storageNote()})
+ if(ticket)submitRun(ticket,miss);$('dayAgain').onclick=()=>runDay(q);$('dayList').onclick=rankings;if(q.topic)monthButton();saved.then(ok=>{if(better&&!ok)recover('daily',{date:q.date,preview:log===profile.practice,ms,miss});if(view==='dayResult'&&$('daySaveStatus'))$('daySaveStatus').textContent=ok?l(better?'この端末のベストを更新！':'この端末にベストを保存済み。',better?'New local best!':'Saved on this device.'):storageNote()})
 }
 
 // A short, original introduction. Equations are rendered as separate, non-input nodes.
@@ -3237,6 +3264,125 @@ function recordGhost(m,p,steps,old){
    if(m===match&&m.players.at(-1)===p&&$('gSave'))$('gSave').textContent=p.ghostStatus
   })
  }
+}
+
+const leagueTrial=true;
+let leagueSeq=0;
+const leagueName=()=>l('今日のランキング','Daily leaderboard');
+function leagueTab(){
+ if(state!=='ready')return;
+ const b=document.createElement('button');b.id='tlOpen';b.className='secondary';
+ b.textContent=l('今日のランキング','Daily leaderboard')+(leagueTrial?l('　·　体験版',' · Demo'):'');
+ b.onclick=()=>{if(location.hash==='#league')openLeague();else location.hash='league'};
+ content.prepend(b)
+}
+async function leagueCall(action,args={}){
+ return demoCall(action,args);
+}
+function leagueWarning(){
+ return '<div class="tlBanner">'+(leagueTrial?
+ l('体験版です。相手は架空の選手です。順位は再読み込みで消え、自己ベストは端末に残ります。','Demo with fictional opponents. Reloading clears the standings. Personal bests stay local.'):
+ l('試験サーバー内の順位です。公開の世界ランキングには参加していません。','Local test server. Results are confined to this server.'))+'</div>'
+}
+function leagueJoin(){
+ display('league',leagueName(),leagueWarning()+'<div class="tlHead"><strong>Daily Paper</strong><span>'+todayISO()+' UTC</span></div><p>'+l('同じ3問を打ち、今日の最速タイムで競います。上位3人がそろった研究室は、その平均タイムでも競います。','Type the same three prompts. Your fastest time today counts. Labs compete on the average of their fastest three players.')+'</p>'+
+ '<label>'+l('研究室','Lab')+'<select id="tlLab">'+labs.map(lab=>'<option '+(lab===profile.lab?'selected':'')+'>'+lab+'</option>').join('')+'</select></label>'+
+ '<p class="tlFine">'+(leagueTrial?l('好きな研究室を選び、3つの順位表を切り替えてみよう。','Choose a lab and compare the three boards.'):l('参加時に匿名の選手名を発行します。選手名・研究室・タイムはこのサーバー内の参加者に見えます。開始・終了時刻、問題ごとの経過時間、ミス数、問題の版、審査履歴は運営用です。30日を過ぎた記録は起動時と毎時に消去します。ブラウザに参加用Cookieを保存し、退会で競技記録を削除します。','Joining creates an alias and a session cookie. Participants see your alias, lab and time. Timing, splits, miss counts, edition and reviews are removed at startup or hourly after 30 days. Leave to delete your league records.'))+'</p>'+
+ '<button class="gold" id="tlStart">'+l(leagueTrial?'順位表を試す':'同意して参加',leagueTrial?'Try the boards':'Agree and join')+'</button>');
+ $('tlStart').onclick=()=>openLeague('join',{lab:$('tlLab').value})
+}
+async function openLeague(action='board',args={}){
+ const seq=++leagueSeq;
+ display('league',leagueName(),'<p role="status">'+l('読み込み中…','Loading…')+'</p>');
+ try{
+  const data=await leagueCall(action,args);
+  if(seq!==leagueSeq||!panel.open||view!=='league')return;
+  if(data.deleted){leagueJoin();return}
+  leagueBoard(data)
+ }catch(e){
+  if(seq!==leagueSeq||!panel.open||view!=='league')return;
+  if(e.message==='join')leagueJoin();
+  else display('league',leagueName(),'<p>'+l('順位を取得できません。通常練習はそのまま遊べます。','Could not load the leaderboard. Practice is available.')+'</p>')
+ }
+}
+function leagueBoard(data){
+ const labels=l(['世界個人','研究室内','研究室対抗'],['World','My lab','Lab world']);
+ const list=['world','local','labs'];
+ const shown=s=>escapeHTML(String(s));
+ const date=data.day;
+ display('league',leagueName(),leagueWarning()+'<div class="tlHead"><strong>'+shown(data.me.alias)+'</strong><span>'+shown(data.me.lab)+' Lab</span></div>'+
+ '<div class="tlFine">Daily Paper · '+shown(date)+' UTC　'+l('毎日更新','Daily reset')+'</div>'+
+ '<button class="gold" id="tlStart">'+l('今日の3問に挑戦','Race today’s three prompts')+'</button><div class="tlTabs">'+labels.map((label,i)=>'<button id="tl'+i+'">'+label+'</button>').join('')+'</div>'+
+ '<div id="tlCaption" class="tlFine"></div><div class="tlList" id="tlRows"></div>'+
+ '<div id="tlStatus" role="status" class="tlFine"></div>'+
+ '<p class="tlFine">'+l('同タイムは同順位。審査中の記録は集計に含めません。','Ties share a rank. Held runs are excluded.')+(data.held?'　'+l('審査中 ','Held ')+data.held:'')+'</p>'+
+ '<div class="row"><button id="tlRefresh" class="secondary">'+l('更新','Refresh')+'</button><button id="tlExit">'+l(leagueTrial?'体験をリセット':'退会して競技記録を削除',leagueTrial?'Reset demo':'Delete league profile and runs')+'</button></div>');
+ function tab(i){
+  list.forEach((_,n)=>$('tl'+n).setAttribute('aria-pressed',String(i===n)));
+  const rows=data[list[i]],teams=i===2;
+  $('tlCaption').textContent=teams?l('上位3人の平均。3人未満は順位未確定。','Mean of the fastest three. Three needed to rank.'):l('1人1記録。今日のベスト順。','One result each, fastest first.');
+  $('tlRows').innerHTML=rows.length?rows.map(r=>'<div class="tlRow'+(r.me?' tlMine':'')+'"><b>'+(r.rank??'–')+'</b><span>'+shown(r.name)+(teams?' Lab':'')+(r.me?l(teams?' · 所属':' · 自分',teams?' · Mine':' · You'):'')+'<small>'+(teams?r.count+l('人が完走',' finished'):shown(r.lab)+' Lab')+'</small></span><strong>'+(r.ms===null?'—':(r.ms/1000).toFixed(teams?3:2)+' s')+'</strong></div>').join(''):'<p>'+l('まだ完走者がいません。','No finishes yet.')+'</p>';
+  $('tlRows').scrollTop=0
+ }
+ list.forEach((_,n)=>$('tl'+n).onclick=()=>tab(n));tab(0);
+ $('tlRefresh').onclick=()=>openLeague();
+ $('tlExit').onclick=()=>{if(confirm(l('競技記録を削除しますか？','Delete league records?')))openLeague('leave')};
+ $('tlStart').onclick=async()=>{
+  const b=$('tlStart');b.disabled=true;
+  const q=pickDay(),meta={day:q.date,edition:'D1',sizes:q.text.map(s=>s.length)};
+  try{
+   if(date!==q.date)throw Error('date');
+   const token=await leagueCall('start',meta);
+   if(!b.isConnected||!panel.open||view!=='league'||document.hidden)return;
+   runDay(q,{...meta,ticket:token.ticket,splits:[]})
+  }catch(e){
+   if(!b.isConnected)return;
+   b.disabled=false;$('tlStatus').textContent=e.message==='limit'?l('少し待ってから再挑戦してください。上限は1日60回です。','Wait a moment. The daily limit is 60 tries.'):l('更新してから再挑戦してください。','Refresh and try again.')
+  }
+ }
+}
+async function submitRun(ticket,misses){
+ const spot=document.createElement('p');spot.className='tlBanner';spot.id='tlReceipt';spot.setAttribute('role','status');
+ const go=document.createElement('button');go.id='tlBack';go.className='gold';go.textContent=l('順位を見る','See standings');go.onclick=()=>openLeague();
+ const box=document.createElement('div');box.append(spot,go);content.prepend(box);
+ $('dayAgain').textContent=l('個人練習で再挑戦','Try again in practice');
+ go.disabled=true;spot.textContent=l('集計中…','Checking…');
+ if(ticket.hidden){spot.textContent=l('画面を離れたため、競技記録は送信しませんでした。','You left this tab. The run was not submitted.');go.disabled=false;return}
+ try{
+  const r=await leagueCall('finish',{...ticket,misses});
+  spot.textContent=(leagueTrial?l('体験版 · ','Demo · '):'')+(r.state==='held'?l('審査保留。順位には未反映です。','Held for review.'):l('記録を受け付けました。','Run recorded.'))
+ }catch{spot.textContent=l('送信できませんでした。端末での練習記録だけが残ります。','Submission failed. Local practice only.')}
+ go.disabled=false
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&daily?.ticket)daily.ticket.hidden=true});
+// This file is only in the standalone, clearly labelled, offline demo.
+let demoPlayer=null, demoBest=null, demoDate='';
+function demoCall(action,args){
+ const day=todayISO();
+ if(day!==demoDate){demoBest=null;demoDate=day}
+ if(action==='join')demoPlayer={lab:args.lab,alias:'Reader-Local'};
+ if(!demoPlayer)throw Error('join');
+ if(action==='leave'){demoBest=demoPlayer=null;return {deleted:true}}
+ if(action==='start')return {ticket:'demo'};
+ if(action==='finish'){
+  if(args.day!==day)throw Error('day');
+  const ms=10*Math.max(1,Math.round(args.splits[2]/10));
+  demoBest=demoBest===null?ms:Math.min(ms,demoBest);return {state:'ok'}
+ }
+ const records=[];
+ const times=[[28140,35210,44890,50900],[27720,32460,35210],[23350,29730,48860],[24080,33710],[22570,44730,55000],[29000,34330,37640]];
+ labs.forEach((lab,i)=>times[i].forEach((ms,j)=>records.push({lab,name:['Blue','Lunar','Bright','Cosmic'][j]+['Cat','Turtle','Nova','Panda','Otter','Crane'][i],ms,me:false})));
+ if(demoBest!==null)records.push({lab:demoPlayer.lab,name:demoPlayer.alias,ms:demoBest,me:true});
+ function rank(rows){
+  rows.sort((a,b)=>(a.ms??Infinity)-(b.ms??Infinity));
+  return rows.map(row=>({...row,rank:row.ms===null?null:rows.findIndex(r=>r.ms===row.ms)+1}))
+ }
+ const world=rank(records),local=rank(records.filter(r=>r.lab===demoPlayer.lab));
+ const teams=rank(labs.map(name=>{
+  const all=world.filter(r=>r.lab===name);
+  return {name,count:all.length,ms:all.length<3?null:Math.round(all.slice(0,3).reduce((t,r)=>t+r.ms,0)/3),me:name===demoPlayer.lab}
+ }));
+ return {world,local,labs:teams,day,me:demoPlayer,held:0}
 }
 
 initLogbook();prefs();reset();readHash()
