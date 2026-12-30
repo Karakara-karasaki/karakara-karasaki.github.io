@@ -18,3 +18,21 @@
 }
 #ku-back summary{cursor:pointer;text-align:center;text-decoration:underline}
 #ku-back div{text-align:center;overflow-wrap:anywhere}
+
+/* Keep long counts and fortune text within a phone's reading area. */
+@media screen and (max-width: 679px) {
+ #omikuji #ku-count {
+  white-space:normal;
+  overflow-wrap:anywhere;
+ }
+ #omikuji #ku-result h2 span,
+ #omikuji #ku-result h2 strong {
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+ }
+ #omikuji #ku-result dd,
+ #omikuji #ku-back div { overflow-wrap:anywhere; }
+ #omikuji #ku-draw { min-height:44px; }
+ #omikuji #ku-back summary { padding:12px 0; }
+}
