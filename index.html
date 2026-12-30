@@ -5,13 +5,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taiyo Karasaki</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <link rel="stylesheet" href="lab.css?v=2">
 <script defer src="lab.js?v=4"></script>
 <link rel="stylesheet" href="susy.css?v=4"><script defer src="susy.js?v=4"></script>
 <script defer src="site.js?v=14"></script><link rel="stylesheet" href="zoo.css?v=2">
-<link rel="stylesheet" href="omikuji.css?v=3"><script defer src="omikuji.js?v=4"></script>
-<script defer src="zoo.js?v=2"></script><script defer src="language.js?v=2"></script></head><body>
+<link rel="stylesheet" href="omikuji.css?v=4"><script defer src="omikuji.js?v=4"></script>
+<script defer src="zoo.js?v=2"></script><script defer src="language.js?v=3"></script></head><body>
 
 <input type="radio" id="c" checked hidden>
 <nav aria-label="Main"><a href="#home">Home</a><a href="#research">Research</a><a href="#papers">Papers</a><a href="#cv">CV</a><a href="#talks">Talks</a><a href="#notes">Notes</a><a href="#personal">Personal</a><a href="#omikuji">Omikuji</a><button id="language" type="button" lang="en">English</button></nav>
@@ -90,19 +90,18 @@
 <p>I like collecting connections between seemingly unrelated ideas in physics. Sometimes the same mathematics appears in very different physical systems, and sometimes two very different pieces of mathematics describe the same physics.</p>
 <p>This is a collection of things I have learned, questions I have wondered about, and calculations I would otherwise forget.</p>
 <p>I’m also using these notes to practice writing in English, so I’ll try to explain things in my own words as much as I can. Please bear with me if my English sounds a little awkward at times.</p>
+<h2>Available notes</h2>
+<article>
+<h3>Duality and symmetry</h3>
+<p>What happens to an order parameter under a duality? In a spin chain, a transformation can turn a local operator into a string of operators extending over many sites. This is why a phase with no apparent local order can look ordered in dual variables.</p>
+<p>The Kennedy–Tasaki transformation gives a concrete example. For a spin-1 chain in the Haldane phase, it maps a string correlator to an ordinary two-point spin correlator. Long-range string order in the original chain becomes long-range magnetic order in the transformed chain.</p>
+</article>
 <h2>Notes I’d like to write</h2>
 <ul>
 <li>How are dualities related to non-invertible symmetries?</li>
 <li>An introduction to duality webs</li>
 <li>A small zoo of dualities</li>
 </ul>
-
-
-<article>
-<h2>Duality and symmetry</h2><p>What happens to an order parameter under a duality? In a spin chain, a transformation can turn a local operator into a string of operators extending over many sites. This is why a phase with no apparent local order can look ordered in dual variables.</p>
-
-<p>The Kennedy–Tasaki transformation gives a concrete example. For a spin-1 chain in the Haldane phase, it maps a string correlator to an ordinary two-point spin correlator. Long-range string order in the original chain becomes long-range magnetic order in the transformed chain.</p>
-</article>
 </section>
 
 
@@ -124,7 +123,7 @@
 <li><a href="https://mathlog.info/articles/cdZbRT6eZP0qolux68Yh">超 絶対絶命 でんぢゃらSUSYさん</a></li>
 </ul>
 <section id="personal-photo" aria-labelledby="photo-heading">
-<h2 id="photo-heading">Photo</h2>
+<h2 id="photo-heading">Photo albums</h2>
 <div class="pair covers" lang="ja">
 
 <a href="#bugs"><span data-picture="beetle.jpg"></span>虫と生き物 <small>（4枚）</small></a>
@@ -141,14 +140,20 @@
 
 </div>
 </section>
+<h2 data-identity>Elsewhere</h2>
 <p data-identity>YouTube · <a href="https://www.youtube.com/channel/UC1mryGh5tD2uyKPlxvEnpPA">カラカラチャンネル</a><br>
 Twitter · <a href="https://x.com/soleil299792458">@soleil299792458</a><br>
 note · <a lang="ja" href="https://note.com/soleil_king">北沢</a><br>
 Mathlog · <a href="https://mathlog.info/users/SB1OX4E4cTNQ6w54UwrmBDAzfFn2">soleil</a><br>
 GitHub · <a href="https://github.com/Karakara-karasaki">Karakara-karasaki</a></p>
 
-<details lang="ja"><summary>更新履歴</summary>
-<p><time>2026-12-20</time>　ZOOに隠しコマンドをまとめました。カメもここから呼べます。</p><p><time>2026-12-20</time>　ページ全体にも物理の隠しキーを追加。カメの足跡が残るようになりました。</p><p><time>2026-12-20</time>　小さなカメと、9個のスピンで遊べる実験室を追加。</p><p><time>2026-12-20</time>　写真付きの日記を作りました。</p>
+<details lang="ja">
+<summary>更新履歴</summary>
+<p><time datetime="2026-12-30">2026-12-30</time><br>論文と勉強ノートの構成を整理しました。</p>
+<p><time datetime="2026-12-20">2026-12-20</time><br>ZOOに隠しコマンドをまとめました。カメもここから呼べます。</p>
+<p><time datetime="2026-12-20">2026-12-20</time><br>ページ全体にも物理の隠しキーを追加。カメの足跡が残るようになりました。</p>
+<p><time datetime="2026-12-20">2026-12-20</time><br>小さなカメと、9個のスピンで遊べる実験室を追加。</p>
+<p><time datetime="2026-12-20">2026-12-20</time><br>写真付きの日記を作りました。</p>
 </details>
 <p><button id="lablink" title="ZOO" aria-label="隠しコマンドとカメの呼び出し" style="background:transparent;color:#086266;font:18px Georgia">↑ ↓ ↑</button></p>
 </section>
@@ -431,8 +436,17 @@ GitHub · <a href="https://github.com/Karakara-karasaki">Karakara-karasaki</a></
 
 
 <section class="page" id="papers">
-<h1>Comments on papers</h1><div id="papercomments">
-<p>No publications yet.</p></div>
+<h1>Papers</h1>
+<h2>Publications &amp; Preprints</h2>
+<!-- Keep this entry and the Home publication listing in sync. -->
+<div id="paperpublist">
+<p>1. <strong>Time-Reversal-Enriched Kennedy–Tasaki Duality: Non-Invertible Symmetries and Mixed Anomalies</strong><br>
+Taiyo Karasaki · Submitted to arXiv</p>
+</div>
+<h2>Comments on papers</h2>
+<div id="papercomments">
+<p lang="ja">論文コメントはまだありません。</p>
+</div>
 <footer><a href="#home">← Home</a></footer>
 </section>
 
@@ -586,9 +600,13 @@ GitHub · <a href="https://github.com/Karakara-karasaki">Karakara-karasaki</a></
 <h2>Research</h2>
 <p>What I enjoy most is figuring out how different theories fit together. When do two seemingly different theories describe the same physics? What distinguishes one phase from another? These questions have led me to the classification of phases of matter, conformal field theory (CFT), and topological quantum field theory (TQFT).</p>
 <p>For my undergraduate thesis, I’m studying how the Kennedy–Tasaki duality and time reversal act on phases of quantum spin chains.</p>
-<h2 id="publications">Publications &amp; Preprints</h2><div id="publist">
+<h2 id="publications">Publications &amp; Preprints</h2>
+<!-- Keep this entry and the Papers publication listing in sync. -->
+<div id="publist">
 <p>1. <strong>Time-Reversal-Enriched Kennedy–Tasaki Duality: Non-Invertible Symmetries and Mixed Anomalies</strong><br>
-Taiyo Karasaki · Submitted to arXiv</p></div>
+Taiyo Karasaki · Submitted to arXiv</p>
+</div>
+<p><a href="#papers">Papers →</a></p>
 <h2 data-identity>Affiliations</h2>
 <p data-identity><a href="https://komaba.jimdofree.com/">Komaba Particle Theory Group</a> · Undergraduate thesis student in the Kikukawa Group</p>
 <p data-identity><a lang="ja" href="https://sites.google.com/view/komaba-risuu">駒場理数サークル</a> · A student group at Komaba where we organize seminars in mathematics and physics.</p>

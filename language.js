@@ -33,6 +33,8 @@ const translations = {
   "カラカラチャンネル": "Karakara Channel",
   "北沢": "Kitazawa",
   "更新履歴": "Site Updates",
+  "論文コメントはまだありません。": "No paper comments yet.",
+  "論文と勉強ノートの構成を整理しました。": "I reorganized the papers and study notes.",
   "ZOOに隠しコマンドをまとめました。カメもここから呼べます。": "ZOO now lists all the hidden commands. You can summon the turtle there, too.",
   "ページ全体にも物理の隠しキーを追加。カメの足跡が残るようになりました。": "I added physics shortcuts across the site. The turtle now leaves footprints.",
   "小さなカメと、9個のスピンで遊べる実験室を追加。": "I added a little turtle and a lab where you can play with nine spins.",
